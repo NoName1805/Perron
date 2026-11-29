@@ -1,0 +1,50 @@
+{
+  "generated": "2026-11-20T01:51:00+01:00",
+  "source": "wienerlinien_ogd",
+  "note": "stopId accepted by monitor?stopId= is the RBL platform number, NOT the DIVA.",
+  "stations": [
+    {
+      "diva": "60200916",
+      "name": "Nestroyplatz U",
+      "city": "Wien",
+      "lat": 48.2148204,
+      "lon": 16.3842108,
+      "platforms": [
+        {
+          "rbl": "2395",
+          "lines": [],
+          "confidence": "unverified",
+          "hint": "expected U1"
+        },
+        {
+          "rbl": "4114",
+          "lines": [],
+          "confidence": "unverified",
+          "hint": "expected U1"
+        },
+        {
+          "rbl": "4115",
+          "lines": [],
+          "confidence": "unverified",
+          "hint": "expected U1"
+        },
+        {
+          "rbl": "5708",
+          "lines": [
+            "N25"
+          ],
+          "confidence": "verified",
+          "type": "ptBusNight"
+        },
+        {
+          "rbl": "5709",
+          "lines": [
+            "N25"
+          ],
+          "confidence": "verified",
+          "type": "ptBusNight"
+        }
+      ]
+    }
+  ]
+}

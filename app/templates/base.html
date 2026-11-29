@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="{{ locale|default('de') }}">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover: the tab bar can reach the iPhone home indicator -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>{% block title %}Perron{% endblock %}</title>
+
+  <!-- installable: "Zum Home-Bildschirm" on iOS Safari and Android Chrome alike -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="/static/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Perron">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/htmx.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<header class="top">
+  <a class="brand" href="/">Perron</a>
+  {% if user %}
+  <nav class="main-nav">
+    <a href="/" class="{{ 'on' if request.url.path == '/' }}">Boards</a>
+    <a href="/plans" class="{{ 'on' if request.url.path.startswith('/plans') }}">Pläne</a>
+    <a href="/enroll" class="{{ 'on' if request.url.path.startswith('/enroll') }}">Koppeln</a>
+    <a href="/sources" class="{{ 'on' if request.url.path.startswith('/sources') }}">Quellen</a>
+    {% if user.role == 'admin' %}<a href="/invites" class="{{ 'on' if request.url.path.startswith('/invites') }}">Einladungen</a>{% endif %}
+  </nav>
+  <span class="spacer"></span>
+  <a class="who small muted" href="/account">{{ user.display_name or user.email }}</a>
+  <form method="post" action="/logout" class="inline">
+    <button class="small">Abmelden</button>
+  </form>
+  {% endif %}
+</header>
+
+<main>
+  {% if msg %}<div class="msg ok">{{ msg }}</div>{% endif %}
+  {% if err %}<div class="msg err">{{ err }}</div>{% endif %}
+  {% block body %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <span>
+    Abfahrten: Stadt Wien/data.wien.gv.at (CC BY 4.0) · Salzburg: SVV (CC BY 4.0) ·
+    Wetter: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0) ·
+    Kurse: Yahoo Finance, verzögert
+  </span>
+</footer>
+
+{% if user %}
+{# inline SVG, not a symbol font: an emoji or geometric glyph is tofu on
+   whichever phone happens to lack it #}
+<nav class="tabbar" aria-label="Hauptnavigation">
+  <a href="/" class="{{ 'on' if request.url.path == '/' }}">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="5" rx="1.5"/><rect x="3" y="14" width="18" height="5" rx="1.5"/></svg>
+    <span>Boards</span>
+  </a>
+  <a href="/plans" class="{{ 'on' if request.url.path.startswith('/plans') }}">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Pläne</span>
+  </a>
+  <a href="/enroll" class="{{ 'on' if request.url.path.startswith('/enroll') }}">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Koppeln</span>
+  </a>
+  <a href="/account" class="{{ 'on' if request.url.path.startswith('/account') }}">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.8 20c1.2-3.7 3.9-5.4 7.2-5.4s6 1.7 7.2 5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Konto</span>
+  </a>
+</nav>
+{% endif %}
+</body>
+</html>

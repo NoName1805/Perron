@@ -1,0 +1,62 @@
+{
+  "proposed_at": "2026-11-27T20:03:45+01:00",
+  "note": "Drafted by scripts/activities-refresh.sh. NOT live. Review, then: python -m app.tools.promote_activities --apply",
+  "activities": [
+    {
+      "id": "botanischer-garten",
+      "title": "Botanischer Garten der Universität Wien",
+      "detail": "Eintritt frei, Tropenhäuser und Freiland – ein langer Rundgang für die ganze Gruppe.",
+      "area": "1030, Rennweg",
+      "tags": [
+        "garten",
+        "draußen",
+        "kostenlos"
+      ],
+      "when": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "heeresgeschichtliches-museum",
+      "title": "Heeresgeschichtliches Museum",
+      "detail": "Eintritt frei, Militärgeschichte im Arsenal – gut für Regentage mit der Gruppe.",
+      "area": "1030, Arsenal",
+      "tags": [
+        "museum",
+        "indoor",
+        "geschichte"
+      ],
+      "when": {}
+    },
+    {
+      "id": "steinhofgruende",
+      "title": "Steinhofgründe",
+      "detail": "Wiesen, alter Baumbestand, Blick über Wien; der Otto-Wagner-Komplex liegt daneben.",
+      "area": "1140, Penzing",
+      "tags": [
+        "wiese",
+        "aussicht",
+        "draußen"
+      ],
+      "when": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    }
+  ]
+}

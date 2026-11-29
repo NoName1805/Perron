@@ -1,0 +1,36 @@
+{
+  "_comment": "Seed for device pages. This is what the web UI will edit later; the frame endpoint reads it today.",
+  "pages": [
+    {
+      "id": "wien", "name": "Wien — Nestroyplatz", "layout": "board", "locale": "de",
+      "widgets": [
+        {"slot": "main", "type": "transit.monitor",
+         "options": {"rows": 3, "show_platform": true,
+                     "watch": [{"source": "wl", "stop_id": "60200916", "label": "Nestroyplatz",
+                                "lines": ["U1", "N25"]}]}},
+        {"slot": "footer", "type": "system.status", "options": {"attribution": false}}
+      ]
+    },
+    {
+      "id": "mixed", "name": "Wien + Uhr + Wetter", "layout": "split", "locale": "de",
+      "widgets": [
+        {"slot": "main", "type": "transit.monitor",
+         "options": {"rows": 4, "watch": [{"source": "wl", "stop_id": "60200916",
+                                           "label": "Nestroyplatz", "lines": []}]}},
+        {"slot": "aside1", "type": "clock.time", "options": {"date": true}},
+        {"slot": "aside2", "type": "weather.now", "options": {"place": "Wien"}},
+        {"slot": "aside3", "type": "stocks.quote", "options": {"symbols": ["ATX", "AAPL"]}}
+      ]
+    },
+    {
+      "id": "catch", "name": "Zug erwischen", "layout": "focus", "locale": "de",
+      "widgets": [
+        {"slot": "banner", "type": "plan.catch", "options": {}},
+        {"slot": "main", "type": "transit.monitor",
+         "options": {"rows": 3, "watch": [{"source": "wl", "stop_id": "60200916",
+                                           "label": "Nestroyplatz", "lines": ["U1"]}]}},
+        {"slot": "footer", "type": "system.status", "options": {}}
+      ]
+    }
+  ]
+}

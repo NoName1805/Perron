@@ -1,0 +1,13 @@
+# Weekly check of the free-activity catalog: structure, links, coverage.
+#
+# Runs *inside* the API container because that is where httpx and /app/data (the
+# volume with activities.json) already are. The check is read-only and writes
+# activities-report.json next to the catalog; it never edits the list.
+[Unit]
+Description=Perron — check the activity catalog (links, structure, coverage)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/podman exec perron-api python -m app.tools.check_activities
+# 1 = a dead link, 2 = a broken catalog; both should show up in the journal
+SuccessExitStatus=0 1

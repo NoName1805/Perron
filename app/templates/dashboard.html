@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Boards — Perron{% endblock %}
+{% block body %}
+<div class="row between">
+  <div>
+    <h1>Boards</h1>
+    <p class="lead">Jedes Board zeigt den Rahmen, den dein Server rendert. Was du hier
+      änderst, übernimmt das Board beim nächsten Aufwachen.</p>
+  </div>
+  <a class="btn primary" href="/enroll">Board koppeln</a>
+</div>
+
+{% if not devices %}
+  <div class="card empty-state">
+    <h2>Noch keine Boards</h2>
+    <p>Schalte das Board ein: Es zeigt einen 8-stelligen Code an. Tippe den Code auf
+      der Kopplungsseite ein, dann erscheint das Board hier.</p>
+    <a class="btn primary" href="/enroll">Board koppeln</a>
+  </div>
+{% endif %}
+
+{% if onboarding and not onboarding.complete %}
+  <div class="card onboarding" id="onboarding">
+    <h2>Erste Schritte</h2>
+    <p class="help" style="margin-top:0">
+      Noch {{ onboarding.open|length }} Schritt{% if onboarding.open|length != 1 %}e{% endif %}
+      bis das Board von allein läuft. Jeder Punkt führt dorthin, wo er zu erledigen ist.
+    </p>
+    <ul class="steps">
+      {% for s in onboarding.steps %}
+      <li class="step {{ 'done' if s.done else 'todo' }}" data-step="{{ s.key }}">
+        {% if s.done %}
+          <span class="tick" aria-hidden="true">✓</span>
+          <span class="muted">{{ s.label }}</span>
+        {% else %}
+          <span class="dot" aria-hidden="true"></span>
+          <a href="{{ s.href }}">{{ s.label }}</a>
+          <span class="help">{{ s.hint }}</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% for d in devices %}
+  <div class="card">
+    <div class="row between">
+      <div>
+        <h2 style="margin-bottom:2px">
+          <a href="/devices/{{ d.id }}" style="text-decoration:none">{{ d.label or d.hardware_id }}</a>
+        </h2>
+        <div class="muted small mono">{{ d.hardware_id }} · {{ d.chip_model or 'Chip unbekannt' }}</div>
+      </div>
+      <div class="row">
+        {# the state is stored as an English machine word ("claimed"); the label
+           below is the German one a reader gets #}
+        <span class="badge {{ {'claimed': 'ok', 'pending': 'warn'}.get(d.state, 'err') }}">{{ state_label(d.state) }}</span>
+        <a class="btn small" href="/devices/{{ d.id }}">Einrichten</a>
+      </div>
+    </div>
+    <div class="table-wrap" style="margin-top:12px"><table>
+      <tr>
+        <th>Zuletzt gesehen</th><th>Akku</th><th>WLAN</th><th>Konfig</th><th>Seiten</th><th>Firmware</th>
+      </tr>
+      <tr>
+        <td>{{ d.last_seen_at|dt or '—' }}</td>
+        <td>{{ d.last_battery_mv|battery }}</td>
+        <td>{{ d.last_rssi|rssi }}</td>
+        <td>v{{ d.config_version }}</td>
+        <td>{{ (d.config.pages|length) if d.config else 0 }}</td>
+        <td class="mono small">{{ d.fw_version or '—' }}</td>
+      </tr>
+    </table></div>
+  </div>
+{% endfor %}
+
+<div class="grid">
+  <div class="card">
+    <h2>Pläne</h2>
+    {% if plans %}
+      <div class="table-wrap"><table>
+        {% for p in plans %}
+        <tr>
+          <td><strong>{{ p.title }}</strong><br><span class="muted small">{{ p.line }} · {{ p.stop_name }}</span></td>
+          <td class="small">{{ p.target_date or 'täglich' }} {{ p.target_time.strftime('%H:%M') }}</td>
+        </tr>
+        {% endfor %}
+      </table></div>
+      <p style="margin-top:10px"><a href="/plans">Alle Pläne →</a></p>
+    {% else %}
+      <p class="muted">Noch keine Pläne. Ein Plan legt eine Karte „in 7′ losgehen“ aufs
+        Board, bevor der Zug fährt, den du erwischst.</p>
+      <a class="btn" href="/plans">Plan anlegen</a>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Wer darf das nutzen</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Konto</th><th>Rolle</th><th>Boards</th></tr>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.email }}<br><span class="muted small">{{ u.display_name }}</span></td>
+        <td><span class="badge">{{ role_label(u.role) }}</span></td>
+        <td>{{ u.devices|length }}</td>
+      </tr>
+      {% endfor %}
+    </table></div>
+    <p style="margin-top:10px"><a href="/invites">Jemanden einladen →</a></p>
+  </div>
+</div>
+{% endblock %}

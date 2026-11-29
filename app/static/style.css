@@ -1,0 +1,298 @@
+/* Perron web UI — deliberately small: no framework, no build step.
+ *
+ * Mobile first in spirit: the phone is where a board gets configured (pairing
+ * happens at the wall), so every control is at least 44 px tall, inputs are
+ * 16 px (iOS zooms on anything smaller), and navigation moves to a bottom tab
+ * bar below 760 px — reachable with a thumb, which the top bar is not.
+ */
+:root {
+  --bg: #f6f6f4;
+  --card: #ffffff;
+  --ink: #141414;
+  --muted: #6b6b6b;
+  --line: #dcdcd6;
+  --accent: #141414;
+  --accent-ink: #ffffff;
+  --ok: #1f7a3d;
+  --warn: #a35a00;
+  --err: #a11d1d;
+  --radius: 12px;
+  --tap: 44px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --card: #1b1b1b;
+    --ink: #ececec;
+    --muted: #9a9a9a;
+    --line: #2e2e2e;
+    --accent: #ececec;
+    --accent-ink: #121212;
+    --ok: #4fbf7a;
+    --warn: #e0a33a;
+    --err: #ef6b6b;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior-y: contain;
+}
+a { color: inherit; }
+
+/* ------------------------------------------------------------------- header */
+header.top {
+  display: flex; align-items: center; gap: 18px;
+  padding: 12px 20px; border-bottom: 1px solid var(--line);
+  background: var(--card); position: sticky; top: 0; z-index: 5;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+header.top .brand { font-weight: 700; letter-spacing: .02em; text-decoration: none; }
+header.top nav.main-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+header.top nav.main-nav a {
+  color: var(--muted); text-decoration: none; font-size: 15px;
+  padding: 6px 2px; border-bottom: 2px solid transparent;
+}
+header.top nav.main-nav a.on { color: var(--ink); border-bottom-color: var(--ink); }
+header.top .spacer { flex: 1; }
+header.top .who { text-decoration: none; }
+
+main { max-width: 1060px; margin: 0 auto; padding: 20px 18px 40px; }
+
+/* ------------------------------------------------------------------ tab bar */
+.tabbar { display: none; }
+@media (max-width: 760px) {
+  header.top { padding: 10px 14px; gap: 10px; }
+  header.top nav.main-nav { display: none; }
+  header.top .who { display: none; }
+  main { padding: 16px 14px calc(84px + var(--safe-b)); }
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: flex; justify-content: space-around; align-items: stretch;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    padding-bottom: var(--safe-b);
+  }
+  .tabbar a {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 2px; min-height: 56px;
+    text-decoration: none; color: var(--muted); font-size: 12px;
+  }
+  .tabbar a.on { color: var(--ink); }
+  .tabbar .ico { width: 24px; height: 24px; fill: currentColor; }
+}
+
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 10px; }
+h3 { font-size: 14px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+p.lead { color: var(--muted); margin: 0 0 20px; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px;
+}
+/* Empty states say what is missing and offer the next click, so they read as a
+   dotted placeholder rather than as another form card. */
+.empty-state {
+  border: 1px dashed var(--line); border-radius: var(--radius);
+  padding: 14px 16px; margin: 10px 0;
+}
+.empty-state h2 { margin-top: 0; }
+.empty-state p { margin: 4px 0 12px; color: var(--muted); font-size: 14px; }
+.empty-state .btn { margin-top: 2px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.table-wrap { overflow-x: auto; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; white-space: nowrap; }
+td.wrap, th.wrap { white-space: normal; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+tr:last-child td { border-bottom: none; }
+
+/* ----------------------------------------------------------------- controls */
+input, select, textarea, button { font: inherit; color: inherit; }
+input[type=text], input[type=password], input[type=email], input[type=search],
+input[type=time], input[type=date], input[type=number], select {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; min-width: 0; min-height: var(--tap);
+  font-size: 16px; /* below 16 px iOS zooms the whole page on focus */
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+button, .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); border-radius: 10px; padding: 10px 16px; cursor: pointer;
+  text-decoration: none; font-size: 15px; min-height: var(--tap);
+  -webkit-tap-highlight-color: transparent;
+}
+button:hover, .btn:hover { border-color: var(--ink); }
+button.primary, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.danger { color: var(--err); border-color: var(--err); }
+button.small, .btn.small { padding: 6px 10px; font-size: 13px; min-height: 36px; }
+@media (max-width: 760px) {
+  .row > input[type=text], .row > input[type=search], .row > select { flex: 1 1 100%; }
+  .row > button { flex: 0 0 auto; }
+}
+label.check { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; font-size: 15px; min-height: var(--tap); }
+label.check input { width: 20px; height: 20px; }
+
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.badge.ok { color: var(--ok); border-color: var(--ok); }
+.badge.warn { color: var(--warn); border-color: var(--warn); }
+.badge.err { color: var(--err); border-color: var(--err); }
+.msg { padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--line); }
+.msg.ok { border-color: var(--ok); color: var(--ok); }
+.msg.err { border-color: var(--err); color: var(--err); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.tabs a {
+  padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+  text-decoration: none; font-size: 14px; color: var(--muted); min-height: 36px;
+  display: inline-flex; align-items: center;
+}
+.tabs a.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.preview { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 8px; max-width: 100%; }
+.preview img { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.stack > * + * { margin-top: 12px; }
+details { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+details + details { margin-top: 8px; }
+summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+form.inline { display: inline; }
+.help { color: var(--muted); font-size: 13px; }
+hr { border: none; border-top: 1px solid var(--line); margin: 18px 0; }
+
+/* --------------------------------------------------------- geocoder results */
+.results { display: flex; flex-direction: column; gap: 6px; }
+.result {
+  display: flex; align-items: center; gap: 10px; justify-content: space-between;
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+  margin: 0; background: var(--bg);
+}
+.result-text { display: flex; flex-direction: column; min-width: 0; }
+.result-text strong { font-size: 15px; }
+.result-text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* --------------------------------------------------------------- passkeys UI */
+.passkey { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.passkey .name { font-weight: 600; }
+.passkey .meta { color: var(--muted); font-size: 13px; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 16px 0; }
+.divider::before, .divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+
+/* ------------------------------------------------------------------- footer */
+footer.foot {
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 12px;
+  padding: 14px 18px calc(14px + var(--safe-b)); max-width: 1060px; margin: 0 auto;
+}
+footer.foot a { color: var(--muted); }
+@media (max-width: 760px) { footer.foot { padding-bottom: calc(76px + var(--safe-b)); } }
+
+/* ------------------------------------------------------------------ offline */
+main.offline { max-width: 460px; padding-top: 18vh; text-align: center; }
+
+/* ------------------------------------------------------- slot map (T5) */
+/* The page's layout drawn to scale: one absolutely placed box per slot, its
+   position in percent of the 792×272 frame. Filled boxes are draggable, empty
+   ones are the drop targets — the dashed outline is what "noch frei" looks
+   like, so the map doubles as a "where is there room" answer. */
+.slot-map {
+  position: relative; width: 100%; aspect-ratio: 792 / 272; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+  margin: 10px 0 8px;
+}
+.slot {
+  position: absolute; box-sizing: border-box; padding: 4px 6px; gap: 1px;
+  border: 1px dashed var(--line); border-radius: 6px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  font-size: 11px; line-height: 1.25; color: var(--muted);
+}
+.slot.filled { border-style: solid; background: var(--card); color: var(--ink); cursor: grab; }
+.slot .slot-name { font-size: 10px; color: var(--muted); }
+.slot .slot-type { font-weight: 600; }
+.slot.dragging { opacity: .4; }
+.slot.drop-target { border-color: var(--accent); border-style: solid; background: var(--card); }
+
+/* The per-widget actions ("Duplizieren", "Entfernen") sit at the right end of
+   the summary line. `float` is ignored inside the flex summary, so the push
+   comes from the auto margin; the phone pass turns the pair into one row of
+   full-height tap targets. */
+.widget-actions { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---------------------------------------------------------- size picker (T6) */
+/* "Größe": pick another cell of the same layout. The dropdown labels carry the
+   cell's pixel size, so the width has to survive a long label on a phone. */
+.size-picker .mono { white-space: nowrap; }
+.row > select[id^="size-"] { flex: 1 1 220px; max-width: 100%; }
+
+/* -------------------------------------------------------------- onboarding */
+/* The getting-started checklist: open steps lead with a link, done ones are
+   just a tick so the card shrinks as the setup progresses. */
+.onboarding ul.steps { list-style: none; margin: 10px 0 0; padding: 0; }
+.onboarding li.step {
+  display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+  padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px;
+}
+.onboarding li.step:first-child { border-top: none; }
+.onboarding .tick { color: var(--ok); font-weight: 700; }
+.onboarding .dot {
+  width: 8px; height: 8px; border-radius: 999px; background: var(--warn);
+  flex: 0 0 auto; align-self: center;
+}
+.onboarding li.todo a { font-weight: 600; }
+.onboarding li.todo .help { flex: 1 1 240px; }
+
+/* ------------------------------------------------- small phones (T9, 390 px) */
+/* The phone is where a board gets set up — the pairing code is on the wall, so
+   pairing happens standing in front of it, one-handed. Below 430 px (every
+   current phone in portrait) the two-column forms become one column, the
+   "small" density variants grow back to the 44 px tap target they give up on a
+   desktop, and the slot map steps aside for the "Größe" dropdown: HTML5 drag &
+   drop has no touch equivalent, and a 792×272 map is 134 px tall here.
+   The phone-only hint lives in the markup and is revealed by the rule below. */
+.touch-note { display: none; }
+
+@media (max-width: 430px) {
+  main { padding: 12px 10px calc(84px + var(--safe-b)); }
+  .card { padding: 12px 12px; }
+  h1 { font-size: 20px; }
+  .grid { gap: 12px; }
+
+  /* one column: label, field, hint, button — the next control is always below
+     the one you just used, never beside it */
+  .row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .row > input, .row > select, .row > textarea,
+  .row > button, .row > .btn { width: 100%; flex: 1 1 auto; }
+
+  /* 44 px: a thumb, not a cursor. On wide screens .small is 36 px, .tabs a is
+     36 px and a summary is 32 px. */
+  button.small, .btn.small { min-height: var(--tap); padding: 10px 14px; font-size: 14px; }
+  .tabs a { min-height: var(--tap); }
+  summary { min-height: var(--tap); }
+  label.check input { width: 24px; height: 24px; }
+
+  /* the widget editor: the per-widget actions are two half-width targets on
+     their own line, the options below them are one full-width column */
+  details { padding: 10px; }
+  .widget-actions { margin-left: 0; width: 100%; }
+  .widget-actions form { flex: 1 1 120px; }
+  .widget-actions button { width: 100%; }
+
+  /* dragging is a mouse gesture; the phone picks the slot from the dropdown */
+  .slot-map, .drag-hint { display: none; }
+  .touch-note { display: block; }
+}

@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perron"
+version = "0.10.0"
+description = "E-ink departure board: a server that renders frames, an ESP32 that just blits them"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = ["e-ink", "epaper", "esp32", "departure-board", "wiener-linien", "transit", "fastapi"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Framework :: FastAPI",
+    "Topic :: Home Automation",
+    "Topic :: Multimedia :: Graphics",
+]
+authors = [{ name = "klol" }]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "httpx>=0.27",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    # Postgres driver for the compose/production path; SQLite stays the default
+    "psycopg[binary]>=3.2",
+    "pillow>=10.4",
+    "babel>=2.15",
+    "pyhafas>=0.4",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+    "argon2-cffi>=23.1",
+    "apscheduler>=3.10",
+    # passkeys (WebAuthn): registration + usernameless login
+    "webauthn>=2.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "respx>=0.21", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/NoName1805/Perron"
+Issues = "https://github.com/NoName1805/Perron/issues"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+# Templates, CSS and locale catalogues live inside the package: without this the
+# installed app starts fine and then 500s on every page (found by installing the
+# wheel into a clean venv and opening /setup).
+[tool.setuptools.package-data]
+app = ["locales/*.json", "templates/*.html", "static/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B008"]  # umlauts; FastAPI Depends() in defaults
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

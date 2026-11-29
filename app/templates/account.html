@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Konto — Perron{% endblock %}
+{% block body %}
+<h1>Konto</h1>
+<p class="lead">{{ user.email }}{% if user.role == 'admin' %} · Administrator{% endif %}</p>
+
+<div class="grid">
+  <div>
+    <div class="card">
+      <div class="row between">
+        <h2>Passkeys</h2>
+        {% if passkeys %}
+        <span class="badge ok">{{ passkeys|length }} aktiv</span>
+        {% else %}
+        <span class="badge warn">keiner</span>
+        {% endif %}
+      </div>
+      <p class="help" style="margin-top:0">
+        Ein Passkey meldet dich mit Face ID, Fingerabdruck oder Bildschirmsperre an.
+        Er liegt auf deinem Gerät (iCloud-Schlüsselbund, Google Passwortmanager oder
+        ein Sicherheitsschlüssel) — es gibt kein Passwort, das gestohlen werden kann.
+      </p>
+
+      {% for pk in passkeys %}
+      <div class="passkey">
+        <div>
+          <div class="name">{{ pk.name }}</div>
+          <div class="meta">
+            angelegt {{ pk.created_at|dt }}
+            {% if pk.last_used_at %} · zuletzt {{ pk.last_used_at|dt }}{% endif %}
+            {% if pk.backup_state %} · synchronisiert{% endif %}
+          </div>
+        </div>
+        <form method="post" action="/account/passkey/{{ pk.id }}/delete" class="inline"
+              onsubmit="return confirm('Diesen Passkey entfernen?')">
+          <button class="small danger">Entfernen</button>
+        </form>
+      </div>
+      {% endfor %}
+
+      {% if webauthn_supported %}
+      <div style="margin-top:10px">
+        <label for="passkey-name" class="small muted">Name (damit du sie unterscheiden kannst)</label>
+        <div class="row" style="margin-top:4px">
+          <input type="text" id="passkey-name" placeholder="z. B. iPhone von Anna"
+                 autocomplete="off" style="flex:1" maxlength="60">
+          <button class="primary" data-passkey-add>Passkey hinzufügen</button>
+        </div>
+        <p class="help" id="passkey-add-msg" style="margin-top:8px"></p>
+      </div>
+      {% else %}
+      <p class="help">
+        Passkeys brauchen HTTPS (oder localhost). Diese Instanz läuft auf
+        <span class="mono">{{ request.base_url }}</span> — dort kann der Browser keinen
+        Passkey anlegen.
+      </p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Passwort</h2>
+      <p class="help" style="margin-top:0">
+        Das Passwort bleibt als Rückweg bestehen — verlierst du das Telefon, kommst du
+        trotzdem auf dein Board. Ändern geht derzeit nur über die Verwaltung.
+      </p>
+      <p class="small muted">Zuletzt angemeldet:
+        {{ user.last_login_at|dt if user.last_login_at else '—' }}</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>Dieses Gerät installieren</h2>
+      <p class="help" style="margin-top:0">
+        Perron lässt sich als App auf den Home-Bildschirm legen — dann startet es
+        im Vollbild, ohne Adressleiste.
+      </p>
+      <ul class="small" style="padding-left:18px; margin:0">
+        <li><strong>iPhone/iPad (Safari):</strong> Teilen → „Zum Home-Bildschirm“</li>
+        <li><strong>Android (Chrome):</strong> Menü → „App installieren“</li>
+        <li><strong>Desktop (Chrome/Edge):</strong> Symbol in der Adressleiste</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

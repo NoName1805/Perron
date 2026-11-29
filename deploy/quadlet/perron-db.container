@@ -1,0 +1,29 @@
+# Perron database (Postgres 17) — quadlet for perron-host.
+# Drop into ~/.config/containers/systemd/perron-db.container and `systemctl --user daemon-reload`.
+
+[Unit]
+Description=Perron database (Postgres)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=perron-db
+Image=docker.io/library/postgres:17-alpine
+Network=perron.network
+Volume=perron-db-data:/var/lib/postgresql/data:Z
+Environment=POSTGRES_DB=perron
+Environment=POSTGRES_USER=perron
+EnvironmentFile=%h/perron/perron.env
+PublishPort=127.0.0.1:5433:5432
+HealthCmd=pg_isready -U perron -d perron
+HealthInterval=10s
+HealthRetries=6
+HealthStartPeriod=30s
+AutoUpdate=registry
+
+[Service]
+Restart=always
+TimeoutStartSec=180
+
+[Install]
+WantedBy=default.target

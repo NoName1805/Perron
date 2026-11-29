@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Erster Start — Perron{% endblock %}
+{% block body %}
+<h1>Erster Start</h1>
+<p class="lead">Es gibt noch kein Konto. Lege das Verwaltungskonto an — diese Seite
+erscheint nur dieses eine Mal.</p>
+
+<div class="card" style="max-width:520px">
+  <form method="post" action="/setup" class="stack">
+    <div>
+      <label for="email">E-Mail</label><br>
+      <input type="email" id="email" name="email" required autocomplete="username" style="width:100%">
+    </div>
+    <div>
+      <label for="display_name">Name</label><br>
+      <input type="text" id="display_name" name="display_name" style="width:100%">
+    </div>
+    <div>
+      <label for="password">Passwort</label><br>
+      <input type="password" id="password" name="password" required minlength="10"
+             autocomplete="new-password" style="width:100%">
+      <div class="help">Mindestens 10 Zeichen. Länge zählt mehr als Sonderzeichen.</div>
+    </div>
+    <button class="primary" type="submit">Konto anlegen</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Quellen — Perron{% endblock %}
+{% block body %}
+<h1>Datenquellen</h1>
+<p class="lead">Konfiguriert in <span class="mono">data/sources.json</span>. Hier nur lesbar —
+  Quellen zu ändern ist eine Entscheidung für den Betrieb, nicht für die Oberfläche.</p>
+
+<div class="card">
+  <div class="table-wrap"><table>
+    <tr><th>Quelle</th><th>Art</th><th>Zustand</th><th>Zuletzt OK</th><th>Letzter Fehler</th></tr>
+    {% for s in sources %}
+    <tr>
+      <td><strong>{{ s.label }}</strong><br><span class="muted small mono">{{ s.id }}</span></td>
+      <td class="mono small">{{ s.kind }}</td>
+      <td>
+        {% if s.available %}<span class="badge ok">verfügbar</span>
+        {% else %}<span class="badge err">nicht verfügbar</span>{% endif %}
+      </td>
+      <td class="small">{{ s.last_ok_at or '—' }}</td>
+      <td class="small">{{ s.last_error or '—' }}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+</div>
+
+<div class="card">
+  <h2>Was v1 abdeckt</h2>
+  <p class="small">Wien U-Bahn, Straßenbahn und Bus (Wiener Linien OGD, Echtzeit).
+    ÖBB-Züge und Salzburger Busse kommen mit einem v2-Adapter — siehe
+    <span class="mono">docs/EXTENDING.md</span>.</p>
+</div>
+{% endblock %}

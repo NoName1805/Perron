@@ -1,0 +1,441 @@
+{
+  "_comment": "Curated list of FREE, group-friendly activities in Vienna. No scraping, no API: there is no open feed for 'what is free today' (Eventbrite needs a key, wien.gv.at has no events feed, the listicles rotate links). The board shows one per day, chosen deterministically from what fits the weekday/season. `when.weekdays` uses 0=Monday..6=Sunday; `when.months` is 1-12; omit for 'always'. Edit freely — the file is read at boot and on every render.",
+  "activities": [
+    {
+      "id": "wien-museum",
+      "title": "Wien Museum am Karlsplatz",
+      "detail": "Dauerausstellung zur Stadtgeschichte, Eintritt frei. Für Gruppen gut, weil es nicht ausgebucht wird.",
+      "area": "1040, Karlsplatz",
+      "tags": [
+        "museum",
+        "indoor",
+        "regen"
+      ],
+      "link": "https://www.wienmuseum.at/",
+      "when": {
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "mq-hoefe",
+      "title": "MuseumsQuartier Höfe",
+      "detail": "Sitzen, Leute schauen, mitgebrachtes Essen. Die Enzi-Sessel sind gratis, die Museen nicht.",
+      "area": "1070, Museumsplatz",
+      "tags": [
+        "draußen",
+        "kostenlos",
+        "abends"
+      ],
+      "when": {}
+    },
+    {
+      "id": "donaukanal",
+      "title": "Donaukanal ablaufen",
+      "detail": "Von Schwedenplatz bis zur Rossauer Lände, Streetart schauen, Bankerl mitnehmen.",
+      "area": "1010–1200, Donaukanal",
+      "tags": [
+        "spaziergang",
+        "streetart",
+        "draußen"
+      ],
+      "when": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "donauinsel",
+      "title": "Donauinsel – Baden ohne Eintritt",
+      "detail": "Freie Badestellen, Wiese, Grillplätze. Handtuch und Getränk mitnehmen, nichts kostet etwas.",
+      "area": "1220, Donauinsel",
+      "tags": [
+        "bad",
+        "draußen",
+        "sommer"
+      ],
+      "when": {
+        "months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "alte-donau",
+      "title": "Alte Donau Runde",
+      "detail": "U1 bis Alte Donau, dann rundherum. Badeplätze sind frei, Boote nicht.",
+      "area": "1220, Alte Donau",
+      "tags": [
+        "bad",
+        "spaziergang",
+        "draußen"
+      ],
+      "when": {
+        "months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "schlossgarten",
+      "title": "Schlossgarten Schönbrunn",
+      "detail": "Der Garten und der Gloriette-Blick sind frei – nur der Tiergarten kostet.",
+      "area": "1130, Schönbrunn",
+      "tags": [
+        "spaziergang",
+        "draußen"
+      ],
+      "when": {}
+    },
+    {
+      "id": "nussberg",
+      "title": "Nussberg hinauf",
+      "detail": "Weinberge, Blick über die Stadt, Heuriger optional. Der Weg kostet nichts.",
+      "area": "1190, Nussdorf",
+      "tags": [
+        "wandern",
+        "aussicht",
+        "draußen"
+      ],
+      "when": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "kahlenberg",
+      "title": "Kahlenberg & Leopoldsberg",
+      "detail": "Stadtwanderweg 1: rauf mit der Aussicht, runter zu Fuß durch die Weinberge.",
+      "area": "1190, Kahlenberg",
+      "tags": [
+        "wandern",
+        "aussicht",
+        "draußen"
+      ],
+      "when": {
+        "weekdays": [
+          5,
+          6
+        ],
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "id": "lainzer-tiergarten",
+      "title": "Lainzer Tiergarten",
+      "detail": "Wildschweine, alte Mauern, fünf Stunden Wald. Eintritt frei, gutes Schuhwerk nötig.",
+      "area": "1130, Lainz",
+      "tags": [
+        "wandern",
+        "natur",
+        "draußen"
+      ],
+      "when": {
+        "weekdays": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "prater-hauptallee",
+      "title": "Hauptallee im Prater",
+      "detail": "Fünf Kilometer geradeaus, Kastanien, Radler und Jogger. Leihrad nicht nötig.",
+      "area": "1020, Prater",
+      "tags": [
+        "spaziergang",
+        "sport",
+        "draußen"
+      ],
+      "when": {},
+      "link": "https://www.wien.gv.at/umwelt/parks/anlagen/prater.html"
+    },
+    {
+      "id": "flohmarkt-naschmarkt",
+      "title": "Flohmarkt am Naschmarkt",
+      "detail": "Samstags schauen und handeln kostet nichts. Hingehen, nicht kaufen.",
+      "area": "1060, Naschmarkt",
+      "tags": [
+        "markt",
+        "samstag",
+        "draußen"
+      ],
+      "when": {
+        "weekdays": [
+          5
+        ]
+      }
+    },
+    {
+      "id": "naschmarkt-browse",
+      "title": "Naschmarkt durchgehen",
+      "detail": "Oliven probieren, Käse anschauen, Kaffee woanders trinken. Gehen ist gratis.",
+      "area": "1060, Naschmarkt",
+      "tags": [
+        "markt",
+        "essen",
+        "draußen"
+      ],
+      "when": {
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "stadtpark",
+      "title": "Stadtpark mit Decke",
+      "detail": "Wiese, Wasser, Johann-Strauss-Denkmal. Mit Karten und Jause ein ganzer Nachmittag.",
+      "area": "1030, Stadtpark",
+      "tags": [
+        "picknick",
+        "draußen"
+      ],
+      "when": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "link": "https://www.wien.gv.at/umwelt/parks/anlagen/stadtpark.html"
+    },
+    {
+      "id": "burggarten",
+      "title": "Burggarten & Palmenhaus von außen",
+      "detail": "Direkt hinter der Hofburg: Schildkröten im Teich, Freifläche zum Sitzen.",
+      "area": "1010, Burggarten",
+      "tags": [
+        "picknick",
+        "innenstadt"
+      ],
+      "when": {}
+    },
+    {
+      "id": "stadtbibliothek",
+      "title": "Stadtbibliothek am Gürtel",
+      "detail": "Reinsetzen, lesen, WLAN, Zeitungen. Wer nichts ausborgt, zahlt nichts.",
+      "area": "1070, Urban-Loritz-Platz",
+      "tags": [
+        "indoor",
+        "regen",
+        "ruhig"
+      ],
+      "when": {
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "augarten",
+      "title": "Augarten",
+      "detail": "Barock, weite Wege, Flaktturm. Ideal für eine Runde mit Kinderwagen oder Ball.",
+      "area": "1020, Augarten",
+      "tags": [
+        "park",
+        "draußen",
+        "familie"
+      ],
+      "when": {}
+    },
+    {
+      "id": "wienerbergteich",
+      "title": "Wienerbergteich",
+      "detail": "Rundweg ums Wasser, Baden im Sommer, Hunde erlaubt. Weniger los als am Donaukanal.",
+      "area": "1100, Wienerberg",
+      "tags": [
+        "spaziergang",
+        "bad",
+        "draußen"
+      ],
+      "when": {
+        "months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "id": "wilhelminenberg",
+      "title": "Wilhelminenberg-Aussicht",
+      "detail": "Bus 46A oder zu Fuß: Blick über Wien, Wiese davor. Bankerl mitnehmen.",
+      "area": "1160, Ottakring",
+      "tags": [
+        "aussicht",
+        "draußen"
+      ],
+      "when": {}
+    },
+    {
+      "id": "zentralfriedhof",
+      "title": "Zentralfriedhof, alter Teil",
+      "detail": "Komponistengräber, Jugendstil, riesige Alleen. Kein Eintritt, viel Schatten im Sommer.",
+      "area": "1110, Simmering",
+      "tags": [
+        "spaziergang",
+        "geschichte",
+        "draußen"
+      ],
+      "when": {
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "freiwillige-fuehrung",
+      "title": "Free Walking Tour Innenstadt",
+      "detail": "Zahlt man mit Trinkgeld, nicht mit Ticket. Zwei Stunden Geschichte zu Fuß.",
+      "area": "1010, Stephansplatz",
+      "tags": [
+        "führung",
+        "innenstadt",
+        "gruppe"
+      ],
+      "when": {
+        "weekdays": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "mq-sommerkino",
+      "title": "Sommer im MQ",
+      "detail": "Freiluft-Lounges und DJs, Eintritt frei. Getränke selbst mitnehmen ist erlaubt.",
+      "area": "1070, MuseumsQuartier",
+      "tags": [
+        "abends",
+        "sommer",
+        "musik"
+      ],
+      "when": {
+        "weekdays": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "months": [
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "tuerkenschanzpark",
+      "title": "Türkenschanzpark",
+      "detail": "Hügel, Teiche, ein bisschen England. Picknickdecke und Ball reichen.",
+      "area": "1180, Währing",
+      "tags": [
+        "park",
+        "picknick",
+        "draußen"
+      ],
+      "when": {},
+      "link": "https://www.wien.gv.at/umwelt/parks/anlagen/tuerkenschanzpark.html"
+    },
+    {
+      "id": "mariahilfer-freiraum",
+      "title": "Mariahilfer Straße am Sonntag",
+      "detail": "Autofrei, breit, Cafés offen. Bummeln ohne Kaufzwang.",
+      "area": "1060–1070, Mariahilfer Straße",
+      "tags": [
+        "bummel",
+        "sonntag",
+        "indoor-outdoor"
+      ],
+      "when": {
+        "weekdays": [
+          6
+        ]
+      }
+    },
+    {
+      "id": "krieau-trabrennbahn",
+      "title": "Trabrennbahn Krieau, Zuschauerbereich",
+      "detail": "Rennen anschauen kostet als Zuseher nichts. Einsatz nur, wenn man wettet.",
+      "area": "1020, Krieau",
+      "tags": [
+        "sport",
+        "gruppe",
+        "draußen"
+      ],
+      "when": {
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    }
+  ]
+}

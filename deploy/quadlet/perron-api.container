@@ -1,0 +1,32 @@
+# Perron API — quadlet for perron-host.
+# HAProxy terminates TLS and forwards to 10.0.0.x:8099 (see docs/DEPLOY.md).
+# Joins the perron.network so PERRON_DATABASE_URL can say "perron-db:5432".
+
+[Unit]
+Description=Perron API (FastAPI, e-ink departure board)
+After=network-online.target perron-db.service
+Wants=network-online.target
+Requires=perron-db.service
+
+[Container]
+ContainerName=perron-api
+Image=localhost/perron-api:latest
+EnvironmentFile=%h/perron/perron.env
+Network=perron.network
+PublishPort=8099:8099
+Volume=%h/perron/data:/app/data:Z
+Volume=%h/perron/backup:/backup:Z
+# one worker: the session store, the scheduler and the rate limiter are in-process
+Exec=uvicorn app.main:app --host 0.0.0.0 --port 8099 --no-server-header --workers 1 --proxy-headers --forwarded-allow-ips=*
+HealthCmd=python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8099/health', timeout=4).status==200 else 1)"
+HealthInterval=30s
+HealthRetries=3
+HealthStartPeriod=20s
+AutoUpdate=registry
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

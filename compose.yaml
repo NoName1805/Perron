@@ -1,0 +1,51 @@
+# Perron, the easy way: API + Postgres in two containers.
+#
+#   cp .env.example .env && $EDITOR .env     # set POSTGRES_PASSWORD
+#   docker compose up -d --build             # or: podman-compose up -d --build
+#   open http://localhost:8099/setup
+#
+# The API image runs `alembic upgrade head` itself, so the schema is created on
+# first start. Data (the SQLite fallback and the stop cache) is bind-mounted.
+
+name: perron
+
+services:
+  db:
+    image: docker.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_DB: perron
+      POSTGRES_USER: perron
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - perron-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U perron -d perron"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Containerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PERRON_DATABASE_URL: postgresql+psycopg://perron:${POSTGRES_PASSWORD}@db:5432/perron
+      PERRON_BASE_URL: ${PERRON_BASE_URL:-http://localhost:8099}
+      PERRON_ALLOWED_HOSTS: ${PERRON_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      PERRON_SECURE_COOKIES: ${PERRON_SECURE_COOKIES:-0}
+      PERRON_DEVICE_SIGNING: ${PERRON_DEVICE_SIGNING:-optional}
+      PERRON_ALLOW_ANON_FRAMES: ${PERRON_ALLOW_ANON_FRAMES:-1}
+      PERRON_AUTO_CREATE_SCHEMA: "0"
+      PERRON_TRUST_PROXY: "0"
+    ports:
+      - "127.0.0.1:8099:8099"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+volumes:
+  perron-db:

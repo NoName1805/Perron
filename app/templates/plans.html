@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Pläne — Perron{% endblock %}
+{% block body %}
+<h1>Pläne</h1>
+<p class="lead">Ein Plan ist ein Zug, den du erwischen musst. Vor der Abfahrt zeigt das
+  Board eine Karte mit der echtzeitkorrigierten Zeit zum Losgehen.</p>
+
+<div class="card">
+  <h2>Neuer Plan</h2>
+  <form method="post" action="/plans" class="stack">
+    <div class="row">
+      <div style="flex:2">
+        <label class="small muted">Titel</label><br>
+        <input type="text" name="title" required placeholder="Zahnarzt" style="width:100%">
+      </div>
+      <div style="flex:2">
+        <label class="small muted">Board</label><br>
+        <select name="device_id" style="width:100%">
+          {% for d in devices %}<option value="{{ d.id }}">{{ d.label or d.hardware_id }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div style="flex:2">
+        <label class="small muted">Haltestelle</label><br>
+        <input type="text" name="stop_name" required placeholder="Nestroyplatz" style="width:100%">
+      </div>
+      <div style="flex:1">
+        <label class="small muted">Linie</label><br>
+        <input type="text" name="line" required placeholder="U1" style="width:100%">
+      </div>
+      <div style="flex:1">
+        <label class="small muted">Richtung</label><br>
+        <input type="text" name="direction" placeholder="Oberlaa" style="width:100%">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label class="small muted">Datum</label><br>
+        <input type="date" name="target_date">
+      </div>
+      <div>
+        <label class="small muted">Uhrzeit</label><br>
+        <input type="time" name="target_time" required>
+      </div>
+      <div>
+        <label class="small muted">Vorlauf (Minuten bis zum Bahnsteig)</label><br>
+        <input type="number" name="lead_minutes" value="8" min="1" max="60" style="width:110px">
+      </div>
+      <div>
+        <label class="small muted">So lange vorher warnen</label><br>
+        <input type="number" name="warns_before" value="60" min="5" max="240" style="width:110px">
+      </div>
+    </div>
+    <div class="row">
+      <label class="small muted">Wiederholung</label>
+      {% for code, name in [('1','Mo'),('2','Di'),('3','Mi'),('4','Do'),('5','Fr'),('6','Sa'),('7','So')] %}
+        <label class="check"><input type="checkbox" name="weekdays" value="{{ code }}"> {{ name }}</label>
+      {% endfor %}
+      <span class="help">Für einen einmaligen Plan nichts ankreuzen.</span>
+    </div>
+    <button class="primary" type="submit">Plan anlegen</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Deine Pläne</h2>
+  {% if not plans %}
+    <p class="muted">Noch nichts geplant.</p>
+  {% else %}
+    <div class="table-wrap"><table>
+      <tr><th>Plan</th><th>Wann</th><th>Board</th><th>Status</th><th></th></tr>
+      {% for p in plans %}
+      <tr>
+        <td><strong>{{ p.title }}</strong><br>
+          <span class="muted small">{{ p.line }}{% if p.direction %} → {{ p.direction }}{% endif %} · {{ p.stop_name }}</span></td>
+        <td class="small">
+          {# the weekday names come from here, not from strftime('%a'): the server
+             runs in the C locale and would print "Mon" on a German page #}
+          {% set weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] %}
+          {% if p.target_date %}{{ weekdays[p.target_date.weekday()] }} {{ p.target_date.strftime('%d.%m.') }}{% else %}täglich{% endif %}
+          {{ p.target_time.strftime('%H:%M') }}<br>
+          <span class="muted">
+            {%- if p.weekdays %}{{ p.weekdays|join(', ') }}
+            {%- elif p.target_date %}einmalig
+            {%- else %}täglich{% endif -%}
+          </span>
+        </td>
+        <td class="small">{{ p.device.label if p.device else '—' }}</td>
+        <td>{% if p.is_active %}<span class="badge ok">aktiv</span>{% else %}<span class="badge">pausiert</span>{% endif %}</td>
+        <td style="text-align:right">
+          {% if p.is_active and not p.completed_at %}
+          <form method="post" action="/plans/{{ p.id }}/done" class="inline">
+            <button class="small">Erledigt</button>
+          </form>
+          {% endif %}
+          <form method="post" action="/plans/{{ p.id }}/toggle" class="inline">
+            <button class="small">{{ 'Pausieren' if p.is_active else 'Fortsetzen' }}</button>
+          </form>
+          <form method="post" action="/plans/{{ p.id }}/delete" class="inline"
+                onsubmit="return confirm('Diesen Plan löschen?')">
+            <button class="small danger">Löschen</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table></div>
+  {% endif %}
+</div>
+{% endblock %}

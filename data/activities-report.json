@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-27T20:02:52+01:00",
+  "entries": 24,
+  "problems": [],
+  "coverage": {
+    "available_today": 11,
+    "ids": [
+      "wien-museum",
+      "mq-hoefe",
+      "schlossgarten",
+      "prater-hauptallee",
+      "naschmarkt-browse",
+      "burggarten",
+      "stadtbibliothek",
+      "augarten",
+      "wilhelminenberg",
+      "tuerkenschanzpark",
+      "krieau-trabrennbahn"
+    ]
+  },
+  "links_checked": 4,
+  "dead_links": {},
+  "ok": true
+}

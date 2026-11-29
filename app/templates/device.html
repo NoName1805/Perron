@@ -1,0 +1,616 @@
+{% extends "base.html" %}
+{% block title %}{{ device.label or device.hardware_id }} — Perron{% endblock %}
+{% block body %}
+{# One sentence per option field, printed right where the field is (task T2). The
+   data-hint attribute names the input it belongs to, so the test can pair them
+   up and complain about an option that was added without a hint. #}
+{% macro hint(wtype, field) -%}
+  {%- set text = option_hints.get(wtype, {}).get(field) -%}
+  {%- if text %}<span class="help" data-hint="{{ field }}">{{ text }}</span>{% endif -%}
+{%- endmacro %}
+{# T8: a save that only changes what the frame paints posts with HTMX and swaps
+   the preview card in place, so the image refreshes without a page reload. The
+   endpoint comes from here, so `action` (no JavaScript) and `hx-post` (htmx)
+   cannot drift apart. Forms that add, move or remove a widget keep the plain
+   form post: the editor around them has to be redrawn as well. #}
+{% macro live_save(suffix) -%}
+  action="/devices/{{ device.id }}/page/{{ page.id }}/{{ suffix }}" hx-post="/devices/{{ device.id }}/page/{{ page.id }}/{{ suffix }}" hx-target="#preview-card" hx-swap="outerHTML" hx-select="#preview-card"
+{%- endmacro %}
+<div class="row between">
+  <div>
+    <h1>{{ device.label or device.hardware_id }}</h1>
+    <p class="lead mono small">{{ device.hardware_id }} · {{ device.chip_model or 'Chip unbekannt' }}
+      · Konfig v{{ device.config_version }}
+      {% if device.last_seen_at %} · zuletzt gesehen {{ device.last_seen_at|dt }}{% else %} · noch nie gesehen{% endif %}</p>
+  </div>
+  <div class="row">
+    <a class="btn small" href="/">← Boards</a>
+    <form method="post" action="/devices/{{ device.id }}/rotate" class="inline"
+          onsubmit="return confirm('Token erneuern? Das Board muss mit dem neuen Token neu gekoppelt werden — ist es online, holt es ihn beim nächsten Herzschlag.')">
+      <button class="small">Token erneuern</button>
+    </form>
+    <form method="post" action="/devices/{{ device.id }}/revoke" class="inline"
+          onsubmit="return confirm('Dieses Board sperren? Es bekommt dann keine Bilder mehr.')">
+      <button class="small danger">Sperren</button>
+    </form>
+  </div>
+</div>
+
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>Board</h2>
+      <form method="post" action="/devices/{{ device.id }}/label" class="row">
+        <input type="text" name="label" value="{{ device.label }}" placeholder="Küche" style="flex:1">
+        <button class="small">Namen speichern</button>
+      </form>
+      <form method="post" action="/devices/{{ device.id }}/locale" class="row" style="margin-top:10px">
+        <label class="small muted">Sprache</label>
+        <select name="locale">
+          <option value="de" {{ 'selected' if config.locale == 'de' }}>Deutsch</option>
+          <option value="en" {{ 'selected' if config.locale == 'en' }}>Englisch</option>
+        </select>
+        <button class="small">Speichern</button>
+      </form>
+      <form method="post" action="/devices/{{ device.id }}/schedule" class="row" style="margin-top:10px">
+        <label class="small muted">Versorgung</label>
+        <select name="power">
+          <option value="usb" {{ 'selected' if config.schedule.power == 'usb' }}>USB (immer an)</option>
+          <option value="battery" {{ 'selected' if config.schedule.power == 'battery' }}>Akku</option>
+        </select>
+        <label class="small muted">Aktualisierung</label>
+        <select name="refresh_s">
+          {% for s in [20, 30, 60, 120, 300] %}
+          <option value="{{ s }}" {{ 'selected' if (config.schedule.refresh_s or 60) == s }}>{{ s }} s</option>
+          {% endfor %}
+        </select>
+        <button class="small">Speichern</button>
+      </form>
+      <form method="post" action="/devices/{{ device.id }}/rotation" class="row" style="margin-top:10px">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <label class="check">
+          <input type="checkbox" name="enabled" value="1"
+                 {{ 'checked' if config.rotation and config.rotation.enabled }}>
+          Seiten rotieren
+        </label>
+        <select name="dwell_s">
+          {% for secs in [30, 60, 120, 300] %}
+          <option value="{{ secs }}" {{ 'selected' if (config.rotation.dwell_s or 60) == secs }}>{{ secs }} s</option>
+          {% endfor %}
+        </select>
+        <button class="small">Speichern</button>
+      </form>
+      <p class="help" style="margin-top:6px">
+        {{ pages|length }} Seite{% if pages|length != 1 %}n{% endif %} — bei Rotation
+        zeigt das Board jede Seite {{ config.rotation.dwell_s or 60 }} s lang.
+      </p>
+      <p class="help" style="margin-top:10px">
+        Token-Präfix <span class="mono">{{ device.token_prefix or '—' }}</span> ·
+        Status <span class="mono">{{ state_label(device.state) }}</span>
+      </p>
+    </div>
+
+    <div class="card" id="home">
+      <div class="row between">
+        <h2>Zuhause</h2>
+        {% if config.home %}<span class="badge ok">gesetzt</span>{% endif %}
+      </div>
+      {% if config.home %}
+      <p class="help" style="margin-top:0">
+        <strong>{{ config.home.address }}</strong><br>
+        Haltestelle {{ config.home.stop_name or config.home.stop_id }}
+        · {{ config.home.walk_min }} Min. zu Fuß
+        <span class="mono small">({{ config.home.stop_id }})</span>
+      </p>
+      <form method="post" action="/devices/{{ device.id }}/home" style="margin-bottom:10px">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <input type="hidden" name="clear" value="1">
+        <button class="small danger">Entfernen</button>
+      </form>
+      {% else %}
+      <p class="help" style="margin-top:0">
+        Wo du losgehst. Wird in „Losgehen“-Karten benutzt, damit du nicht auf jeder
+        Seite dieselbe Haltestelle eintragen musst.
+      </p>
+      {% endif %}
+      <input type="search" name="q" placeholder="Adresse, z. B. Afrikanergasse 7, Wien"
+             autocomplete="off" style="width:100%"
+             hx-get="/home-search" hx-trigger="input changed delay:450ms, search"
+             hx-target="#home-results"
+             hx-vals='{"device_id": "{{ device.id }}"}'>
+      <div id="home-results" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <div class="row between">
+        <h2>Seiten</h2>
+      </div>
+      <div class="tabs">
+        {% for p in pages %}
+          <a href="/devices/{{ device.id }}?page={{ p.id }}"
+             class="{{ 'active' if p.id == page.id }}">{{ p.name or p.id }}</a>
+        {% endfor %}
+      </div>
+      <form method="post" action="/devices/{{ device.id }}/page/new" class="row" id="add-page">
+        <input type="text" name="name" placeholder="Neue Seite, z. B. Küche" style="flex:1">
+        <select name="layout">
+          {% for name in layouts %}<option value="{{ name }}">{{ name }}</option>{% endfor %}
+        </select>
+        <button class="small">Seite hinzufügen</button>
+      </form>
+    </div>
+
+    {% if page %}
+    <div class="card">
+      <div class="row between">
+        <h2>{{ page.name or page.id }}</h2>
+        <div class="row">
+          {# T7: copy name + layout + widgets under a fresh id. #}
+          <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/duplicate"
+                class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
+            <button class="small">Seite duplizieren</button>
+          </form>
+          <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/delete"
+                class="inline" onsubmit="return confirm('Diese Seite löschen?')">
+            <button class="small danger">Seite löschen</button>
+          </form>
+        </div>
+      </div>
+      <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/rename" class="row">
+        <input type="text" name="name" value="{{ page.name }}" style="flex:1">
+        <select name="layout">
+          {% for name in layouts %}
+            <option value="{{ name }}" {{ 'selected' if page.layout == name }}>{{ name }}</option>
+          {% endfor %}
+        </select>
+        <button class="small">Speichern</button>
+      </form>
+
+      {# T5: the layout as a map of the 792×272 frame. Every cell is a drop
+         target; a filled one can be dragged. app.js does the drag & drop and
+         posts the new slot to the URL in data-slot-url. #}
+      <h3 style="margin-top:18px">Plätze</h3>
+      <div class="slot-map" data-slot-url="/devices/{{ device.id }}/page/{{ page.id }}/widget">
+        {% for cell in slot_map %}
+        <div class="slot{{ ' filled' if cell.index is not none }}"
+             style="left:{{ cell.x }}%;top:{{ cell.y }}%;width:{{ cell.w }}%;height:{{ cell.h }}%"
+             data-slot="{{ cell.name }}"
+             {% if cell.index is not none %}draggable="true" data-widget="{{ cell.index }}"{% endif %}>
+          <span class="slot-name mono">{{ cell.name }}</span>
+          {% if cell.index is not none %}
+            <span class="slot-type">{{ cell.type }}</span>
+          {% else %}
+            <span class="slot-free">frei</span>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <p class="help drag-hint" style="margin-top:0">
+        Ziehe ein Widget auf einen anderen Platz. Ist der Platz belegt, tauschen
+        die beiden Widgets — die Änderung wird sofort gespeichert und das Board
+        lädt sie beim nächsten Abruf.
+      </p>
+      {# T9: the map is a mouse gesture and shrinks to 134 px on a phone, so the
+         small-screen pass hides map and drag hint and shows this instead. #}
+      <p class="help touch-note" style="margin-top:0">
+        Ziehen funktioniert nur mit Maus oder Trackpad. Auf dem Handy wählst du
+        den Platz beim Widget unter <strong>Größe</strong> — dort steht bei jedem
+        Platz, ob er frei ist und wie groß er wird.
+      </p>
+
+      <h3 style="margin-top:18px">Widgets</h3>
+      {% if not page.widgets %}
+      <div class="empty-state">
+        <strong>Diese Seite hat noch keine Widgets.</strong>
+        <p>Wähle unten einen Widget-Typ und einen Platz und klicke auf
+          „Widget hinzufügen“ — zum Beispiel „transit.monitor“ für Abfahrten.</p>
+        <a class="btn small primary" href="#add-widget">Widget hinzufügen</a>
+      </div>
+      {% endif %}
+      {% for w in page.widgets %}
+        {% set wi = loop.index0 %}
+        <details open style="margin-bottom:8px">
+          <summary>
+            <span class="mono small">{{ w.slot }}</span> · {{ w.type }}
+            {# T7: copy the widget into the first free cell of this layout. #}
+            <span class="widget-actions">
+              <form method="post"
+                    action="/devices/{{ device.id }}/page/{{ page.id }}/widget/{{ wi }}/duplicate"
+                    class="inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf }}">
+                <button class="small">Duplizieren</button>
+              </form>
+              <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/widget/{{ wi }}/delete"
+                    class="inline"
+                    onsubmit="return confirm('Dieses Widget entfernen?')">
+                <button class="small danger">Entfernen</button>
+              </form>
+            </span>
+          </summary>
+
+          {# every widget says what it does before you touch its options #}
+          <p class="help" style="margin-top:8px">{{ widget_descriptions.get(w.type, '') }}</p>
+
+          {# T6: "Größe" — move the widget to a bigger cell. The px numbers come
+             from LAYOUTS, and a filled cell is swapped, never overwritten. #}
+          <p class="help size-picker" style="margin-top:8px">
+            {% set cur = (slot_map | selectattr('name', 'equalto', w.slot) | list | first) %}
+            Aktuell: {% if cur %}<span class="mono">{{ cur.w_px }} × {{ cur.h_px }} px</span>
+            ({{ w.slot }}){% else %}unbekannter Platz{% endif %}.
+            {% if resize.has_free %}
+              Ein anderer Platz macht das Widget größer oder kleiner — ein belegter
+              Platz tauscht mit dem Widget, das dort liegt.
+            {% elif resize.hint %}
+              Diese Aufteilung hat keinen freien Platz mehr. Deutlich mehr Fläche
+              bekommt das Widget mit der Aufteilung
+              <span class="mono">{{ resize.hint.layout }}</span> — dort misst die
+              größte Zelle {{ resize.hint.w }} × {{ resize.hint.h }} px.
+            {% else %}
+              Diese Aufteilung hat keinen freien Platz mehr und keine andere
+              Aufteilung bietet eine größere Zelle — lege oben eine neue Seite mit
+              einem größeren Layout an.
+            {% endif %}
+          </p>
+          {% if slot_map|length > 1 %}
+          <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/widget/{{ wi }}/slot"
+                class="row" style="margin-top:6px">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
+            <label class="small muted" for="size-{{ wi }}">Größe</label>
+            <select name="slot" id="size-{{ wi }}">
+              {% for cell in slot_map %}<option value="{{ cell.name }}"{{ ' selected' if cell.name == w.slot }}>{{ cell.name }} — {{ cell.w_px }} × {{ cell.h_px }} px{{ ' (frei)' if cell.index is none }}{{ ' (belegt — wird getauscht)' if cell.index is not none and cell.name != w.slot }}{{ ' (aktuell)' if cell.name == w.slot }}</option>
+              {% endfor %}
+            </select>
+            <button class="small">Übernehmen</button>
+          </form>
+          {% endif %}
+
+          <div class="widget-options" data-widget-type="{{ w.type }}">
+          {% if w.type == 'transit.monitor' %}
+            {% set watches = w.options.watch or [] %}
+            <div style="margin-top:10px">
+              {% for watch in watches %}
+                <div class="card" style="background:var(--bg);margin-bottom:8px">
+                  <div class="row between">
+                    <div>
+                      <strong>{{ watch.label or watch.stop_id }}</strong>
+                      <span class="muted small mono">{{ watch.stop_id }}</span>
+                      {% if watch.source and watch.source != 'wl' %}
+                        <span class="badge">{{ watch.source }}</span>
+                      {% endif %}
+                    </div>
+                    <div class="row">
+                      <form method="post"
+                            action="/devices/{{ device.id }}/page/{{ page.id }}/station/{{ loop.index0 }}/relearn"
+                            class="inline">
+                        <input type="hidden" name="widget" value="{{ wi }}">
+                        <button class="small" title="Beim Anbieter neu abfragen, welche Linien hier halten">Linien neu laden</button>
+                      </form>
+                      <form method="post"
+                            action="/devices/{{ device.id }}/page/{{ page.id }}/station/{{ loop.index0 }}/delete"
+                            class="inline">
+                        <input type="hidden" name="widget" value="{{ wi }}">
+                        <button class="small danger">Entfernen</button>
+                      </form>
+                    </div>
+                  </div>
+                  <form method="post" class="stack" style="margin-top:8px"
+                        {{ live_save('station/' ~ loop.index0 ~ '/lines') }}>
+                    <input type="hidden" name="widget" value="{{ wi }}">
+                    <div>
+                      {% if watch.known_lines %}
+                        {% for line in watch.known_lines %}
+                          <label class="check">
+                            <input type="checkbox" name="lines" value="{{ line }}"
+                                   {{ 'checked' if line in (watch.lines or []) }}>
+                            {{ line }}
+                          </label>
+                        {% endfor %}
+                        <input type="text" name="lines_text" placeholder="+ Linie fehlt?"
+                               style="width:118px;margin-left:6px" class="small">
+                        <div class="help" style="margin-top:4px">
+                          Alle Linien an dieser Haltestelle. Eine fehlt? Tippe sie oben ein
+                          oder drücke „Linien neu laden“.
+                        </div>
+                      {% else %}
+                        <input type="text" name="lines_text" value="{{ (watch.lines or [])|join(', ') }}"
+                               placeholder="4, 7 — leer lassen für alle Linien" style="width:100%">
+                      {% endif %}
+                      {{ hint('transit.monitor', 'lines') }}
+                      {{ hint('transit.monitor', 'lines_text') }}
+                    </div>
+                    <div class="row">
+                      <label class="small muted">Zeilen</label>
+                      <input type="number" name="rows" min="1" max="6" value="{{ watch.rows or 3 }}" style="width:80px">
+                      {{ hint('transit.monitor', 'rows') }}
+                      <label class="small muted">Richtung</label>
+                      <input type="text" name="direction" value="{{ watch.direction or '' }}"
+                             placeholder="egal" style="width:130px">
+                      {{ hint('transit.monitor', 'direction') }}
+                      <button class="small">Speichern</button>
+                    </div>
+                  </form>
+                </div>
+              {% endfor %}
+            </div>
+
+            <div style="margin-top:12px">
+              <label class="small muted">Haltestelle hinzufügen</label>
+              <div class="row" style="margin-bottom:6px">
+                {% if sources|length > 1 %}
+                <select id="src-{{ page.id }}-{{ loop.index0 }}" name="source" style="max-width:200px">
+                  {% for s in sources %}<option value="{{ s.id }}">{{ s.label }}</option>{% endfor %}
+                </select>
+                {% endif %}
+                <input type="search" name="q" placeholder="Haltestelle suchen…" autocomplete="off"
+                       hx-get="/search" hx-trigger="input changed delay:350ms, search"
+                       hx-target="#search-{{ page.id }}-{{ loop.index0 }}"
+                       hx-include="#src-{{ page.id }}-{{ loop.index0 }}"
+                       hx-vals='{"device_id": "{{ device.id }}", "page_id": "{{ page.id }}", "widget": "{{ loop.index0 }}"}'
+                       style="flex:1">
+                {{ hint('transit.monitor', 'q') }}
+              </div>
+              <div id="search-{{ page.id }}-{{ loop.index0 }}" class="small" style="margin-top:6px"></div>
+            </div>
+          {% elif w.type in ('weather.now', 'weather.days', 'weather.air', 'sun.times') %}
+            <div style="margin-top:10px">
+              <p class="help" style="margin-top:0">
+                {% if w.options.place %}
+                  Angezeigt: <strong>{{ w.options.place }}</strong>
+                  <span class="mono small">{{ w.options.lat }}, {{ w.options.lon }}</span>
+                  {% if w.options.tz %}<span class="muted small">· {{ w.options.tz }}</span>{% endif %}
+                {% else %}
+                  <span class="badge warn">kein Ort</span>
+                {% endif %}
+              </p>
+              {% if not w.options.place %}
+              <div class="empty-state">
+                <strong>Kein Ort gewählt.</strong>
+                <p>Ohne Ort kann das Wetter nichts anzeigen. Suche unten nach einer
+                  Stadt oder einem Ort und wähle den passenden Treffer aus.</p>
+                <a class="btn small primary" href="#geo-q-{{ page.id }}-{{ wi }}">Ort suchen</a>
+              </div>
+              {% endif %}
+              <label class="small muted">Ort suchen</label>
+              <div class="row" style="margin-top:4px">
+                <input type="search" name="q" placeholder="Stadt oder Ort, z. B. Wien" autocomplete="off"
+                       id="geo-q-{{ page.id }}-{{ wi }}"
+                       hx-get="/geo" hx-trigger="input changed delay:350ms, search"
+                       hx-target="#geo-{{ page.id }}-{{ wi }}"
+                       hx-vals='{"device_id": "{{ device.id }}", "page_id": "{{ page.id }}", "widget": "{{ wi }}"}'
+                       style="flex:1">
+                {{ hint(w.type, 'q') }}
+              </div>
+              <div id="geo-{{ page.id }}-{{ wi }}" style="margin-top:8px"></div>
+
+              {% if w.type == 'weather.days' and w.options.place %}
+              <form method="post" class="row" style="margin-top:10px" {{ live_save('place') }}>
+                <input type="hidden" name="csrf_token" value="{{ csrf }}">
+                <input type="hidden" name="widget" value="{{ wi }}">
+                <label class="small muted">Tage</label>
+                <select name="days">
+                  {% for d in [2, 3, 4, 5] %}
+                  <option value="{{ d }}" {{ 'selected' if (w.options.days or 3) == d }}>{{ d }}</option>
+                  {% endfor %}
+                </select>
+                {{ hint('weather.days', 'days') }}
+                <button class="small">Speichern</button>
+              </form>
+              {% endif %}
+
+              {% if w.options.place %}
+              <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/place" style="margin-top:8px">
+                <input type="hidden" name="csrf_token" value="{{ csrf }}">
+                <input type="hidden" name="widget" value="{{ wi }}">
+                <input type="hidden" name="clear" value="1">
+                <button class="small danger">Ort entfernen</button>
+              </form>
+              {% endif %}
+            </div>
+
+          {% elif w.type == 'stocks.quote' %}
+            <form method="post" style="margin-top:10px" {{ live_save('symbols') }}>
+              <input type="hidden" name="csrf_token" value="{{ csrf }}">
+              <input type="hidden" name="widget" value="{{ wi }}">
+              <label class="small muted">Symbole (bis zu 4, mit Komma getrennt)</label>
+              <div class="row" style="margin-top:4px">
+                <input type="text" name="symbols" value="{{ (w.options.symbols or [])|join(', ') }}"
+                       placeholder="AAPL, ATX, EURUSD=X" style="flex:1">
+                <button class="small">Speichern</button>
+                {{ hint('stocks.quote', 'symbols') }}
+              </div>
+              <p class="help" style="margin-top:6px">
+                Yahoo-Ticker: <span class="mono">AAPL</span>, Indizes wie <span class="mono">^GSPC</span>
+                oder <span class="mono">ATX</span>, Währungen wie <span class="mono">EURUSD=X</span>.
+                Die Kurse sind verzögert und keine Anlageberatung.
+              </p>
+            </form>
+
+          {% elif w.type == 'plan.leave' %}
+            {% if not w.options.need_by %}
+            <div class="empty-state">
+              <strong>Keine Deadline gesetzt.</strong>
+              <p>Ohne „Spätestens da“ weiß die Karte nicht, welchen Zug du erreichen
+                musst. Trage unten eine Uhrzeit ein, z. B. 00:12 für den letzten Zug.</p>
+              <a class="btn small primary" href="#leave-need-by-{{ page.id }}-{{ wi }}">Deadline eintragen</a>
+            </div>
+            {% endif %}
+            <form method="post" class="stack" style="margin-top:10px" {{ live_save('leave') }}>
+              <input type="hidden" name="csrf_token" value="{{ csrf }}">
+              <input type="hidden" name="widget" value="{{ wi }}">
+              <div class="row">
+                <label class="small muted">Von Haltestelle</label>
+                <input type="text" name="stop_id" value="{{ w.options.stop_id or '' }}"
+                       placeholder="Haltestellen-ID, z. B. 60200916" style="flex:1">
+                <input type="text" name="label" value="{{ w.options.label or '' }}"
+                       placeholder="Ziel, z. B. Hbf" style="width:130px">
+              </div>
+              {{ hint('plan.leave', 'stop_id') }}
+              {{ hint('plan.leave', 'label') }}
+              <div class="row">
+                <label class="small muted">Gehen</label>
+                <input type="number" name="walk_min" min="0" max="120"
+                       value="{{ w.options.walk_min if w.options.walk_min is not none else 10 }}" style="width:80px">
+                {{ hint('plan.leave', 'walk_min') }}
+                <label class="small muted">Fahrt</label>
+                <input type="number" name="ride_min" min="0" max="180"
+                       value="{{ w.options.ride_min if w.options.ride_min is not none else 15 }}" style="width:80px">
+                {{ hint('plan.leave', 'ride_min') }}
+                <label class="small muted">Spätestens da</label>
+                <input type="text" name="need_by" value="{{ w.options.need_by or '' }}"
+                       placeholder="00:12" style="width:90px"
+                       id="leave-need-by-{{ page.id }}-{{ wi }}">
+                {{ hint('plan.leave', 'need_by') }}
+              </div>
+              <div class="row">
+                <label class="small muted">Richtung (optional)</label>
+                <input type="text" name="towards" value="{{ w.options.towards or '' }}"
+                       placeholder="z. B. Reumannplatz" style="flex:1">
+                {{ hint('plan.leave', 'towards') }}
+                <button class="small primary">Speichern</button>
+              </div>
+              <p class="help" style="margin-top:6px">
+                Das Board nimmt die <strong>letzte</strong> Abfahrt, die bei „Fahrt“ Minuten
+                noch vor „Spätestens da“ ankommt, und zieht „Gehen“ ab — also die Uhrzeit,
+                zu der du aus der Tür musst. „Spätestens da“ ist der Zug, den du nicht
+                verpassen darfst (z. B. der letzte nach St. Pölten).
+              </p>
+            </form>
+
+          {% elif w.type == 'activity.today' %}
+            <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/activity" class="stack" style="margin-top:10px">
+              <input type="hidden" name="csrf_token" value="{{ csrf }}">
+              <input type="hidden" name="widget" value="{{ wi }}">
+              <div class="row">
+                <label class="small muted">Andere Idee</label>
+                <input type="number" name="offset" min="0" max="30" style="width:80px"
+                       value="{{ w.options.offset or 0 }}">
+                <button class="small primary">Speichern</button>
+              </div>
+              <p class="help" style="margin:0">
+                <strong>Andere Idee</strong> verschiebt die Auswahl
+                (0 = die Idee des Tages, 1 = die nächste, …).
+              </p>
+              <div class="row">
+                <label class="small muted">Nur mit Tag</label>
+                <input type="text" name="tag" value="{{ w.options.tag or '' }}"
+                       placeholder="z. B. indoor, wandern, bad" style="flex:1">
+                <label class="small muted">Nur im Bezirk</label>
+                <input type="text" name="area" value="{{ w.options.area or '' }}"
+                       placeholder="z. B. 1020" style="width:110px">
+              </div>
+              <p class="help" style="margin:0">
+                Beides ist optional. Passt am Tag nichts zum Filter, zeigt das Board
+                trotzdem eine freie Idee statt einer leeren Kachel.
+              </p>
+            </form>
+
+          {% elif w.type == 'countdown' %}
+            <form method="post" class="row" style="margin-top:10px" {{ live_save('countdown') }}>
+              <input type="hidden" name="csrf_token" value="{{ csrf }}">
+              <input type="hidden" name="widget" value="{{ wi }}">
+              <input type="date" name="date" value="{{ w.options.date or '' }}">
+              {{ hint('countdown', 'date') }}
+              <input type="text" name="label" value="{{ w.options.label or '' }}"
+                     placeholder="z. B. Weihnachten" style="flex:1">
+              {{ hint('countdown', 'label') }}
+              <button class="small">Speichern</button>
+            </form>
+
+          {% elif w.type == 'egg' %}
+            <form method="post" class="row" style="margin-top:10px" {{ live_save('egg') }}>
+              <input type="hidden" name="csrf_token" value="{{ csrf }}">
+              <input type="hidden" name="widget" value="{{ wi }}">
+              <label class="small muted">Wahrscheinlichkeit</label>
+              <input type="number" name="chance" min="0" max="100"
+                     value="{{ w.options.chance if w.options.chance is not none else 15 }}" style="width:80px">
+              {{ hint('egg', 'chance') }}
+              <button class="small">Speichern</button>
+            </form>
+
+          {% else %}
+            <p class="help" style="margin-top:8px">Dieser Widget-Typ hat keine Optionen.</p>
+          {% endif %}
+          </div>
+        </details>
+      {% endfor %}
+
+      <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/widget/add" class="row" style="margin-top:12px" id="add-widget">
+        <select name="type" id="widget-type">
+          {% for t in widget_types %}<option value="{{ t }}" title="{{ widget_descriptions.get(t, '') }}">{{ t }}</option>{% endfor %}
+        </select>
+        <select name="slot">
+          {% for s in slots %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+        </select>
+        <button class="small">Widget hinzufügen</button>
+      </form>
+      <p class="help" id="widget-type-help" style="margin-top:6px">
+        {{ widget_descriptions.get(widget_types[0], '') }}
+      </p>
+      <script>
+        // Show the highlighted type's description below the dropdown: you pick a
+        // widget by what it does, not by its id.
+        (function () {
+          var select = document.getElementById('widget-type');
+          var help = document.getElementById('widget-type-help');
+          if (!select || !help) return;
+          var show = function () {
+            var option = select.options[select.selectedIndex];
+            help.textContent = (option && option.title) || '';
+          };
+          select.addEventListener('change', show);
+          show();
+        })();
+      </script>
+      <p class="help" style="margin-top:8px">
+        Layout <span class="mono">{{ page.layout }}</span> hat
+        {{ slots|length }} {% if slots|length == 1 %}Platz{% else %}Plätze{% endif %}
+        (<span class="mono">{{ slots|join(', ') }}</span>).
+        {% if slots|length < 4 %}
+          Wetter und Kurse brauchen eine eigene Zelle — dafür das Layout
+          {% for name in ['split', 'tiles', 'focus'] %}<span class="mono">{{ name }}</span>{% if not loop.last %} oder {% endif %}{% endfor %}
+          wählen (<span class="mono">focus</span>: Banner + Hauptfläche + Fußzeile,
+          <span class="mono">split</span>: Abfahrten links, drei Zellen rechts).
+        {% endif %}
+      </p>
+    </div>
+    {% else %}
+    <div class="card empty-state" id="no-pages">
+      <h2>Noch keine Seite</h2>
+      <p>Ein Board braucht mindestens eine Seite. Lege oben im Feld „Neue Seite“
+        einen Namen fest und klicke auf „Seite hinzufügen“.</p>
+      <a class="btn primary" href="#add-page">Erste Seite anlegen</a>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if page %}
+  <div>
+    {# T8: the swap target for a save. The save forms below post with HTMX and
+       replace this card (and nothing else), so the frame comes back without a
+       page reload; the stamp says when it was drawn. #}
+    <div class="card" id="preview-card">
+      <div class="row between">
+        <h2>Vorschau</h2>
+        <div class="row">
+          <span class="help mono" data-preview-time="{{ preview.time }}">Stand {{ preview.time }}</span>
+          <a class="btn small"
+             href="/devices/{{ device.id }}/preview.png?page={{ page.id }}&v={{ preview.version }}&t={{ preview.token }}"
+             target="_blank">Öffnen</a>
+        </div>
+      </div>
+      {# htmx swaps this card and nothing else, so after a save the flash has to
+         ride along inside it — the banner at the top of the page is not swapped. #}
+      {% if fragment and (msg or err) %}
+      <div class="msg {{ 'err' if err else 'ok' }}">{{ err or msg }}</div>
+      {% endif %}
+      <div class="preview">
+        <img src="/devices/{{ device.id }}/preview.png?page={{ page.id }}&v={{ preview.version }}&t={{ preview.token }}"
+             alt="Vorschau von {{ page.name }}">
+      </div>
+      <p class="help" style="margin-top:8px">Genau der 792 × 272 px große Rahmen, den das Board zeichnet.</p>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

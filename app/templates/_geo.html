@@ -1,0 +1,23 @@
+{% if query|length < 2 %}
+  <p class="muted">Tippe mindestens zwei Buchstaben einer Stadt oder eines Orts ein.</p>
+{% elif not results %}
+  <p class="muted">Nichts gefunden für „{{ query }}“.</p>
+{% else %}
+  <div class="results">
+    {% for r in results %}
+    <form method="post" action="/devices/{{ device_id }}/page/{{ page_id }}/place" class="result">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <input type="hidden" name="widget" value="{{ widget }}">
+      <input type="hidden" name="place" value="{{ r.name }}">
+      <input type="hidden" name="lat" value="{{ r.lat }}">
+      <input type="hidden" name="lon" value="{{ r.lon }}">
+      <input type="hidden" name="tz" value="{{ r.timezone }}">
+      <div class="result-text">
+        <strong>{{ r.name }}</strong>
+        <span class="muted small">{{ r.detail }}{% if r.population %} · {{ r.population }} Einw.{% endif %}</span>
+      </div>
+      <button class="small primary">Übernehmen</button>
+    </form>
+    {% endfor %}
+  </div>
+{% endif %}

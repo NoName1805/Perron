@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "id": "wl",
+      "kind": "wienerlinien_ogd",
+      "label": "Wiener Linien",
+      "options": {
+        "ttl_s": 30,
+        "min_interval_s": 15
+      }
+    },
+    {
+      "id": "svv",
+      "kind": "salzburg_svv",
+      "label": "VAO HAFAS (Salzburg + ÖBB trains)",
+      "options": {
+        "ttl_s": 60,
+        "min_interval_s": 30
+      }
+    }
+  ]
+}

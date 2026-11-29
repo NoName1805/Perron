@@ -1,0 +1,32 @@
+{% if query|length < 3 %}
+  <p class="muted small">Straße und Nummer eingeben, z. B. „Afrikanergasse 7, Wien“.</p>
+{% elif not rows %}
+  <p class="muted small">Keine Adresse gefunden für „{{ query }}“.</p>
+{% else %}
+  <div class="results">
+    {% for row in rows %}
+      {% set place = row.place %}
+      {% set stop = row.stops[0] if row.stops else none %}
+      <form method="post" action="/devices/{{ device_id }}/home" class="result">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <input type="hidden" name="address" value="{{ place.name }}">
+        <input type="hidden" name="lat" value="{{ place.lat }}">
+        <input type="hidden" name="lon" value="{{ place.lon }}">
+        <input type="hidden" name="stop_id" value="{{ stop.stop_id if stop else '' }}">
+        <input type="hidden" name="stop_name" value="{{ stop.name if stop else '' }}">
+        <input type="hidden" name="walk_min" value="{{ stop.walk_min if stop else 5 }}">
+        <div class="result-text">
+          <strong>{{ place.name }}</strong>
+          <span class="muted small">
+            {% if stop %}
+              {{ stop.name }} · {{ stop.distance_m }} m · {{ stop.walk_min }} Min. zu Fuß
+            {% else %}
+              keine Haltestelle in der Nähe gefunden
+            {% endif %}
+          </span>
+        </div>
+        <button class="small primary">Übernehmen</button>
+      </form>
+    {% endfor %}
+  </div>
+{% endif %}

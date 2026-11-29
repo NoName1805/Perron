@@ -1,0 +1,11 @@
+[Unit]
+Description=Perron nightly database backup
+Documentation=file://%h/perron/README.md
+After=perron-db.service
+Wants=perron-db.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/perron-backup
+Nice=10
+IOSchedulingClass=idle

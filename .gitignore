@@ -1,0 +1,36 @@
+# --- python / venv ---------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- firmware build output ------------------------------------------------
+firmware/.pio/
+# Personal build inputs, symlinked to ~/.config/perron/* (0600) on the bench
+# machine: the Wi-Fi PSK and the real server hostname. The repo builds fine
+# without them (portal-only onboarding, placeholder server).
+firmware/include/wifi_dev.h
+firmware/include/server_dev.h
+
+# --- local state ----------------------------------------------------------
+data/*.db
+data/cache/
+*.log
+*.dump
+.DS_Store
+
+# --- secrets --------------------------------------------------------------
+.env
+perron.env
+deploy/perron.env
+
+# --- loops / scratch ------------------------------------------------------
+loop-logs/
+
+# Work journals and generated audio summaries stay on the machine they were
+# written on; they describe one deployment, not the project.
+summaries/

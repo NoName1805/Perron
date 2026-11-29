@@ -1,0 +1,26 @@
+{
+  "name": "Perron — Abfahrtstafel",
+  "short_name": "Perron",
+  "description": "E-Paper-Abfahrtstafel: Abfahrten, Wetter, Pläne — konfiguriert vom Handy.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f6f6f4",
+  "theme_color": "#141414",
+  "categories": ["travel", "utilities", "productivity"],
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Meine Boards", "short_name": "Boards", "url": "/", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Pläne", "short_name": "Pläne", "url": "/plans", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Board koppeln", "short_name": "Koppeln", "url": "/enroll", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

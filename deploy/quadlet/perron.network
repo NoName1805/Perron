@@ -1,0 +1,12 @@
+# Perron private network — the API reaches Postgres by container name.
+#
+# Why this exists: with rootless pasta each container gets its own network
+# namespace, so a DATABASE_URL pointing at 127.0.0.1:5433 resolves to the API
+# container's own loopback and fails with "Connection refused". A user-defined
+# network gives us DNS (`perron-db`) and keeps the two containers off each
+# other's loopback.
+#
+# Drop into ~/.config/containers/systemd/perron.network
+
+[Network]
+NetworkName=perron

@@ -1,0 +1,2042 @@
+{
+ "note": "Recorded 2026-11-23 from fahrplan.salzburg-verkehr.at/hamm/gate — VAO dataset incl. OEBB trains",
+ "salzburgHbf": {
+  "type": "DEP",
+  "sD": "20261123",
+  "sT": "111316",
+  "common": {
+   "prodL": [
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "6",
+      "lineId": "svv-1-6-j26-20",
+      "matchId": "svv-1-6#237",
+      "name": "       6",
+      "num": "907213"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 6",
+     "nameS": "6",
+     "number": "6",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-6-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S16400",
+      "catCode": "7",
+      "catIn": "S03",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "23",
+      "lineId": "svv-2-23-j26-20",
+      "matchId": "svv-2-23#209",
+      "name": "      23",
+      "num": "902551"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 23",
+     "nameS": "23",
+     "number": "23",
+     "oprX": 1,
+     "pid": "L::7::::B0039222308::svv-2-23-j26-20::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_541184"
+     ],
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "2",
+      "lineId": "svv-1-2-j26-20",
+      "matchId": "svv-1-2#249",
+      "name": "       2",
+      "num": "902870"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 2",
+     "nameS": "2",
+     "number": "2",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-2-j26-20::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_544970",
+      "HIM_FREETEXT_544971"
+     ],
+     "prodCtx": {
+      "admin": "O01AA_",
+      "catCode": "1",
+      "catIn": "O01",
+      "catOutL": "S-Bahn",
+      "catOutS": "O01",
+      "line": "S3",
+      "lineId": "obb-1-S3-S-j26-1",
+      "matchId": "25713",
+      "name": "      S3",
+      "num": "25713"
+     },
+     "cls": 2,
+     "icoX": 5,
+     "name": "S3",
+     "nameS": "S3",
+     "number": "S3",
+     "oprX": 2,
+     "pid": "L::1::::B2978424338::obb-1-S3-S-j26-1::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S10100",
+      "catCode": "6",
+      "catIn": "S04",
+      "catOutL": "Regionalbus",
+      "catOutS": "S04",
+      "line": "140",
+      "lineId": "svv-3-140-j26-20",
+      "matchId": "svv-3-140#121",
+      "name": "     140",
+      "num": "901790"
+     },
+     "cls": 64,
+     "icoX": 6,
+     "name": "Regionalbus 140",
+     "nameS": "140",
+     "number": "140",
+     "oprX": 3,
+     "pid": "L::6::::B0920118805::svv-3-140-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S10100",
+      "catCode": "6",
+      "catIn": "S04",
+      "catOutL": "Regionalbus",
+      "catOutS": "S04",
+      "line": "150",
+      "lineId": "svv-3-150-j26-20",
+      "matchId": "svv-3-150#125",
+      "name": "     150",
+      "num": "902397"
+     },
+     "cls": 64,
+     "icoX": 6,
+     "name": "Regionalbus 150",
+     "nameS": "150",
+     "number": "150",
+     "oprX": 3,
+     "pid": "L::6::::B0920118805::svv-3-150-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S63100",
+      "catCode": "6",
+      "catIn": "S04",
+      "catOutL": "Regionalbus",
+      "catOutS": "S04",
+      "line": "175",
+      "lineId": "svv-4-175-j26-10",
+      "matchId": "svv-4-175#121",
+      "name": "     175",
+      "num": "900080"
+     },
+     "cls": 64,
+     "icoX": 6,
+     "name": "Regionalbus 175",
+     "nameS": "175",
+     "number": "175",
+     "oprX": 4,
+     "pid": "L::6::::B2896488230::svv-4-175-j26-10::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "O01AA_",
+      "catCode": "0",
+      "catIn": "O00",
+      "catOutL": "Zug",
+      "catOutS": "O00",
+      "line": "REX21",
+      "lineId": "obb-2-R21-X-j26-1",
+      "matchId": "5863",
+      "name": "   REX21",
+      "num": "5863"
+     },
+     "cls": 1,
+     "icoX": 3,
+     "name": "REX21",
+     "nameS": "REX21",
+     "number": "REX21",
+     "oprX": 2,
+     "pid": "L::0::::B2978424338::obb-2-R21-X-j26-1::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_525253"
+     ],
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "1",
+      "lineId": "svv-1-1-j26-20",
+      "matchId": "svv-1-1#265",
+      "name": "       1",
+      "num": "900569"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 1",
+     "nameS": "1",
+     "number": "1",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-1-j26-20::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_541184"
+     ],
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "3",
+      "lineId": "svv-1-3-j26-30",
+      "matchId": "svv-1-3#261",
+      "name": "       3",
+      "num": "904274"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 3",
+     "nameS": "3",
+     "number": "3",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-3-j26-30::*"
+    }
+   ]
+  },
+  "jnyL": [
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 0,
+      "remX": 8,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 9,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 13044337,
+     "y": 47812491
+    },
+    "prodL": [
+     {
+      "fIdx": 6,
+      "fLocX": 0,
+      "prodX": 0,
+      "tIdx": 20,
+      "tLocX": 2
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "C",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 0,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111300",
+     "dTimeS": "111300",
+     "idx": 6,
+     "locX": 0,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Parsch",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#784175#TA#12#DA#231126#1S#455097701#1T#1103#LS#455086601#LT#1134#PU#81#RT#1#CA#S01#ZE#6#ZB#       6#PC#7#FR#455097701#FT#1103#TO#455086601#TT#1134#",
+    "prodX": 0,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 30,
+      "remX": 8,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 31,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 30,
+      "remX": 9,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 31,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 13043887,
+     "y": 47813219
+    },
+    "prodL": [
+     {
+      "fIdx": 20,
+      "fLocX": 30,
+      "prodX": 1,
+      "tIdx": 26,
+      "tLocX": 31
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "B",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 67,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111300",
+     "dTimeS": "111300",
+     "idx": 20,
+     "locX": 30,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Hanuschplatz",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#786011#TA#6#DA#231126#1S#455000601#1T#1052#LS#455080503#LT#1124#PU#81#RT#1#CA#S03#ZE#23#ZB#      23#PC#7#FR#455000601#FT#1052#TO#455080503#TT#1124#",
+    "prodX": 67,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 42,
+      "remX": 8,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 43,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 42,
+      "remX": 9,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 43,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 13046296,
+     "y": 47806091
+    },
+    "prodL": [
+     {
+      "fIdx": 13,
+      "fLocX": 42,
+      "prodX": 2,
+      "tIdx": 31,
+      "tLocX": 43
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "D",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 3,
+      "txtA": ", neue Abfahrt 11:19 Uhr bestätigt"
+     },
+     "dTimeFS": {
+      "styleX": 0,
+      "txtA": "Abfahrt 11:14 Uhr ist verspätet"
+     },
+     "dProdX": 68,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111900",
+     "dTimeS": "111400",
+     "idx": 13,
+     "locX": 42,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Walserfeld",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#783184#TA#6#DA#231126#1S#455000601#1T#1055#LS#455621801#LT#1139#PU#81#RT#1#CA#S01#ZE#2#ZB#       2#PC#7#FR#455000601#FT#1055#TO#455621801#TT#1139#",
+    "prodX": 68,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 76,
+      "remX": 14,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 77,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 76,
+      "remX": 8,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 77,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 76,
+      "remX": 15,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 77,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 76,
+      "remX": 16,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 77,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 76,
+      "remX": 17,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 77,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 76,
+      "remX": 18,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 77,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 76,
+      "remX": 19,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 77,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 76,
+      "remX": 20,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 77,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 13046404,
+     "y": 47812940
+    },
+    "prodL": [
+     {
+      "fIdx": 5,
+      "fLocX": 76,
+      "prodX": 3,
+      "tIdx": 20,
+      "tLocX": 77
+     }
+    ],
+    "stbStop": {
+     "dPltfR": {
+      "txt": "9D-E",
+      "type": "ST"
+     },
+     "dPltfS": {
+      "txt": "9B-C",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 69,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111500",
+     "dTimeS": "111500",
+     "idx": 5,
+     "locX": 76,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "H",
+    "dirTxt": "Golling-Abtenau",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#267857#TA#5#DA#231126#1S#151006719#1T#1101#LS#455059106#LT#1153#PU#81#RT#1#CA#O01#ZE#S3#ZB#      S3#PC#1#FR#151006719#FT#1101#TO#455059106#TT#1153#",
+    "prodX": 69,
+    "resLDrawStyleX": 3,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 2,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 107,
+      "remX": 23,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 108,
+      "type": "REM"
+     }
+    ],
+    "prodL": [
+     {
+      "fIdx": 0,
+      "fLocX": 107,
+      "prodX": 4,
+      "tIdx": 43,
+      "tLocX": 108
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "F",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 74,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111500",
+     "dTimeS": "111500",
+     "idx": 0,
+     "locX": 107,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "H",
+    "dirTxt": "Mondsee via Eugendorf Ortsmitte - Thalgau",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#787904#TA#7#DA#231126#1S#455000218#1T#1115#LS#444794304#LT#1211#PU#81#RT#1#CA#S04#ZE#140#ZB#     140#PC#6#FR#455000218#FT#1115#TO#444794304#TT#1211#",
+    "prodX": 74,
+    "resLDrawStyleX": 5,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 4,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 107,
+      "remX": 23,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 191,
+      "type": "REM"
+     }
+    ],
+    "prodL": [
+     {
+      "fIdx": 0,
+      "fLocX": 107,
+      "prodX": 5,
+      "tIdx": 56,
+      "tLocX": 191
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "F",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 75,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111500",
+     "dTimeS": "111500",
+     "idx": 0,
+     "locX": 107,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "H",
+    "dirTxt": "Bad Ischl via Hof - Fuschl - St.Gilgen - Strobl",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#788138#TA#9#DA#231126#1S#455000218#1T#1115#LS#444650025#LT#1245#PU#81#RT#1#CA#S04#ZE#150#ZB#     150#PC#6#FR#455000218#FT#1115#TO#444650025#TT#1245#",
+    "prodX": 75,
+    "resLDrawStyleX": 5,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 4,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 293,
+      "remX": 8,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 294,
+      "type": "REM"
+     }
+    ],
+    "prodL": [
+     {
+      "fIdx": 0,
+      "fLocX": 293,
+      "prodX": 6,
+      "tIdx": 23,
+      "tLocX": 294
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "A",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 76,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111500",
+     "dTimeS": "111500",
+     "idx": 0,
+     "locX": 293,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "H",
+    "dirTxt": "Rif Ortszentrum",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#788908#TA#9#DA#231126#1S#455000222#1T#1115#LS#455052301#LT#1151#PU#81#RT#1#CA#S04#ZE#175#ZB#     175#PC#6#FR#455000222#FT#1115#TO#455052301#TT#1151#",
+    "prodX": 76,
+    "resLDrawStyleX": 5,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 4,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 332,
+      "remX": 14,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 333,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 332,
+      "remX": 8,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 333,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 332,
+      "remX": 15,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 333,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 332,
+      "remX": 16,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 333,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 332,
+      "remX": 17,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 333,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 332,
+      "remX": 18,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 333,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 332,
+      "remX": 20,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 333,
+      "type": "REM"
+     }
+    ],
+    "prodL": [
+     {
+      "fIdx": 0,
+      "fLocX": 332,
+      "prodX": 7,
+      "tIdx": 22,
+      "tLocX": 333
+     }
+    ],
+    "stbStop": {
+     "dPltfR": {
+      "txt": "1E-F",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 78,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111600",
+     "dTimeS": "111600",
+     "idx": 0,
+     "locX": 332,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "H",
+    "dirTxt": "Braunau/Inn Bahnhof",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#272685#TA#0#DA#231126#1S#455000206#1T#1116#LS#444900002#LT#1223#PU#81#RT#1#CA#O00#ZE#REX21#ZB#   REX21#PC#0#FR#455000206#FT#1116#TO#444900002#TT#1223#",
+    "prodX": 78,
+    "resLDrawStyleX": 7,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 6,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 0,
+      "remX": 8,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 357,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 9,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 357,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H1"
+      ],
+      "fLocX": 0,
+      "himX": 0,
+      "sort": 373715904,
+      "sty": "M",
+      "tLocX": 357,
+      "type": "HIM"
+     }
+    ],
+    "pos": {
+     "x": 13039069,
+     "y": 47813821
+    },
+    "prodL": [
+     {
+      "fIdx": 11,
+      "fLocX": 0,
+      "prodX": 8,
+      "tIdx": 34,
+      "tLocX": 357
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "C",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 82,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111600",
+     "dTimeS": "111600",
+     "idx": 11,
+     "locX": 0,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Europark",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#782729#TA#4#DA#231126#1S#455103701#1T#1101#LS#455093501#LT#1147#PU#81#RT#1#CA#S01#ZE#1#ZB#       1#PC#7#FR#455103701#FT#1101#TO#455093501#TT#1147#",
+    "prodX": 82,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 0,
+      "remX": 8,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 395,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 9,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 395,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 13045326,
+     "y": 47816311
+    },
+    "prodL": [
+     {
+      "fIdx": 7,
+      "fLocX": 0,
+      "prodX": 9,
+      "tIdx": 23,
+      "tLocX": 395
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "C",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 86,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111600",
+     "dTimeS": "111600",
+     "idx": 7,
+     "locX": 0,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Salzburg Süd",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#783485#TA#12#DA#231126#1S#455085404#1T#1106#LS#455045802#LT#1140#PU#81#RT#1#CA#S01#ZE#3#ZB#       3#PC#7#FR#455085404#FT#1106#TO#455045802#TT#1140#",
+    "prodX": 86,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   }
+  ]
+ },
+ "wienHbf": {
+  "type": "DEP",
+  "sD": "20261123",
+  "sT": "111317",
+  "common": {
+   "prodL": [
+    {
+     "himIdL": [
+      "HIM_FREETEXT_544011",
+      "HIM_FREETEXT_543803",
+      "HIM_FREETEXT_543728",
+      "HIM_FREETEXT_543730",
+      "HIM_FREETEXT_541856",
+      "HIM_FREETEXT_541859",
+      "HIM_FREETEXT_541912",
+      "HIM_FREETEXT_541852",
+      "HIM_FREETEXT_541851",
+      "HIM_FREETEXT_541913",
+      "HIM_FREETEXT_541855",
+      "HIM_FREETEXT_541853",
+      "HIM_FREETEXT_541854",
+      "HIM_FREETEXT_541908",
+      "HIM_FREETEXT_543418",
+      "HIM_FREETEXT_541911",
+      "HIM_FREETEXT_541907",
+      "HIM_FREETEXT_541909",
+      "HIM_FREETEXT_541904",
+      "HIM_FREETEXT_541906",
+      "HIM_FREETEXT_541901",
+      "HIM_FREETEXT_541903",
+      "HIM_FREETEXT_541902",
+      "HIM_FREETEXT_541905",
+      "HIM_FREETEXT_541311",
+      "HIM_FREETEXT_541308",
+      "HIM_FREETEXT_544869",
+      "HIM_FREETEXT_541211",
+      "HIM_FREETEXT_544932",
+      "HIM_FREETEXT_544933",
+      "HIM_FREETEXT_544934",
+      "HIM_FREETEXT_544935",
+      "HIM_FREETEXT_543316",
+      "HIM_FREETEXT_538321",
+      "HIM_FREETEXT_544967",
+      "HIM_FREETEXT_544972"
+     ],
+     "prodCtx": {
+      "admin": "O01AA_",
+      "catCode": "0",
+      "catIn": "IC",
+      "catOut": "IC      ",
+      "catOutL": "Intercity",
+      "catOutS": "IC",
+      "line": "xxx",
+      "lineHidden": true,
+      "lineId": "obb-13-A13-j26-1",
+      "matchId": "547",
+      "name": "IC   547",
+      "num": "547"
+     },
+     "cls": 1,
+     "icoX": 0,
+     "name": "IC 547",
+     "nameS": "IC 547",
+     "number": "547",
+     "oprX": 0,
+     "pid": "L::0::IC::B2978424338::IC_2978424338::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_541866",
+      "HIM_FREETEXT_541865",
+      "HIM_FREETEXT_543803",
+      "HIM_FREETEXT_527011",
+      "HIM_FREETEXT_543730",
+      "HIM_FREETEXT_541857",
+      "HIM_FREETEXT_541951",
+      "HIM_FREETEXT_544897",
+      "HIM_FREETEXT_541874",
+      "HIM_FREETEXT_541867",
+      "HIM_FREETEXT_541872",
+      "HIM_FREETEXT_541870",
+      "HIM_FREETEXT_544952",
+      "HIM_FREETEXT_544967",
+      "HIM_FREETEXT_544969"
+     ],
+     "prodCtx": {
+      "admin": "O01AA_",
+      "catCode": "0",
+      "catIn": "ICE",
+      "catOut": "ICE     ",
+      "catOutL": "Intercity-Express",
+      "catOutS": "ICE",
+      "line": "xxx",
+      "lineHidden": true,
+      "lineId": "obb-14-A3-j26-1",
+      "matchId": "1214",
+      "name": "ICE 1214",
+      "num": "1214"
+     },
+     "cls": 1,
+     "icoX": 0,
+     "name": "ICE 1214",
+     "nameS": "ICE 1214",
+     "number": "1214",
+     "oprX": 0,
+     "pid": "L::0::ICE::B2978424338::ICE_2978424338::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "O01AA_",
+      "catCode": "0",
+      "catIn": "O00",
+      "catOutL": "Zug",
+      "catOutS": "O00",
+      "line": "REX8",
+      "lineId": "obb-2-RX8-W-j26-1",
+      "matchId": "2514",
+      "name": "    REX8",
+      "num": "2514"
+     },
+     "cls": 1,
+     "icoX": 0,
+     "name": "REX8",
+     "nameS": "REX8",
+     "number": "REX8",
+     "oprX": 0,
+     "pid": "L::0::::B2978424338::obb-2-RX8-W-j26-1::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "v04WL_",
+      "catCode": "4",
+      "catIn": "v04",
+      "catOutL": "Straßenbahn",
+      "catOutS": "v04",
+      "line": "O",
+      "lineId": "vor-22-O-j26-4",
+      "matchId": "3170000",
+      "name": "       O",
+      "num": "21330"
+     },
+     "cls": 16,
+     "icoX": 5,
+     "name": "Straßenbahn O",
+     "nameS": "O",
+     "number": "O",
+     "oprX": 1,
+     "pid": "L::4::::B4256541157::vor-22-O-j26-4::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "v69SLO",
+      "catCode": "6",
+      "catIn": "v14",
+      "catOutL": "Regionalbus",
+      "catOutS": "v14",
+      "line": "806",
+      "lineId": "vor-74-806-j26-1",
+      "matchId": "9806058",
+      "name": "     806",
+      "num": "900031"
+     },
+     "cls": 64,
+     "icoX": 6,
+     "name": "Regionalbus 806",
+     "nameS": "806",
+     "number": "806",
+     "oprX": 2,
+     "pid": "L::6::::B0320161357::vor-74-806-j26-1::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "v04WL_",
+      "catCode": "2",
+      "catIn": "v03",
+      "catOutL": "U-Bahn",
+      "catOutS": "v03",
+      "line": "U1",
+      "lineId": "vor-21-U1-j26-6",
+      "matchId": "3301000",
+      "name": "      U1",
+      "num": "902054"
+     },
+     "cls": 4,
+     "icoX": 4,
+     "name": "U1",
+     "nameS": "U1",
+     "number": "U1",
+     "oprX": 1,
+     "pid": "L::2::::B4256541157::vor-21-U1-j26-6::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "v04WL_",
+      "catCode": "2",
+      "catIn": "v03",
+      "catOutL": "U-Bahn",
+      "catOutS": "v03",
+      "line": "U1",
+      "lineId": "vor-21-U1-j26-6",
+      "matchId": "3301000",
+      "name": "      U1",
+      "num": "903514"
+     },
+     "cls": 4,
+     "icoX": 4,
+     "name": "U1",
+     "nameS": "U1",
+     "number": "U1",
+     "oprX": 1,
+     "pid": "L::2::::B4256541157::vor-21-U1-j26-6::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "v04WL_",
+      "catCode": "4",
+      "catIn": "v04",
+      "catOutL": "Straßenbahn",
+      "catOutS": "v04",
+      "line": "18",
+      "lineId": "vor-22-18-j26-9",
+      "matchId": "3118000",
+      "name": "      18",
+      "num": "950723"
+     },
+     "cls": 16,
+     "icoX": 5,
+     "name": "Straßenbahn 18",
+     "nameS": "18",
+     "number": "18",
+     "oprX": 1,
+     "pid": "L::4::::B4256541157::vor-22-18-j26-9::*"
+    }
+   ]
+  },
+  "jnyL": [
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 0,
+      "remX": 0,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 0,
+      "remX": 1,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 0,
+      "remX": 2,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 3,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 4,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 5,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 6,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 7,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 8,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 9,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 16338434,
+     "y": 48175305
+    },
+    "prodL": [
+     {
+      "fIdx": 38,
+      "fLocX": 0,
+      "prodX": 0,
+      "tIdx": 43,
+      "tLocX": 2
+     }
+    ],
+    "stbStop": {
+     "dPltfR": {
+      "txt": "10A-B",
+      "type": "ST"
+     },
+     "dPltfS": {
+      "txt": "9A-B",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": ", neue Abfahrt 11:19 Uhr bestätigt"
+     },
+     "dTimeFS": {
+      "styleX": 0,
+      "txtA": "Abfahrt 11:13 Uhr ist verspätet"
+     },
+     "dPlatfCh": true,
+     "dProdX": 0,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111900",
+     "dTimeS": "111300",
+     "idx": 38,
+     "locX": 0,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Flughafen Wien Bahnhof",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#271860#TA#1#DA#231126#1S#455000208#1T#811#LS#430470804#LT#1127#PU#81#RT#1#CA#IC#ZE#547#ZB#IC   547#PC#0#FR#455000208#FT#811#TO#430470804#TT#1127#",
+    "prodX": 0,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 4,
+      "remX": 0,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 5,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 4,
+      "remX": 12,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 15,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 4,
+      "remX": 13,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 5,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 4,
+      "remX": 14,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 15,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 4,
+      "remX": 4,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 5,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 4,
+      "remX": 7,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 5,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 4,
+      "remX": 15,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 13,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 4,
+      "remX": 16,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 15,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H1"
+      ],
+      "fLocX": 4,
+      "himX": 0,
+      "sort": 373697313,
+      "sty": "M",
+      "tLocX": 5,
+      "type": "HIM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H1"
+      ],
+      "fLocX": 4,
+      "himX": 1,
+      "sort": 373697184,
+      "sty": "M",
+      "tLocX": 15,
+      "type": "HIM"
+     }
+    ],
+    "pos": {
+     "x": 16375739,
+     "y": 48185292
+    },
+    "prodL": [
+     {
+      "fIdx": 0,
+      "fLocX": 4,
+      "prodX": 1,
+      "tIdx": 55,
+      "tLocX": 5
+     }
+    ],
+    "stbStop": {
+     "dPltfR": {
+      "txt": "4A-B",
+      "type": "ST"
+     },
+     "dPltfS": {
+      "txt": "7",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 3,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dPlatfCh": true,
+     "dProdX": 60,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111300",
+     "dTimeS": "111300",
+     "idx": 0,
+     "locX": 4,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Stuttgart Hauptbahnhof",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#941882#TA#0#DA#231126#1S#490134931#1T#1113#LS#108009602#LT#1927#PU#81#RT#1#CA#ICE#ZE#1214#ZB#ICE 1214#PC#0#FR#490134931#FT#1113#TO#108009602#TT#1927#",
+    "prodX": 60,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 23,
+      "remX": 17,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 24,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 23,
+      "remX": 18,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 24,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 23,
+      "remX": 9,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 24,
+      "type": "REM"
+     }
+    ],
+    "prodL": [
+     {
+      "fIdx": 0,
+      "fLocX": 23,
+      "prodX": 2,
+      "tIdx": 17,
+      "tLocX": 24
+     }
+    ],
+    "stbStop": {
+     "dPltfR": {
+      "txt": "5C-E",
+      "type": "ST"
+     },
+     "dPltfS": {
+      "txt": "11C-E",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 3,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dPlatfCh": true,
+     "dProdX": 65,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111400",
+     "dTimeS": "111400",
+     "idx": 0,
+     "locX": 23,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Bratislava hl.st.",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#943500#TA#1#DA#231126#1S#490134909#1T#1114#LS#105620702#LT#1210#PU#81#RT#1#CA#O00#ZE#REX8#ZB#    REX8#PC#0#FR#490134909#FT#1114#TO#105620702#TT#1210#",
+    "prodX": 65,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 40,
+      "remX": 2,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 41,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL_H3",
+       "SUM_HOME_JNY_L"
+      ],
+      "persist": false,
+      "remX": 20,
+      "sort": 13107200,
+      "sty": "M",
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 16384800,
+     "y": 48188303
+    },
+    "prodL": [
+     {
+      "fIdx": 16,
+      "fLocX": 40,
+      "prodX": 3,
+      "tIdx": 24,
+      "tLocX": 41
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "E",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": ", neue Abfahrt 11:18 Uhr bestätigt"
+     },
+     "dTimeFS": {
+      "styleX": 0,
+      "txtA": "Abfahrt 11:15 Uhr ist verspätet"
+     },
+     "dTrnCmpSX": {
+      "tcocX": [
+       0,
+       1
+      ]
+     },
+     "dProdX": 69,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111800",
+     "dTimeS": "111500",
+     "idx": 16,
+     "locX": 40,
+     "type": "N"
+    },
+    "tcocXL": [
+     0,
+     1
+    ],
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Wien Raxstraße (Migerkastraße)",
+    "isPartCncl": true,
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#845177#TA#5#DA#231126#1S#490191904#1T#1046#LS#490107811#LT#1129#PU#81#RT#1#CA#v04#ZE#O#ZB#       O#PC#4#FR#490191904#FT#1046#TO#490107811#TT#1129#",
+    "prodX": 69,
+    "resLDrawStyleX": 3,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 2,
+    "trainStartDate": "20261123"
+   },
+   {
+    "prodL": [
+     {
+      "fIdx": 0,
+      "fLocX": 56,
+      "prodX": 4,
+      "tIdx": 2,
+      "tLocX": 57
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "C2",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 0
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 73,
+     "dTimeS": "111500",
+     "idx": 0,
+     "locX": 56,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Bratislava aut.st. Nivy",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#879341#TA#0#DA#231126#1S#490134935#1T#1115#LS#516339202#LT#1240#PU#81#RT#1#CA#v14#ZE#806#ZB#     806#PC#6#FR#490134935#FT#1115#TO#516339202#TT#1240#",
+    "prodX": 73,
+    "resLDrawStyleX": 5,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 4,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 61,
+      "remX": 2,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 62,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 61,
+      "remX": 21,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 62,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 16377366,
+     "y": 48176347
+    },
+    "prodL": [
+     {
+      "fIdx": 7,
+      "fLocX": 61,
+      "prodX": 5,
+      "tIdx": 23,
+      "tLocX": 62
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "1",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 0
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 74,
+     "dTimeS": "111600",
+     "idx": 7,
+     "locX": 61,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "H",
+    "dirTxt": "Wien Leopoldau",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#822878#TA#8#DA#231126#1S#490094901#1T#1106#LS#490076905#LT#1139#PU#81#RT#1#CA#v03#ZE#U1#ZB#      U1#PC#2#FR#490094901#FT#1106#TO#490076905#TT#1139#",
+    "prodX": 74,
+    "resLDrawStyleX": 7,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 6,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 94,
+      "remX": 2,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 95,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 94,
+      "remX": 21,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 95,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 16368611,
+     "y": 48195962
+    },
+    "prodL": [
+     {
+      "fIdx": 16,
+      "fLocX": 94,
+      "prodX": 6,
+      "tIdx": 21,
+      "tLocX": 95
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "2",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 0
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 75,
+     "dTimeS": "111600",
+     "idx": 16,
+     "locX": 94,
+     "type": "N"
+    },
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Wien Alaudagasse",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#823120#TA#7#DA#231126#1S#490076906#1T#1052#LS#490001409#LT#1122#PU#81#RT#1#CA#v03#ZE#U1#ZB#      U1#PC#2#FR#490076906#FT#1052#TO#490001409#TT#1122#",
+    "prodX": 75,
+    "resLDrawStyleX": 7,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 6,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 105,
+      "remX": 2,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 106,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 16365572,
+     "y": 48183206
+    },
+    "prodL": [
+     {
+      "fIdx": 11,
+      "fLocX": 105,
+      "prodX": 7,
+      "tIdx": 25,
+      "tLocX": 106
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "J",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": ", neue Abfahrt 11:15 Uhr bestätigt"
+     },
+     "dTimeFS": {
+      "styleX": 0,
+      "txtA": "Abfahrt 11:16 Uhr ist verfrüht"
+     },
+     "dTrnCmpSX": {
+      "tcocX": [
+       0,
+       1
+      ]
+     },
+     "dProdX": 76,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "111500",
+     "dTimeS": "111600",
+     "idx": 11,
+     "locX": 105,
+     "type": "N"
+    },
+    "tcocXL": [
+     0,
+     1
+    ],
+    "date": "20261123",
+    "dirFlg": "H",
+    "dirTxt": "Wien Stadion (Handelskai)",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#830905#TA#6#DA#231126#1S#490018802#1T#1057#LS#490189410#LT#1141#PU#81#RT#1#CA#v04#ZE#18#ZB#      18#PC#4#FR#490018802#FT#1057#TO#490189410#TT#1141#",
+    "prodX": 76,
+    "resLDrawStyleX": 3,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 2,
+    "trainStartDate": "20261123"
+   }
+  ]
+ }
+}

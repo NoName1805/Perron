@@ -1,0 +1,30 @@
+# Perron API — one small image, no build step in the UI either.
+# Build with:  podman build -t localhost/perron-api:latest -f deploy/Containerfile .
+
+FROM python:3.13-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PERRON_DATA_DIR=/app/data \
+    PERRON_LOCALE=de
+
+# DejaVu Sans Bold is what the renderer actually draws with; without it Pillow
+# falls back to a bitmap font and every frame looks wrong.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends fonts-dejavu-core tzdata \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY app ./app
+COPY migrations ./migrations
+COPY alembic.ini ./
+RUN pip install .
+
+COPY data ./data
+COPY deploy/entrypoint.sh /usr/local/bin/perron-entrypoint
+RUN chmod +x /usr/local/bin/perron-entrypoint && mkdir -p /app/data/cache
+
+EXPOSE 8099
+ENTRYPOINT ["/usr/local/bin/perron-entrypoint"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8099", "--workers", "1"]

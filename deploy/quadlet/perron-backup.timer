@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Perron backup every night at 03:15
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+RandomizedDelaySec=180
+
+[Install]
+WantedBy=timers.target

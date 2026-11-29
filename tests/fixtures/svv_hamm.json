@@ -1,0 +1,2830 @@
+{
+ "note": "Recorded 2026-11-23 from fahrplan.salzburg-verkehr.at/hamm/gate (ext WEBAPP.1)",
+ "locMatch": {
+  "match": {
+   "locL": [
+    {
+     "crd": {
+      "floor": 0,
+      "x": 13041973,
+      "y": 47800877
+     },
+     "globalIdL": [
+      {
+       "id": "at:45:50805",
+       "type": "A"
+      }
+     ],
+     "TZOffset": 60,
+     "chgTime": "000000",
+     "extId": "455080500",
+     "icoX": 0,
+     "isFavrbl": true,
+     "isMainMast": true,
+     "isRoutable": true,
+     "isSelectable": true,
+     "lid": "A=1@O=Salzburg Ferdinand-Hanusch-Platz@X=13041973@Y=47800877@U=81@L=455080500@p=1795387719@i=A×at:45:50805@",
+     "meta": true,
+     "name": "Salzburg Ferdinand-Hanusch-Platz",
+     "pCls": 1216,
+     "state": "F",
+     "type": "S",
+     "wt": 227
+    },
+    {
+     "crd": {
+      "floor": 0,
+      "x": 16281946,
+      "y": 48111337
+     },
+     "globalIdL": [
+      {
+       "id": "at:43:3258",
+       "type": "A"
+      }
+     ],
+     "TZOffset": 60,
+     "chgTime": "000000",
+     "extId": "430325800",
+     "icoX": 0,
+     "isFavrbl": true,
+     "isMainMast": true,
+     "isRoutable": true,
+     "isSelectable": true,
+     "lid": "A=1@O=Brunn am Gebirge Ferdinand-Hanusch-Gasse@X=16281946@Y=48111337@U=81@L=430325800@p=1795387719@i=A×at:43:3258@",
+     "meta": true,
+     "name": "Brunn am Gebirge Ferdinand-Hanusch-Gasse",
+     "pCls": 64,
+     "state": "F",
+     "type": "S",
+     "wt": 50
+    },
+    {
+     "crd": {
+      "floor": 0,
+      "x": 15317044,
+      "y": 47461085
+     },
+     "globalIdL": [
+      {
+       "id": "at:46:6118",
+       "type": "A"
+      }
+     ],
+     "TZOffset": 60,
+     "chgTime": "000000",
+     "extId": "460611800",
+     "icoX": 1,
+     "isFavrbl": true,
+     "isMainMast": true,
+     "isRoutable": true,
+     "isSelectable": true,
+     "lid": "A=1@O=Kapfenberg Ferdinand-Hanusch-Gasse@X=15317044@Y=47461085@U=81@L=460611800@p=1795387719@i=A×at:46:6118@",
+     "meta": true,
+     "name": "Kapfenberg Ferdinand-Hanusch-Gasse",
+     "pCls": 128,
+     "state": "F",
+     "type": "S",
+     "wt": 36
+    },
+    {
+     "crd": {
+      "floor": 0,
+      "x": 14423776,
+      "y": 48046678
+     },
+     "globalIdL": [
+      {
+       "id": "at:44:47659",
+       "type": "A"
+      }
+     ],
+     "TZOffset": 60,
+     "chgTime": "000000",
+     "extId": "444765900",
+     "icoX": 1,
+     "isFavrbl": true,
+     "isMainMast": true,
+     "isRoutable": true,
+     "isSelectable": true,
+     "lid": "A=1@O=Steyr Ferdinand-Hanusch-Straße@X=14423776@Y=48046678@U=81@L=444765900@p=1795387719@i=A×at:44:47659@",
+     "meta": true,
+     "name": "Steyr Ferdinand-Hanusch-Straße",
+     "pCls": 128,
+     "state": "F",
+     "type": "S",
+     "wt": 36
+    }
+   ]
+  }
+ },
+ "stationBoard": {
+  "type": "DEP",
+  "sD": "20261123",
+  "sT": "104659",
+  "common": {
+   "prodL": [
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "4",
+      "lineId": "svv-1-4-j26-20",
+      "matchId": "svv-1-4#223",
+      "name": "       4",
+      "num": "905319"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 4",
+     "nameS": "4",
+     "number": "4",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-4-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "catCode": "6",
+      "catIn": "S04",
+      "catOut": "",
+      "catOutL": "Regionalbus",
+      "catOutS": "S04",
+      "line": "911",
+      "lineId": "svv-3-911-j26-10",
+      "name": "911"
+     },
+     "cls": 64,
+     "icoX": 3,
+     "name": "Regionalbus 911",
+     "nameS": "911"
+    },
+    {
+     "prodCtx": {
+      "catCode": "6",
+      "catIn": "S04",
+      "catOut": "",
+      "catOutL": "Regionalbus",
+      "catOutS": "S04",
+      "line": "912",
+      "lineId": "svv-3-912-j26-20",
+      "name": "912"
+     },
+     "cls": 64,
+     "icoX": 3,
+     "name": "Regionalbus 912",
+     "nameS": "912"
+    },
+    {
+     "prodCtx": {
+      "catCode": "6",
+      "catIn": "S04",
+      "catOut": "",
+      "catOutL": "Regionalbus",
+      "catOutS": "S04",
+      "line": "913",
+      "lineId": "svv-3-913-j26-10",
+      "name": "913"
+     },
+     "cls": 64,
+     "icoX": 3,
+     "name": "Regionalbus 913",
+     "nameS": "913"
+    },
+    {
+     "prodCtx": {
+      "catCode": "6",
+      "catIn": "S04",
+      "catOut": "",
+      "catOutL": "Regionalbus",
+      "catOutS": "S04",
+      "line": "915",
+      "lineId": "svv-3-915-j26-20",
+      "name": "915"
+     },
+     "cls": 64,
+     "icoX": 3,
+     "name": "Regionalbus 915",
+     "nameS": "915"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S01",
+      "catOut": "",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "1",
+      "lineId": "svv-1-1-j27-10",
+      "name": "1"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 1",
+     "nameS": "1"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S01",
+      "catOut": "",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "4",
+      "lineId": "svv-1-4-j26-20",
+      "name": "4"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 4",
+     "nameS": "4"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S01",
+      "catOut": "",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "7",
+      "lineId": "svv-1-7-j26-20",
+      "name": "7"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 7",
+     "nameS": "7"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S01",
+      "catOut": "",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "8",
+      "lineId": "svv-1-8-j26-20",
+      "name": "8"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 8",
+     "nameS": "8"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S01",
+      "catOut": "",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "9",
+      "lineId": "svv-1-9-j26-20",
+      "name": "9"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 9",
+     "nameS": "9"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S01",
+      "catOut": "",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "10",
+      "lineId": "svv-1-10-j26-20",
+      "name": "10"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 10",
+     "nameS": "10"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "17",
+      "lineId": "svv-2-17-j26-20",
+      "name": "17"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 17",
+     "nameS": "17"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "21",
+      "lineId": "svv-2-21-j26-20",
+      "name": "21"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 21",
+     "nameS": "21"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "22",
+      "lineId": "svv-2-22-j26-20",
+      "name": "22"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 22",
+     "nameS": "22"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "23",
+      "lineId": "svv-2-23-j26-20",
+      "name": "23"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 23",
+     "nameS": "23"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "24",
+      "lineId": "svv-2-24-j26-20",
+      "name": "24"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 24",
+     "nameS": "24"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "27",
+      "lineId": "svv-2-27-j26-20",
+      "name": "27"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 27",
+     "nameS": "27"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "28",
+      "lineId": "svv-2-28-j26-20",
+      "name": "28"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 28",
+     "nameS": "28"
+    },
+    {
+     "prodCtx": {
+      "catCode": "10",
+      "catIn": "S12",
+      "catOut": "",
+      "catOutL": "Anruf-Sammel-Taxi",
+      "catOutS": "S12",
+      "line": "BTX E",
+      "lineId": "svv-8-BTX-E-j26-10",
+      "name": "BTX E"
+     },
+     "cls": 1024,
+     "icoX": 4,
+     "name": "BTX E",
+     "nameS": "BTX E"
+    },
+    {
+     "prodCtx": {
+      "catCode": "10",
+      "catIn": "S12",
+      "catOut": "",
+      "catOutL": "Anruf-Sammel-Taxi",
+      "catOutS": "S12",
+      "line": "BTX F",
+      "lineId": "svv-8-BTX-F-j26-10",
+      "name": "BTX F"
+     },
+     "cls": 1024,
+     "icoX": 4,
+     "name": "BTX F",
+     "nameS": "BTX F"
+    },
+    {
+     "prodCtx": {
+      "catCode": "10",
+      "catIn": "S12",
+      "catOut": "",
+      "catOutL": "Anruf-Sammel-Taxi",
+      "catOutS": "S12",
+      "line": "BTX G",
+      "lineId": "svv-8-BTX-G-j26-10",
+      "name": "BTX G"
+     },
+     "cls": 1024,
+     "icoX": 4,
+     "name": "BTX G",
+     "nameS": "BTX G"
+    },
+    {
+     "prodCtx": {
+      "catCode": "10",
+      "catIn": "S12",
+      "catOut": "",
+      "catOutL": "Anruf-Sammel-Taxi",
+      "catOutS": "S12",
+      "line": "BTX H",
+      "lineId": "svv-8-BTX-H-j26-10",
+      "name": "BTX H"
+     },
+     "cls": 1024,
+     "icoX": 4,
+     "name": "BTX H",
+     "nameS": "BTX H"
+    },
+    {
+     "prodCtx": {
+      "catCode": "10",
+      "catIn": "S12",
+      "catOut": "",
+      "catOutL": "Anruf-Sammel-Taxi",
+      "catOutS": "S12",
+      "line": "BTX I",
+      "lineId": "svv-8-BTX-I-j26-10",
+      "name": "BTX I"
+     },
+     "cls": 1024,
+     "icoX": 4,
+     "name": "BTX I",
+     "nameS": "BTX I"
+    },
+    {
+     "prodCtx": {
+      "catCode": "10",
+      "catIn": "S12",
+      "catOut": "",
+      "catOutL": "Anruf-Sammel-Taxi",
+      "catOutS": "S12",
+      "line": "BTX K",
+      "lineId": "svv-8-BTX-K-j26-10",
+      "name": "BTX K"
+     },
+     "cls": 1024,
+     "icoX": 4,
+     "name": "BTX K",
+     "nameS": "BTX K"
+    },
+    {
+     "prodCtx": {
+      "catCode": "10",
+      "catIn": "S12",
+      "catOut": "",
+      "catOutL": "Anruf-Sammel-Taxi",
+      "catOutS": "S12",
+      "line": "BTX L",
+      "lineId": "svv-8-BTX-L-j26-10",
+      "name": "BTX L"
+     },
+     "cls": 1024,
+     "icoX": 4,
+     "name": "BTX L",
+     "nameS": "BTX L"
+    },
+    {
+     "prodCtx": {
+      "catCode": "10",
+      "catIn": "S12",
+      "catOut": "",
+      "catOutL": "Anruf-Sammel-Taxi",
+      "catOutS": "S12",
+      "line": "BTX M",
+      "lineId": "svv-8-BTX-M-j26-10",
+      "name": "BTX M"
+     },
+     "cls": 1024,
+     "icoX": 4,
+     "name": "BTX M",
+     "nameS": "BTX M"
+    },
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "7",
+      "lineId": "svv-1-7-j26-20",
+      "matchId": "svv-1-7#238",
+      "name": "       7",
+      "num": "908331"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 7",
+     "nameS": "7",
+     "number": "7",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-7-j26-20::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_525253"
+     ],
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "1",
+      "lineId": "svv-1-1-j26-20",
+      "matchId": "svv-1-1#243",
+      "name": "       1",
+      "num": "900720"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 1",
+     "nameS": "1",
+     "number": "1",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-1-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "11",
+      "lineId": "svv-2-11-j27-10",
+      "name": "11"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 11",
+     "nameS": "11"
+    },
+    {
+     "prodCtx": {
+      "admin": "S16400",
+      "catCode": "7",
+      "catIn": "S03",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "27",
+      "lineId": "svv-2-27-j26-21",
+      "matchId": "svv-2-27#191",
+      "name": "      27",
+      "num": "904774"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 27",
+     "nameS": "27",
+     "number": "27",
+     "oprX": 1,
+     "pid": "L::7::::B0039222308::svv-2-27-j26-21::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S16400",
+      "catCode": "7",
+      "catIn": "S03",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "17",
+      "lineId": "svv-2-17-j26-20",
+      "matchId": "svv-2-17#148",
+      "name": "      17",
+      "num": "900890"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 17",
+     "nameS": "17",
+     "number": "17",
+     "oprX": 1,
+     "pid": "L::7::::B0039222308::svv-2-17-j26-20::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_525266"
+     ],
+     "prodCtx": {
+      "admin": "S16400",
+      "catCode": "7",
+      "catIn": "S03",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "22",
+      "lineId": "svv-2-22-j26-20",
+      "matchId": "svv-2-22#163",
+      "name": "      22",
+      "num": "901997"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 22",
+     "nameS": "22",
+     "number": "22",
+     "oprX": 1,
+     "pid": "L::7::::B0039222308::svv-2-22-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "10",
+      "lineId": "svv-1-10-j26-20",
+      "matchId": "svv-1-10#237",
+      "name": "      10",
+      "num": "901064"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 10",
+     "nameS": "10",
+     "number": "10",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-10-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "7",
+      "lineId": "svv-1-7-j26-20",
+      "matchId": "svv-1-7#209",
+      "name": "       7",
+      "num": "908093"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 7",
+     "nameS": "7",
+     "number": "7",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-7-j26-20::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_525260"
+     ],
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "8",
+      "lineId": "svv-1-8-j26-20",
+      "matchId": "svv-1-8#191",
+      "name": "       8",
+      "num": "908980"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 8",
+     "nameS": "8",
+     "number": "8",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-8-j26-20::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_525266"
+     ],
+     "prodCtx": {
+      "admin": "S16400",
+      "catCode": "7",
+      "catIn": "S03",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "22",
+      "lineId": "svv-2-22-j26-20",
+      "matchId": "svv-2-22#162",
+      "name": "      22",
+      "num": "902129"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 22",
+     "nameS": "22",
+     "number": "22",
+     "oprX": 1,
+     "pid": "L::7::::B0039222308::svv-2-22-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S16400",
+      "catCode": "7",
+      "catIn": "S03",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "27",
+      "lineId": "svv-2-27-j26-21",
+      "matchId": "svv-2-27#186",
+      "name": "      27",
+      "num": "904899"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 27",
+     "nameS": "27",
+     "number": "27",
+     "oprX": 1,
+     "pid": "L::7::::B0039222308::svv-2-27-j26-21::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_525260"
+     ],
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "8",
+      "lineId": "svv-1-8-j26-20",
+      "matchId": "svv-1-8#204",
+      "name": "       8",
+      "num": "909155"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 8",
+     "nameS": "8",
+     "number": "8",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-8-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "9",
+      "lineId": "svv-1-9-j26-20",
+      "matchId": "svv-1-9#206",
+      "name": "       9",
+      "num": "909901"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 9",
+     "nameS": "9",
+     "number": "9",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-9-j26-20::*"
+    },
+    {
+     "himIdL": [
+      "HIM_FREETEXT_525253"
+     ],
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "1",
+      "lineId": "svv-1-1-j26-20",
+      "matchId": "svv-1-1#238",
+      "name": "       1",
+      "num": "900813"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 1",
+     "nameS": "1",
+     "number": "1",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-1-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "catCode": "6",
+      "catIn": "S04",
+      "catOut": "",
+      "catOutL": "Regionalbus",
+      "catOutS": "S04",
+      "line": "142",
+      "lineId": "svv-3-142-j26-10",
+      "name": "142"
+     },
+     "cls": 64,
+     "icoX": 3,
+     "name": "Regionalbus 142",
+     "nameS": "142"
+    },
+    {
+     "prodCtx": {
+      "catCode": "6",
+      "catIn": "S04",
+      "catOut": "",
+      "catOutL": "Regionalbus",
+      "catOutS": "S04",
+      "line": "270",
+      "lineId": "svv-7-270-j26-10",
+      "name": "270"
+     },
+     "cls": 64,
+     "icoX": 3,
+     "name": "Regionalbus 270",
+     "nameS": "270"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S01",
+      "catOut": "",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "12",
+      "lineId": "svv-1-12-j27-10",
+      "name": "12"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 12",
+     "nameS": "12"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "32",
+      "lineId": "svv-13-32-j26-20",
+      "name": "32"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 32",
+     "nameS": "32"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "34",
+      "lineId": "svv-2-34-j26-20",
+      "name": "34"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 34",
+     "nameS": "34"
+    },
+    {
+     "prodCtx": {
+      "catCode": "7",
+      "catIn": "S03",
+      "catOut": "",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "36",
+      "lineId": "svv-13-36-j26-10",
+      "name": "36"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 36",
+     "nameS": "36"
+    },
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "10",
+      "lineId": "svv-1-10-j26-20",
+      "matchId": "svv-1-10#234",
+      "name": "      10",
+      "num": "901440"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 10",
+     "nameS": "10",
+     "number": "10",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-10-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "4",
+      "lineId": "svv-1-4-j26-20",
+      "matchId": "svv-1-4#229",
+      "name": "       4",
+      "num": "905199"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 4",
+     "nameS": "4",
+     "number": "4",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-4-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "9",
+      "lineId": "svv-1-9-j26-20",
+      "matchId": "svv-1-9#233",
+      "name": "       9",
+      "num": "909686"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 9",
+     "nameS": "9",
+     "number": "9",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-9-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S32300",
+      "catCode": "7",
+      "catIn": "S01",
+      "catOutL": "Obus",
+      "catOutS": "S01",
+      "line": "4",
+      "lineId": "svv-1-4-j26-20",
+      "matchId": "svv-1-4#230",
+      "name": "       4",
+      "num": "905425"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Obus 4",
+     "nameS": "4",
+     "number": "4",
+     "oprX": 0,
+     "pid": "L::7::::B0398222663::svv-1-4-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S16400",
+      "catCode": "7",
+      "catIn": "S03",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "21",
+      "lineId": "svv-2-21-j26-20",
+      "matchId": "svv-2-21#210",
+      "name": "      21",
+      "num": "901405"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 21",
+     "nameS": "21",
+     "number": "21",
+     "oprX": 1,
+     "pid": "L::7::::B0039222308::svv-2-21-j26-20::*"
+    },
+    {
+     "prodCtx": {
+      "admin": "S16400",
+      "catCode": "7",
+      "catIn": "S03",
+      "catOutL": "Stadtbus",
+      "catOutS": "S03",
+      "line": "23",
+      "lineId": "svv-2-23-j26-20",
+      "matchId": "svv-2-23#208",
+      "name": "      23",
+      "num": "902725"
+     },
+     "cls": 128,
+     "icoX": 0,
+     "name": "Stadtbus 23",
+     "nameS": "23",
+     "number": "23",
+     "oprX": 1,
+     "pid": "L::7::::B0039222308::svv-2-23-j26-20::*"
+    }
+   ]
+  },
+  "jnyL": [
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 0,
+      "remX": 5,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 6,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 2,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 13062441,
+     "y": 47807862
+    },
+    "prodL": [
+     {
+      "fIdx": 14,
+      "fLocX": 0,
+      "prodX": 0,
+      "tIdx": 31,
+      "tLocX": 2
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "B",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": ", neue Abfahrt 10:36 Uhr bestätigt"
+     },
+     "dTimeFS": {
+      "styleX": 0,
+      "txtA": "Abfahrt 10:31 Uhr ist verspätet"
+     },
+     "dProdX": 0,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "103600",
+     "dTimeS": "103100",
+     "idx": 14,
+     "locX": 0,
+     "type": "N"
+    },
+    "stopL": [
+     {
+      "dPltfS": {
+       "txt": "B",
+       "type": "ST"
+      },
+      "dTimeFC": {
+       "styleX": 2
+      },
+      "dTimeFR": {
+       "styleX": 1,
+       "txtA": ", neue Abfahrt 10:36 Uhr bestätigt"
+      },
+      "dTimeFS": {
+       "styleX": 0,
+       "txtA": "Abfahrt 10:31 Uhr ist verspätet"
+      },
+      "dProgType": "PROGNOSED",
+      "dTimeR": "103600",
+      "dTimeS": "103100",
+      "idx": 14,
+      "isImp": true,
+      "locX": 0,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103300",
+      "idx": 15,
+      "isImp": true,
+      "locX": 4,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103400",
+      "idx": 16,
+      "isImp": true,
+      "locX": 6,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103600",
+      "idx": 17,
+      "isImp": true,
+      "locX": 8,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103700",
+      "idx": 18,
+      "locX": 10,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103800",
+      "idx": 19,
+      "locX": 12,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103900",
+      "idx": 20,
+      "locX": 14,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104100",
+      "idx": 21,
+      "isImp": true,
+      "locX": 16,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104200",
+      "idx": 22,
+      "isImp": true,
+      "locX": 18,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104300",
+      "idx": 23,
+      "isImp": true,
+      "locX": 20,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104500",
+      "idx": 24,
+      "isImp": true,
+      "locX": 22,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104500",
+      "idx": 25,
+      "locX": 24,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104600",
+      "idx": 26,
+      "locX": 26,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104700",
+      "idx": 27,
+      "locX": 28,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104800",
+      "idx": 28,
+      "locX": 30,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104900",
+      "idx": 29,
+      "isImp": true,
+      "locX": 32,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105000",
+      "idx": 30,
+      "locX": 34,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105100",
+      "idx": 31,
+      "isImp": true,
+      "locX": 2,
+      "type": "N"
+     }
+    ],
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Mayrwies",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#783714#TA#3#DA#231126#1S#455078701#1T#1009#LS#455095701#LT#1051#PU#81#RT#1#CA#S01#ZE#4#ZB#       4#PC#7#FR#455078701#FT#1009#TO#455095701#TT#1051#",
+    "prodX": 0,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 36,
+      "remX": 9,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 37,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 36,
+      "remX": 6,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 37,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 13033082,
+     "y": 47808904
+    },
+    "prodL": [
+     {
+      "fIdx": 16,
+      "fLocX": 36,
+      "prodX": 26,
+      "tIdx": 29,
+      "tLocX": 37
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "A",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": ", neue Abfahrt 10:38 Uhr bestätigt"
+     },
+     "dTimeFS": {
+      "styleX": 0,
+      "txtA": "Abfahrt 10:35 Uhr ist verspätet"
+     },
+     "dProdX": 26,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "103800",
+     "dTimeS": "103500",
+     "idx": 16,
+     "locX": 36,
+     "type": "N"
+    },
+    "stopL": [
+     {
+      "dPltfS": {
+       "txt": "A",
+       "type": "ST"
+      },
+      "dTimeFC": {
+       "styleX": 2
+      },
+      "dTimeFR": {
+       "styleX": 1,
+       "txtA": ", neue Abfahrt 10:38 Uhr bestätigt"
+      },
+      "dTimeFS": {
+       "styleX": 0,
+       "txtA": "Abfahrt 10:35 Uhr ist verspätet"
+      },
+      "dProgType": "PROGNOSED",
+      "dTimeR": "103800",
+      "dTimeS": "103500",
+      "idx": 16,
+      "isImp": true,
+      "locX": 36,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103600",
+      "idx": 17,
+      "isImp": true,
+      "locX": 39,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103800",
+      "idx": 18,
+      "isImp": true,
+      "locX": 41,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103900",
+      "idx": 19,
+      "isImp": true,
+      "locX": 43,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104100",
+      "idx": 20,
+      "isImp": true,
+      "locX": 45,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104200",
+      "idx": 21,
+      "isImp": true,
+      "locX": 47,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104300",
+      "idx": 22,
+      "isImp": true,
+      "locX": 49,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104400",
+      "idx": 23,
+      "isImp": true,
+      "locX": 51,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104500",
+      "idx": 24,
+      "isImp": true,
+      "locX": 53,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104600",
+      "idx": 25,
+      "locX": 55,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104700",
+      "idx": 26,
+      "locX": 57,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104900",
+      "idx": 27,
+      "locX": 59,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105000",
+      "idx": 28,
+      "locX": 61,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105200",
+      "idx": 29,
+      "isImp": true,
+      "locX": 37,
+      "type": "N"
+     }
+    ],
+    "date": "20261123",
+    "dirFlg": "H",
+    "dirTxt": "Salzachsee",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#784392#TA#7#DA#231126#1S#455045802#1T#1014#LS#455081001#LT#1052#PU#81#RT#1#CA#S01#ZE#7#ZB#       7#PC#7#FR#455045802#FT#1014#TO#455081001#TT#1052#",
+    "prodX": 26,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 36,
+      "remX": 5,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 63,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 36,
+      "remX": 6,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 63,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H1"
+      ],
+      "fLocX": 36,
+      "himX": 0,
+      "sort": 373715904,
+      "sty": "M",
+      "tLocX": 63,
+      "type": "HIM"
+     }
+    ],
+    "pos": {
+     "x": 13029019,
+     "y": 47797066
+    },
+    "prodL": [
+     {
+      "fIdx": 16,
+      "fLocX": 36,
+      "prodX": 27,
+      "tIdx": 38,
+      "tLocX": 63
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "A",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 3,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 27,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "103600",
+     "dTimeS": "103600",
+     "idx": 16,
+     "locX": 36,
+     "type": "N"
+    },
+    "stopL": [
+     {
+      "dPltfS": {
+       "txt": "A",
+       "type": "ST"
+      },
+      "dTimeFC": {
+       "styleX": 2
+      },
+      "dTimeFR": {
+       "styleX": 3,
+       "txtA": "pünktlich"
+      },
+      "dTimeFS": {
+       "styleX": 0
+      },
+      "dProgType": "PROGNOSED",
+      "dTimeR": "103600",
+      "dTimeS": "103600",
+      "idx": 16,
+      "isImp": true,
+      "locX": 36,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103800",
+      "idx": 17,
+      "isImp": true,
+      "locX": 39,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104000",
+      "idx": 18,
+      "isImp": true,
+      "locX": 65,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104000",
+      "idx": 19,
+      "isImp": true,
+      "locX": 66,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104100",
+      "idx": 20,
+      "isImp": true,
+      "locX": 68,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104300",
+      "idx": 21,
+      "isImp": true,
+      "locX": 70,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104400",
+      "idx": 22,
+      "locX": 72,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104600",
+      "idx": 23,
+      "locX": 74,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104700",
+      "idx": 24,
+      "locX": 76,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104800",
+      "idx": 25,
+      "locX": 78,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104900",
+      "idx": 26,
+      "locX": 80,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105000",
+      "idx": 27,
+      "isImp": true,
+      "locX": 82,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105200",
+      "idx": 28,
+      "isImp": true,
+      "locX": 84,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105300",
+      "idx": 29,
+      "isImp": true,
+      "locX": 86,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105300",
+      "idx": 30,
+      "locX": 88,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105400",
+      "idx": 31,
+      "locX": 90,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105500",
+      "idx": 32,
+      "locX": 92,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105600",
+      "idx": 33,
+      "locX": 94,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105700",
+      "idx": 34,
+      "locX": 96,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105800",
+      "idx": 35,
+      "locX": 98,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "110000",
+      "idx": 36,
+      "locX": 100,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "110100",
+      "idx": 37,
+      "locX": 102,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "110200",
+      "idx": 38,
+      "isImp": true,
+      "locX": 63,
+      "type": "N"
+     }
+    ],
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Kleßheim",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#782755#TA#2#DA#231126#1S#455103701#1T#1011#LS#455666801#LT#1102#PU#81#RT#1#CA#S01#ZE#1#ZB#       1#PC#7#FR#455103701#FT#1011#TO#455666801#TT#1102#",
+    "prodX": 27,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 0,
+      "remX": 5,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 106,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 6,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 106,
+      "type": "REM"
+     }
+    ],
+    "prodL": [
+     {
+      "fIdx": 23,
+      "fLocX": 0,
+      "prodX": 29,
+      "tIdx": 29,
+      "tLocX": 106
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "B",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 0
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 29,
+     "dTimeS": "103700",
+     "idx": 23,
+     "locX": 0,
+     "type": "N"
+    },
+    "stopL": [
+     {
+      "dPltfS": {
+       "txt": "B",
+       "type": "ST"
+      },
+      "dTimeFC": {
+       "styleX": 0
+      },
+      "dTimeFS": {
+       "styleX": 0
+      },
+      "dTimeS": "103700",
+      "idx": 23,
+      "locX": 0,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103800",
+      "idx": 24,
+      "locX": 108,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103900",
+      "idx": 25,
+      "locX": 110,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104100",
+      "idx": 26,
+      "locX": 112,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104100",
+      "idx": 27,
+      "locX": 114,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104200",
+      "idx": 28,
+      "locX": 115,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104300",
+      "idx": 29,
+      "locX": 106,
+      "type": "N"
+     }
+    ],
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Unipark Nonntal",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#786544#TA#2#DA#231126#1S#455621801#1T#1005#LS#455102701#LT#1043#PU#81#RT#1#CA#S03#ZE#27#ZB#      27#PC#7#FR#455621801#FT#1005#TO#455102701#TT#1043#",
+    "prodX": 29,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 0,
+      "remX": 5,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 117,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 0,
+      "remX": 6,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 117,
+      "type": "REM"
+     }
+    ],
+    "pos": {
+     "x": 13069273,
+     "y": 47790602
+    },
+    "prodL": [
+     {
+      "fIdx": 10,
+      "fLocX": 0,
+      "prodX": 30,
+      "tIdx": 22,
+      "tLocX": 117
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "B",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 1,
+      "txtA": ", neue Abfahrt 10:39 Uhr bestätigt"
+     },
+     "dTimeFS": {
+      "styleX": 0,
+      "txtA": "Abfahrt 10:38 Uhr ist verspätet"
+     },
+     "dProdX": 30,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "103900",
+     "dTimeS": "103800",
+     "idx": 10,
+     "locX": 0,
+     "type": "N"
+    },
+    "stopL": [
+     {
+      "dPltfS": {
+       "txt": "B",
+       "type": "ST"
+      },
+      "dTimeFC": {
+       "styleX": 2
+      },
+      "dTimeFR": {
+       "styleX": 1,
+       "txtA": ", neue Abfahrt 10:39 Uhr bestätigt"
+      },
+      "dTimeFS": {
+       "styleX": 0,
+       "txtA": "Abfahrt 10:38 Uhr ist verspätet"
+      },
+      "dProgType": "PROGNOSED",
+      "dTimeR": "103900",
+      "dTimeS": "103800",
+      "idx": 10,
+      "isImp": true,
+      "locX": 0,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103900",
+      "idx": 11,
+      "isImp": true,
+      "locX": 108,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104000",
+      "idx": 12,
+      "isImp": true,
+      "locX": 110,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104200",
+      "idx": 13,
+      "isImp": true,
+      "locX": 119,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104400",
+      "idx": 14,
+      "locX": 120,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104500",
+      "idx": 15,
+      "locX": 122,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104700",
+      "idx": 16,
+      "locX": 124,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104800",
+      "idx": 17,
+      "isImp": true,
+      "locX": 126,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104900",
+      "idx": 18,
+      "isImp": true,
+      "locX": 128,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105000",
+      "idx": 19,
+      "isImp": true,
+      "locX": 130,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105100",
+      "idx": 20,
+      "isImp": true,
+      "locX": 132,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105200",
+      "idx": 21,
+      "isImp": true,
+      "locX": 134,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105300",
+      "idx": 22,
+      "isImp": true,
+      "locX": 117,
+      "type": "N"
+     }
+    ],
+    "date": "20261123",
+    "dirFlg": "H",
+    "dirTxt": "Ursulinen",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#785695#TA#0#DA#231126#1S#455103701#1T#1025#LS#455622301#LT#1053#PU#81#RT#1#CA#S03#ZE#17#ZB#      17#PC#7#FR#455103701#FT#1025#TO#455622301#TT#1053#",
+    "prodX": 30,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   },
+   {
+    "msgL": [
+     {
+      "tagL": [
+       "RES_JNY_H3"
+      ],
+      "fLocX": 136,
+      "remX": 5,
+      "sort": 677642240,
+      "sty": "I",
+      "tLocX": 137,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_DTL"
+      ],
+      "fLocX": 136,
+      "remX": 6,
+      "sort": 815792128,
+      "sty": "I",
+      "tLocX": 137,
+      "type": "REM"
+     },
+     {
+      "tagL": [
+       "RES_JNY_H1"
+      ],
+      "fLocX": 136,
+      "himX": 1,
+      "sort": 373715904,
+      "sty": "M",
+      "tLocX": 137,
+      "type": "HIM"
+     }
+    ],
+    "pos": {
+     "x": 13029523,
+     "y": 47794225
+    },
+    "prodL": [
+     {
+      "fIdx": 13,
+      "fLocX": 136,
+      "prodX": 31,
+      "tIdx": 35,
+      "tLocX": 137
+     }
+    ],
+    "stbStop": {
+     "dPltfS": {
+      "txt": "C",
+      "type": "ST"
+     },
+     "dTimeFC": {
+      "styleX": 2
+     },
+     "dTimeFR": {
+      "styleX": 3,
+      "txtA": "pünktlich"
+     },
+     "dTimeFS": {
+      "styleX": 0
+     },
+     "dProdX": 31,
+     "dProgType": "PROGNOSED",
+     "dTimeR": "103800",
+     "dTimeS": "103800",
+     "idx": 13,
+     "locX": 136,
+     "type": "N"
+    },
+    "stopL": [
+     {
+      "dPltfS": {
+       "txt": "C",
+       "type": "ST"
+      },
+      "dTimeFC": {
+       "styleX": 2
+      },
+      "dTimeFR": {
+       "styleX": 3,
+       "txtA": "pünktlich"
+      },
+      "dTimeFS": {
+       "styleX": 0
+      },
+      "dProgType": "PROGNOSED",
+      "dTimeR": "103800",
+      "dTimeS": "103800",
+      "idx": 13,
+      "isImp": true,
+      "locX": 136,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "103900",
+      "idx": 14,
+      "isImp": true,
+      "locX": 39,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104100",
+      "idx": 15,
+      "isImp": true,
+      "locX": 65,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104300",
+      "idx": 16,
+      "isImp": true,
+      "locX": 139,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104400",
+      "idx": 17,
+      "isImp": true,
+      "locX": 70,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104600",
+      "idx": 18,
+      "isImp": true,
+      "locX": 141,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104700",
+      "idx": 19,
+      "locX": 142,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104800",
+      "idx": 20,
+      "locX": 144,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "104900",
+      "idx": 21,
+      "locX": 146,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105000",
+      "idx": 22,
+      "locX": 148,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105100",
+      "idx": 23,
+      "locX": 150,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105200",
+      "idx": 24,
+      "locX": 152,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105300",
+      "idx": 25,
+      "locX": 154,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105400",
+      "idx": 26,
+      "locX": 156,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105500",
+      "idx": 27,
+      "locX": 158,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105600",
+      "idx": 28,
+      "locX": 160,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105700",
+      "idx": 29,
+      "isImp": true,
+      "locX": 162,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "105800",
+      "idx": 30,
+      "isImp": true,
+      "locX": 164,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "110000",
+      "idx": 31,
+      "isImp": true,
+      "locX": 166,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "110200",
+      "idx": 32,
+      "locX": 168,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "110200",
+      "idx": 33,
+      "locX": 170,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "110300",
+      "idx": 34,
+      "locX": 172,
+      "type": "N"
+     },
+     {
+      "aTimeFC": {
+       "styleX": 0
+      },
+      "aTimeFS": {
+       "styleX": 0
+      },
+      "aTimeS": "110500",
+      "idx": 35,
+      "isImp": true,
+      "locX": 137,
+      "type": "N"
+     }
+    ],
+    "date": "20261123",
+    "dirFlg": "R",
+    "dirTxt": "Josefiau",
+    "isRchbl": true,
+    "jid": "2|#VN#1#ST#1795387719#PI#0#ZI#785939#TA#5#DA#231126#1S#455085101#1T#1020#LS#455002301#LT#1105#PU#81#RT#1#CA#S03#ZE#22#ZB#      22#PC#7#FR#455085101#FT#1020#TO#455002301#TT#1105#",
+    "prodX": 31,
+    "resLDrawStyleX": 1,
+    "status": "P",
+    "subscr": "F",
+    "sumLDrawStyleX": 0,
+    "trainStartDate": "20261123"
+   }
+  ]
+ }
+}

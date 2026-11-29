@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Registrieren — Perron{% endblock %}
+{% block body %}
+<h1>Konto anlegen</h1>
+<p class="lead">Du brauchst einen Einladungscode von der Person, die dieses Perron betreibt.</p>
+
+<div class="card" style="max-width:460px">
+  <form method="post" action="/signup" class="stack">
+    <div>
+      <label class="small muted">Einladungscode</label><br>
+      <input name="code" value="{{ code }}" required class="mono"
+             style="width:100%;text-transform:uppercase;letter-spacing:.12em">
+    </div>
+    <div>
+      <label class="small muted">E-Mail</label><br>
+      <input type="email" name="email" required style="width:100%">
+    </div>
+    <div>
+      <label class="small muted">Name</label><br>
+      <input name="display_name" style="width:100%">
+    </div>
+    <div>
+      <label class="small muted">Passwort</label><br>
+      <input type="password" name="password" required minlength="10" style="width:100%">
+      <p class="help">Mindestens 10 Zeichen.</p>
+    </div>
+    <button class="primary">Konto anlegen</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Einladungen — Perron{% endblock %}
+{% block body %}
+<h1>Einladungen</h1>
+<p class="lead">Perron ist nur mit Einladung nutzbar. Ein Einladungscode legt genau ein
+  Konto an und verfällt danach.</p>
+
+<div class="card">
+  <h2>Einladung erstellen</h2>
+  <form method="post" action="/invites" class="row">
+    <input type="email" name="email" placeholder="freund@example.com (optional)" style="flex:1">
+    <select name="role">
+      <option value="user">Benutzer</option>
+      <option value="admin">Verwaltung</option>
+    </select>
+    <button class="primary small">Einladung erstellen</button>
+  </form>
+  <p class="help">Gib den Code weiter; die Person löst ihn auf der Registrierungsseite ein.</p>
+</div>
+
+<div class="card">
+  <h2>Offene Einladungen</h2>
+  {% if not invites %}
+    <p class="muted">Keine.</p>
+  {% else %}
+    <div class="table-wrap"><table>
+      <tr><th>Code</th><th>E-Mail</th><th>Rolle</th><th>Verfällt</th><th></th></tr>
+      {% for i in invites %}
+      <tr>
+        <td class="mono">{{ i.code }}</td>
+        <td class="small">{{ i.email or '—' }}</td>
+        <td><span class="badge">{{ role_label(i.role) }}</span></td>
+        <td class="small">{{ i.expires_at|dt }}</td>
+        <td style="text-align:right">
+          <form method="post" action="/invites/{{ i.id }}/delete" class="inline">
+            <button class="small danger">Löschen</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table></div>
+  {% endif %}
+</div>
+{% endblock %}

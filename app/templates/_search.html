@@ -1,0 +1,25 @@
+{% if error %}
+  <div class="msg err">{{ error }}</div>
+{% elif not results %}
+  <p class="muted">Keine Haltestelle gefunden.</p>
+{% else %}
+  <div class="table-wrap"><table>
+    {% for r in results %}
+    <tr>
+      <td>
+        <strong>{{ r.name }}</strong><br>
+        <span class="muted small">{{ r.detail }}</span>
+      </td>
+      <td style="text-align:right">
+        <form method="post" action="/devices/{{ device_id }}/page/{{ page_id }}/station/add" class="inline">
+          <input type="hidden" name="widget" value="{{ widget }}">
+          <input type="hidden" name="stop_id" value="{{ r.stop_id }}">
+          <input type="hidden" name="label" value="{{ r.name }}">
+          <input type="hidden" name="station_group" value="{{ r.station_group or '' }}">
+          <button class="small primary">Hinzufügen</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+{% endif %}
