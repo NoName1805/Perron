@@ -15,6 +15,7 @@ from typing import Any
 from babel.dates import format_date
 
 from app.i18n import t
+from app.render import stations
 from app.render.canvas import Canvas, Rect
 from app.render.theme import CLASSIC, BoardTheme
 from app.sources.base import Departure
@@ -86,36 +87,50 @@ def _is_night(d: Departure) -> bool:
 # --------------------------------------------------------------------- widgets
 def transit_monitor(ctx: Ctx) -> None:
     """The departure board. Options: rows, countdown_style, show_platform."""
+    label = str(ctx.data.get("label") or "")
     rows: list[tuple[str, Departure]] = ctx.data.get("departures") or []
     if not rows:
         ctx.canvas.text_center(ctx.rect.cx, ctx.rect.cy - 12, ctx.t("no_service"), 34)
-        label = ctx.data.get("label") or ""
         if label:
             ctx.canvas.text_center(ctx.rect.cx, ctx.rect.cy + 28, label, F_SMALL)
         return
+
+    # The stations everyone knows get a header: name on the left, a small
+    # emblem on the right (Stephansdom, Riesenrad, the mask for Nestroyplatz).
+    # It only exists where there is room for it; short cells keep all rows.
+    area = ctx.rect
+    station = stations.find(label) if ctx.rect.h >= 170 and ctx.rect.w >= 300 else None
+    if station is not None:
+        header_h = 34
+        name = ctx.canvas.fit(label, F_SMALL, ctx.rect.w - 66)
+        ctx.canvas.text((ctx.rect.x + 8, ctx.rect.y + 6), name, F_SMALL, anchor="la")
+        motif = Rect(ctx.rect.right - 46, ctx.rect.y + 3, 38, 28)
+        stations.draw(ctx.canvas, motif, station.slug)
+        ctx.canvas.hline(ctx.rect.x + 6, ctx.rect.right - 6, ctx.rect.y + header_h - 3)
+        area = Rect(ctx.rect.x, ctx.rect.y + header_h, ctx.rect.w, ctx.rect.h - header_h)
 
     n = max(1, min(int(ctx.options.get("rows", 3)), len(rows)))
     rows = rows[:n]
     # never stretch a row beyond 78 px — two rows then sit at the top instead of
     # sliding apart, which keeps the look identical for 2, 3 or 4 rows
-    row_h = min(78, ctx.rect.h // n)
+    row_h = min(78, area.h // n)
     style = str(ctx.options.get("countdown_style", "apostrophe"))
     # 4+ rows get a tighter type scale; only tall rows carry a sub-line
     roomy = row_h >= 66
     f_dest = F_DEST if roomy else 28
     f_count = F_COUNT if roomy else 34
     show_platform = bool(ctx.options.get("show_platform", False)) and row_h >= 78
+    max_cols = 3 if area.w >= 600 else 2
+    col_w = COUNT_COL if area.w >= 600 else COUNT_COL - 8
 
     for i, (_label, d) in enumerate(rows):
-        top = ctx.rect.y + i * row_h
-        row = Rect(ctx.rect.x + 6, top, ctx.rect.w - 12, row_h)
+        top = area.y + i * row_h
+        row = Rect(area.x + 6, top, area.w - 12, row_h)
 
         pill = _badge(ctx, row, d.line)
 
         # countdown block: up to 3 columns, soonest on the LEFT
-        max_cols = 3 if ctx.rect.w >= 600 else 2
         slots = (ctx.data.get("upcoming", {}).get((d.line, d.towards)) or [d])[:max_cols]
-        col_w = COUNT_COL if ctx.rect.w >= 600 else COUNT_COL - 8
         cols = len(slots)
         block_w = cols * col_w
         block_left = row.right - 8 - block_w
@@ -772,7 +787,9 @@ MIN_SIZE: dict[str, tuple[int, int]] = {
 
 WIDGET_DESCRIPTIONS: dict[str, str] = {
     "transit.monitor": "Abfahrten: die nächsten Züge, Busse oder Bims an deinen "
-                       "Haltestellen, mit Countdown. Braucht mindestens eine Haltestelle.",
+                       "Haltestellen, mit Countdown. Bekannte Stationen bekommen ein "
+                       "kleines Symbol im Kopf (Stephansdom, Riesenrad, Nestroy-Maske). "
+                       "Braucht mindestens eine Haltestelle.",
     "transit.next": "Der nächste Abgang als große Karte: eine Linie, ein Ziel, ein "
                     "Countdown. Braucht eine Haltestelle mit Linien.",
     "clock.time": "Uhrzeit, optional mit Sekunden und Datum. Braucht keine weiteren Angaben.",
