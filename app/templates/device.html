@@ -26,12 +26,16 @@
   <div class="row">
     <a class="btn small" href="/">← Boards</a>
     <form method="post" action="/devices/{{ device.id }}/rotate" class="inline"
-          onsubmit="return confirm('Token erneuern? Das Board muss mit dem neuen Token neu gekoppelt werden — ist es online, holt es ihn beim nächsten Herzschlag.')">
-      <button class="small">Token erneuern</button>
+          onsubmit="return confirm('Board neu koppeln? Der alte Token wird sofort ungültig. Das Board muss neu gestartet und mit dem neuen Code gekoppelt werden.')">
+      <button class="small">Neu koppeln</button>
     </form>
     <form method="post" action="/devices/{{ device.id }}/revoke" class="inline"
           onsubmit="return confirm('Dieses Board sperren? Es bekommt dann keine Bilder mehr.')">
       <button class="small danger">Sperren</button>
+    </form>
+    <form method="post" action="/devices/{{ device.id }}/remove" class="inline"
+          onsubmit="return confirm('Board aus dem Konto entfernen? Die Konfiguration bleibt erhalten, aber das Board gehört niemandem mehr. Es kann von jedem (auch dir) neu gekoppelt werden.')">
+      <button class="small danger">Entfernen</button>
     </form>
   </div>
 </div>

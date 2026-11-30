@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import uuid
+
 from app.security import (
     CODE_ALPHABET,
     hash_password,
@@ -147,3 +149,182 @@ def test_default_sources_are_written_on_a_fresh_install(tmp_path, monkeypatch):
     written = json.loads((tmp_path / "sources.json").read_text(encoding="utf-8"))
     assert written["sources"][0]["kind"] == "wienerlinien_ogd"
     assert ensure_default_sources() is False  # never overwrite
+
+
+# --------------------------------------------------------------------- device rotate / remove
+
+ORIGIN = {"origin": "http://testserver"}
+
+
+def _enroll_and_claim(client, hardware_id="AA:BB:CC:DD:EE:FF", label="Küche"):
+    """Helper: enroll a device and claim it via the web UI. Returns device_id."""
+    response = client.post(
+        "/api/v1/device/enroll",
+        json={"hardware_id": hardware_id, "chip_model": "esp32-s3", "fw_version": "0.1.0"},
+    )
+    assert response.status_code == 200
+    code = response.json()["code"]
+
+    claim_resp = client.post(
+        "/enroll", data={"code": code, "label": label}, headers=ORIGIN, follow_redirects=False
+    )
+    assert claim_resp.status_code == 303
+    # location is /devices/{device_id}?msg=...
+    location = claim_resp.headers["location"]
+    device_id = location.split("/devices/")[1].split("?")[0]
+    return device_id
+
+
+def test_rotate_resets_device_for_repairing(client, admin):
+    """After rotate, the device is in 'pending' state and can be re-enrolled."""
+    device_id = _enroll_and_claim(admin)
+
+    # Get the device token before rotate
+    from app.db import session_scope
+    from app.models import Device
+
+    with session_scope() as db:
+        device = db.get(Device, uuid.UUID(device_id))
+        assert device.state == "claimed"
+        assert device.token_hash is not None
+        assert device.user_id is not None
+        old_token_prefix = device.token_prefix
+
+    # Rotate via web UI
+    rotate_resp = admin.post(
+        f"/devices/{device_id}/rotate", headers=ORIGIN, follow_redirects=False
+    )
+    assert rotate_resp.status_code == 303
+    loc = rotate_resp.headers["location"]
+    assert "zur%C3%BCckgesetzt" in loc or "zurückgesetzt" in loc
+    assert "kopple" in loc or "neu gekoppelt" in loc or "neu+gekoppelt" in loc
+
+    # Device should now be in pending state, token cleared, but user_id and config preserved
+    with session_scope() as db:
+        device = db.get(Device, uuid.UUID(device_id))
+        assert device.state == "pending"
+        assert device.token_hash is None
+        assert device.token_prefix is None
+        assert device.user_id is not None  # ownership preserved
+        assert device.config_version == 1  # config preserved
+        assert device.label == "Küche"
+
+    # Re-enrollment must now succeed (no already_claimed error)
+    enroll_resp = client.post(
+        "/api/v1/device/enroll",
+        json={"hardware_id": "AA:BB:CC:DD:EE:FF", "chip_model": "esp32-s3", "fw_version": "0.1.0"},
+    )
+    assert enroll_resp.status_code == 200
+    new_code = enroll_resp.json()["code"]
+
+    # Claim again
+    claim_resp = client.post(
+        "/enroll", data={"code": new_code, "label": "Küche"}, headers=ORIGIN, follow_redirects=False
+    )
+    assert claim_resp.status_code == 303
+
+    # Verify device is claimed again with new token
+    with session_scope() as db:
+        device = db.get(Device, uuid.UUID(device_id))
+        assert device.state == "claimed"
+        assert device.token_hash is not None
+        assert device.token_prefix != old_token_prefix  # new token
+
+
+def test_remove_detaches_device_from_account(client, admin):
+    """Remove sets user_id=NULL, state=pending, clears token; config and row stay."""
+    device_id = _enroll_and_claim(admin, label="Wohnzimmer")
+
+    from sqlalchemy import select
+
+    from app.db import session_scope
+    from app.models import AuditLog, Device
+
+    with session_scope() as db:
+        device = db.get(Device, uuid.UUID(device_id))
+        assert device.state == "claimed"
+        assert device.user_id is not None
+        assert device.token_hash is not None
+        hardware_id = device.hardware_id
+
+    # Remove via web UI
+    remove_resp = admin.post(
+        f"/devices/{device_id}/remove", headers=ORIGIN, follow_redirects=False
+    )
+    assert remove_resp.status_code == 303
+    loc = remove_resp.headers["location"]
+    assert "entfernt" in loc
+    assert "neu+gekoppelt" in loc or "neu gekoppelt" in loc
+
+    # Device should be detached but row and config preserved
+    with session_scope() as db:
+        device = db.get(Device, uuid.UUID(device_id))
+        assert device.state == "pending"
+        assert device.user_id is None
+        assert device.token_hash is None
+        assert device.token_prefix is None
+        assert device.hardware_id == hardware_id
+        assert device.label == "Wohnzimmer"
+        assert device.config_version == 1
+        assert device.config == {} or "pages" in (device.config or {})
+
+        # Audit log entry
+        audit = db.scalar(
+            select(AuditLog).where(AuditLog.action == "device.remove").order_by(AuditLog.at.desc())
+        )
+        assert audit is not None
+        assert audit.actor_type == "user"
+        assert audit.target == str(device_id)
+        assert audit.meta["hardware_id"] == hardware_id
+        assert audit.meta["label"] == "Wohnzimmer"
+
+    # Device must not appear on dashboard (filters on user_id == user.id)
+    dash = admin.get("/")
+    assert dash.status_code == 200
+    assert "Wohnzimmer" not in dash.text
+
+    # Device can be claimed by anyone (including same owner)
+    enroll_resp = client.post(
+        "/api/v1/device/enroll",
+        json={"hardware_id": hardware_id, "chip_model": "esp32-s3", "fw_version": "0.1.0"},
+    )
+    assert enroll_resp.status_code == 200
+    new_code = enroll_resp.json()["code"]
+
+    claim_resp = client.post(
+        "/enroll", data={"code": new_code, "label": "Neu"}, headers=ORIGIN, follow_redirects=False
+    )
+    assert claim_resp.status_code == 303
+
+    with session_scope() as db:
+        device = db.get(Device, uuid.UUID(device_id))
+        assert device.state == "claimed"
+        assert device.user_id is not None
+        assert device.label == "Neu"
+
+
+def test_rotate_audit_log_action_is_device_repair(client, admin):
+    """Rotate writes audit action 'device.repair' (not the old 'device.token.rotate')."""
+    device_id = _enroll_and_claim(admin)
+
+    from sqlalchemy import select
+
+    from app.db import session_scope
+    from app.models import AuditLog
+
+    admin.post(f"/devices/{device_id}/rotate", headers=ORIGIN, follow_redirects=False)
+
+    with session_scope() as db:
+        audit = db.scalar(
+            select(AuditLog).where(AuditLog.action == "device.repair").order_by(AuditLog.at.desc())
+        )
+        assert audit is not None
+        assert audit.actor_type == "user"
+        assert audit.target == str(device_id)
+
+    # Old action should not be written
+    with session_scope() as db:
+        old_audit = db.scalar(
+            select(AuditLog).where(AuditLog.action == "device.token.rotate")
+        )
+        assert old_audit is None

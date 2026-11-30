@@ -122,7 +122,8 @@ tests updated to the POST form.
 * Session cookies: opaque 32-byte token, `HttpOnly`, `SameSite=Lax`, SHA-256 at
   rest, real revocation on logout; no token reuse after login.
 * Device tokens: 24 bytes, stored as SHA-256 only, prefix shown in the UI,
-  rotate/revoke audited; re-enrolling a claimed device is refused.
+  rotate (re-pair)/revoke/remove audited; re-enrolling a claimed device is
+  refused — but after rotate or remove the device is `pending`, so re-enrollment works.
 * Enrollment codes: 8 chars from a 32-char alphabet (no `O/0/I/1`), 15 min,
   single use, token delivered exactly once.
 * Ownership enforced in queries (`Device.user_id == user.id`), not in templates.

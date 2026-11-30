@@ -1187,10 +1187,10 @@ async def device_rotate(
     form = await request.form()
     _check_csrf(request, form)
     device = _owned_device(db, user, device_id)
-    raw = rotate_device_token(db, device, user=user)
+    rotate_device_token(db, device, user=user)
     return _go(
         f"/devices/{device_id}",
-        msg=f"Neuer Token erzeugt ({raw[:8]}…). Das Board muss dafür neu gekoppelt werden.",
+        msg="Board zurückgesetzt. Starte das Board neu und kopple es mit dem neuen Code.",
     )
 
 
@@ -1206,6 +1206,42 @@ async def device_revoke(
     device = _owned_device(db, user, device_id)
     revoke_device(db, device, user=user)
     return _go("/", msg="Board gesperrt.")
+
+
+@router.post("/devices/{device_id}/remove")
+async def device_remove(
+    request: Request,
+    device_id: str,
+    user: Annotated[User, Depends(require_web_user)],
+    db: Annotated[OrmSession, Depends(get_db)],
+):
+    """Detach a board from the account. The device row and config stay,
+    so the same hardware can be claimed again by anyone (including the same owner)."""
+    form = await request.form()
+    _check_csrf(request, form)
+    device = _owned_device(db, user, device_id)
+
+    hardware_id = device.hardware_id
+    label = device.label
+
+    device.user_id = None
+    device.state = "pending"
+    device.token_hash = None
+    device.token_prefix = None
+    # config, config_version, claimed_at, paired_by, label all stay intact
+
+    db.add(
+        AuditLog(
+            actor_type="user",
+            actor_id=str(user.id),
+            action="device.remove",
+            target=str(device.id),
+            ip=client_ip(request),
+            meta={"hardware_id": hardware_id, "label": label},
+        )
+    )
+    db.commit()
+    return _go("/", msg="Board aus dem Konto entfernt. Es kann jetzt neu gekoppelt werden.")
 
 
 # --------------------------------------------------------------------- pages
