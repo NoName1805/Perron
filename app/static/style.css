@@ -17,6 +17,7 @@
   --warn: #a35a00;
   --err: #a11d1d;
   --radius: 12px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --tap: 44px;
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
@@ -40,7 +41,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.5 var(--font);
   overscroll-behavior-y: contain;
 }
 a { color: inherit; }
@@ -125,7 +126,7 @@ tr:last-child td { border-bottom: none; }
 input, select, textarea, button { font: inherit; color: inherit; }
 input[type=text], input[type=password], input[type=email], input[type=search],
 input[type=time], input[type=date], input[type=number], select {
-  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: calc(var(--radius) * .8);
   padding: 10px 12px; min-width: 0; min-height: var(--tap);
   font-size: 16px; /* below 16 px iOS zooms the whole page on focus */
 }
@@ -133,7 +134,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 button, .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 1px solid var(--line); background: var(--card);
-  color: var(--ink); border-radius: 10px; padding: 10px 16px; cursor: pointer;
+  color: var(--ink); border-radius: calc(var(--radius) * .8); padding: 10px 16px; cursor: pointer;
   text-decoration: none; font-size: 15px; min-height: var(--tap);
   -webkit-tap-highlight-color: transparent;
 }
@@ -155,7 +156,7 @@ label.check input { width: 20px; height: 20px; }
 .badge.ok { color: var(--ok); border-color: var(--ok); }
 .badge.warn { color: var(--warn); border-color: var(--warn); }
 .badge.err { color: var(--err); border-color: var(--err); }
-.msg { padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--line); }
+.msg { padding: 12px 14px; border-radius: calc(var(--radius) * .8); margin-bottom: 16px; border: 1px solid var(--line); }
 .msg.ok { border-color: var(--ok); color: var(--ok); }
 .msg.err { border-color: var(--err); color: var(--err); }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -165,10 +166,10 @@ label.check input { width: 20px; height: 20px; }
   display: inline-flex; align-items: center;
 }
 .tabs a.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.preview { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 8px; max-width: 100%; }
+.preview { border: 1px solid var(--line); border-radius: calc(var(--radius) * .8); background: #fff; padding: 8px; max-width: 100%; }
 .preview img { width: 100%; height: auto; display: block; image-rendering: pixelated; }
 .stack > * + * { margin-top: 12px; }
-details { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+details { border: 1px solid var(--line); border-radius: calc(var(--radius) * .8); padding: 10px 12px; }
 details + details { margin-top: 8px; }
 summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 form.inline { display: inline; }
@@ -179,7 +180,7 @@ hr { border: none; border-top: 1px solid var(--line); margin: 18px 0; }
 .results { display: flex; flex-direction: column; gap: 6px; }
 .result {
   display: flex; align-items: center; gap: 10px; justify-content: space-between;
-  border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: calc(var(--radius) * .8); padding: 8px 10px;
   margin: 0; background: var(--bg);
 }
 .result-text { display: flex; flex-direction: column; min-width: 0; }
@@ -188,7 +189,7 @@ hr { border: none; border-top: 1px solid var(--line); margin: 18px 0; }
 
 /* --------------------------------------------------------------- passkeys UI */
 .passkey { display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  border: 1px solid var(--line); border-radius: calc(var(--radius) * .8); padding: 10px 12px; margin-bottom: 8px; }
 .passkey .name { font-weight: 600; }
 .passkey .meta { color: var(--muted); font-size: 13px; }
 .divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 16px 0; }
@@ -212,7 +213,7 @@ main.offline { max-width: 460px; padding-top: 18vh; text-align: center; }
    like, so the map doubles as a "where is there room" answer. */
 .slot-map {
   position: relative; width: 100%; aspect-ratio: 792 / 272; overflow: hidden;
-  border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+  border: 1px solid var(--line); border-radius: calc(var(--radius) * .8); background: var(--bg);
   margin: 10px 0 8px;
 }
 .slot {
@@ -295,4 +296,81 @@ main.offline { max-width: 460px; padding-top: 18vh; text-align: center; }
   /* dragging is a mouse gesture; the phone picks the slot from the dropdown */
   .slot-map, .drag-hint { display: none; }
   .touch-note { display: block; }
+}
+
+/* ------------------------------------------------------------------- themes */
+/* A theme (static/theme.js) only overrides the custom properties at the top of
+   this file — inline on <html>, so it wins over the prefers-color-scheme block
+   without a single extra selector. The rules below are the editor itself. */
+.theme-gallery {
+  display: grid; gap: 12px; margin: 8px 0 4px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+.theme-card {
+  display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+  padding: 8px; text-align: left; width: 100%; height: 100%;
+  border-radius: var(--radius); min-height: 0;
+}
+.theme-card.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.theme-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-board-bg {
+  display: block; padding: 10px; border-radius: calc(var(--radius) * .7); margin-bottom: 6px;
+}
+.theme-board {
+  display: flex; flex-direction: column; gap: 5px; padding: 8px 9px 6px;
+  border: 1px solid; font-size: 12px; line-height: 1.2;
+  transition: transform .18s ease;
+}
+.theme-card:hover .theme-board { transform: translateY(-1px); }
+.tb-row { display: flex; align-items: center; gap: 6px; }
+.tb-line { font-weight: 700; font-size: 10px; padding: 1px 5px; border-radius: 3px; min-width: 26px; text-align: center; }
+.tb-dest { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-min { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tb-foot { font-size: 9px; border-top: 1px solid; padding-top: 4px; margin-top: 1px; letter-spacing: .02em; }
+/* "System" has no palette of its own: draw it half light, half dark */
+.theme-board-system-bg { background: linear-gradient(115deg, #f6f6f4 50%, #121212 50%); }
+.theme-board-system {
+  background: linear-gradient(115deg, #ffffff 50%, #1b1b1b 50%);
+  border-color: #8a8a8a; color: #8a8a8a; border-radius: calc(var(--radius) * .8);
+}
+.theme-board-system .tb-line { background: #8a8a8a; color: #fff; }
+.theme-name { font-weight: 600; font-size: 14px; }
+.theme-note { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.theme-gallery > .help { grid-column: 1 / -1; margin: 0; }
+.theme-custom { display: flex; flex-direction: column; gap: 6px; }
+.theme-custom-actions { display: flex; gap: 6px; }
+.theme-custom-actions button { flex: 1; }
+
+.theme-fields {
+  display: grid; gap: 10px 16px; margin: 14px 0;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.theme-field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.theme-field-inputs { display: flex; gap: 8px; align-items: center; }
+.theme-field-inputs input[type=color] {
+  flex: 0 0 var(--tap); width: var(--tap); height: var(--tap); padding: 3px;
+  border: 1px solid var(--line); border-radius: calc(var(--radius) * .8);
+  background: var(--bg); cursor: pointer;
+}
+.theme-field-inputs input[type=text] { flex: 1; width: 100%; text-transform: lowercase; }
+.theme-shape { display: grid; gap: 12px 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.theme-shape label { display: block; margin-bottom: 4px; }
+.theme-shape select { width: 100%; }
+.theme-shape input[type=range] { width: 100%; min-height: var(--tap); accent-color: var(--accent); }
+.theme-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.theme-checks .badge { min-width: 58px; text-align: center; font-variant-numeric: tabular-nums; }
+.theme-io textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * .8); padding: 10px 12px; font-size: 14px; resize: vertical;
+}
+.theme-card, .theme-custom { min-width: 0; }
+@media (max-width: 430px) {
+  /* minmax(0, …): a long destination name must ellipsize, not widen the column */
+  .theme-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .theme-note { display: none; }
+  .theme-board-bg { padding: 6px; }
+  .theme-editor .row.between .badge { align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-board { transition: none; }
 }

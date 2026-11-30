@@ -83,4 +83,72 @@
     </div>
   </div>
 </div>
+
+{# Themes are per device, stored in this browser only (see static/theme.js):
+   the markup is a static shell, the script fills in the gallery and fields. #}
+<section class="card theme-editor" id="darstellung" data-theme-editor>
+  <div class="row between">
+    <h2>Darstellung</h2>
+    <span class="badge">nur auf diesem Gerät</span>
+  </div>
+  <p class="help" style="margin-top:0">
+    Wähle ein Theme für die Weboberfläche. Es gilt nur in diesem Browser — dein
+    E-Ink-Board an der Wand bleibt schwarz-weiß.
+  </p>
+
+  <h3>Vorlagen</h3>
+  <div class="theme-gallery" data-theme-gallery>
+    <noscript><p class="help">Themes brauchen JavaScript.</p></noscript>
+  </div>
+
+  <h3 style="margin-top:20px">Eigene Themes</h3>
+  <div class="theme-gallery" data-theme-custom-list></div>
+
+  <div class="row" style="margin-top:14px">
+    <label for="theme-base" class="small muted">Ausgehend von</label>
+    <select id="theme-base" data-theme-base></select>
+    <button type="button" class="primary" data-theme-new>Neues Theme</button>
+  </div>
+
+  <div class="theme-form" data-theme-form hidden>
+    <hr>
+    <div class="row">
+      <label for="theme-name" class="small muted">Name</label>
+      <input type="text" id="theme-name" maxlength="40" autocomplete="off" data-theme-name style="flex:1">
+    </div>
+
+    <div class="theme-fields" data-theme-fields></div>
+
+    <div class="theme-shape">
+      <div>
+        <label for="theme-font" class="small muted">Schrift</label>
+        <select id="theme-font" data-theme-font></select>
+      </div>
+      <div>
+        <label for="theme-radius" class="small muted">Ecken <span data-theme-radius-out></span></label>
+        <input type="range" id="theme-radius" min="0" max="24" step="1" data-theme-radius>
+      </div>
+    </div>
+
+    <h3 style="margin-top:16px">Lesbarkeit</h3>
+    <ul class="theme-checks" data-theme-checks></ul>
+
+    <div class="row" style="margin-top:14px">
+      <button type="button" class="primary" data-theme-save>Speichern &amp; aktivieren</button>
+      <button type="button" data-theme-cancel>Verwerfen</button>
+      <button type="button" data-theme-export>Exportieren</button>
+    </div>
+  </div>
+
+  <details class="theme-io" style="margin-top:14px">
+    <summary>Theme importieren</summary>
+    <p class="help">Theme-JSON einfügen (z. B. von „Exportieren“ auf einem anderen Gerät).</p>
+    <textarea data-theme-io rows="6" spellcheck="false" class="mono" aria-label="Theme-JSON"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button type="button" data-theme-import>Importieren</button>
+    </div>
+  </details>
+
+  <p class="help" role="status" aria-live="polite" data-theme-status></p>
+</section>
 {% endblock %}

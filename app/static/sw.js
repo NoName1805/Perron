@@ -10,10 +10,11 @@
  * the same phone.
  */
 
-const VERSION = 'perron-v3';
+const VERSION = 'perron-v4';
 const SHELL = [
   '/static/style.css',
   '/static/app.js',
+  '/static/theme.js',
   '/static/htmx.min.js',
   '/static/icons/icon-192.png',
   '/static/offline.html',
