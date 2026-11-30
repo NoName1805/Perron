@@ -234,8 +234,9 @@ def _form_int(form: Any, key: str, default: int, *, lo: int | None = None,
     strings, a hand-edited or replayed form can send anything, and FastAPI's
     path validation does not apply to form bodies.
     """
+    raw = str(form.get(key, default)).strip() or str(default)
     try:
-        value = int(str(form.get(key, default)).strip() or default)
+        value = int(raw)
     except (TypeError, ValueError):
         value = default
     if lo is not None:
@@ -991,7 +992,7 @@ async def device_home(
         "lon": round(lon, 5),
         "stop_id": str(form.get("stop_id", "")).strip()[:32],
         "stop_name": str(form.get("stop_name", "")).strip()[:60],
-        "walk_min": max(1, min(60, int(str(form.get("walk_min", "5")) or 5))),
+        "walk_min": _form_int(form, "walk_min", 5, lo=1, hi=60),
     }
     _save(db, device, config)
     home = config["home"]
@@ -1018,7 +1019,7 @@ async def device_rotation(
     device = _owned_device(db, user, device_id)
     config = _config(device)
     try:
-        dwell = max(20, min(3600, int(str(form.get("dwell_s", "60")))))
+        dwell = _form_int(form, "dwell_s", 60, lo=20, hi=3600)
     except ValueError:
         dwell = 60
     config["rotation"] = {
@@ -1053,7 +1054,7 @@ async def widget_leave(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    index = int(form.get("widget", 0))
+    index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
@@ -1070,7 +1071,7 @@ async def widget_leave(
     options["towards"] = str(form.get("towards", "")).strip()[:40]
     for key, default in (("walk_min", 10), ("ride_min", 15)):
         try:
-            options[key] = max(0, min(180, int(str(form.get(key, default)))))
+            options[key] = _form_int(form, key, default, lo=0, hi=180)
         except ValueError:
             options[key] = default
     need_by = str(form.get("need_by", "")).strip()
@@ -1104,7 +1105,7 @@ async def widget_activity(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "page not found")
-    index = int(form.get("widget", 0))
+    index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget not found.")
@@ -1123,7 +1124,7 @@ async def widget_activity(
         else:
             options.pop(key, None)
     try:
-        options["offset"] = max(0, min(30, int(str(form.get("offset", 0)) or 0)))
+        options["offset"] = _form_int(form, "offset", 0, lo=0, hi=30)
     except ValueError:
         options["offset"] = 0
     _save(db, device, config)
@@ -1151,7 +1152,7 @@ async def widget_todo(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    index = _form_int(form, "widget", 0)
+    index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
@@ -1186,7 +1187,7 @@ async def widget_countdown(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    index = int(form.get("widget", 0))
+    index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
@@ -1222,7 +1223,7 @@ async def widget_egg(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    index = int(form.get("widget", 0))
+    index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
@@ -1233,7 +1234,7 @@ async def widget_egg(
             err="Dieses Widget nimmt keine Wahrscheinlichkeit.",
         )
     try:
-        chance = max(0, min(100, int(str(form.get("chance", 15)))))
+        chance = _form_int(form, "chance", 15, lo=0, hi=100)
     except ValueError:
         chance = 15
     widget.setdefault("options", {})["chance"] = chance
@@ -1637,10 +1638,7 @@ async def station_add(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    try:
-        widget_index = int(form.get("widget", 0))
-    except (TypeError, ValueError):
-        return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
+    widget_index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= widget_index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
@@ -1695,7 +1693,7 @@ async def station_lines(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    widget_index = int(form.get("widget", 0))
+    widget_index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= widget_index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
@@ -1708,7 +1706,7 @@ async def station_lines(
     checked = [str(x) for x in form.getlist("lines")]
     extra = [x.strip() for x in str(form.get("lines_text", "")).split(",") if x.strip()]
     entry["lines"] = list(dict.fromkeys(checked + extra))
-    entry["rows"] = max(1, min(6, int(form.get("rows", 3) or 3)))
+    entry["rows"] = _form_int(form, "rows", 3, lo=1, hi=6)
     entry["direction"] = str(form.get("direction", "")).strip()
     _save(db, device, config)
     return _go(f"/devices/{device_id}?page={page_id}", msg="Haltestelle gespeichert.")
@@ -1731,7 +1729,7 @@ async def station_relearn(request: Request, device_id: str, page_id: str, index:
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    widget_index = int(form.get("widget", 0))
+    widget_index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= widget_index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
@@ -1767,7 +1765,7 @@ async def station_delete(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    widget_index = int(form.get("widget", 0))
+    widget_index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if 0 <= widget_index < len(widgets):
         watch = widgets[widget_index].setdefault("options", {}).setdefault("watch", [])
@@ -1820,7 +1818,7 @@ async def widget_place(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    index = int(form.get("widget", 0))
+    index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
@@ -1837,11 +1835,7 @@ async def widget_place(
 
     if form.get("days"):
         # the forecast length belongs to the same widget, so it rides along here
-        try:
-            days_value = max(2, min(5, int(str(form.get("days", "3")))))
-        except ValueError:
-            days_value = 3
-        options["days"] = days_value
+        options["days"] = _form_int(form, "days", 3, lo=2, hi=5)
         _save(db, device, config)
         return _go(f"/devices/{device_id}?page={page_id}", msg="Vorhersagelänge gespeichert.")
 
@@ -1876,7 +1870,7 @@ async def widget_symbols(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    index = int(form.get("widget", 0))
+    index = _form_int(form, "widget", -1)
     widgets = page.get("widgets", [])
     if not (0 <= index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
@@ -2026,8 +2020,8 @@ async def plans_create(
         target_time=target,
         target_date=target_date,
         weekdays=weekdays or None,
-        lead_minutes=int(form.get("lead_minutes", 8) or 8),
-        warns_before_minutes=int(form.get("warns_before", 60) or 60),
+        lead_minutes=_form_int(form, "lead_minutes", 8, lo=0, hi=240),
+        warns_before_minutes=_form_int(form, "warns_before", 60, lo=0, hi=1440),
         notes=str(form.get("notes", "")).strip(),
     )
     db.add(plan)
