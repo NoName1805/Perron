@@ -31,6 +31,7 @@ EXPECTED_FIELDS: dict[str, set[str]] = {
     "plan.leave": {"stop_id", "label", "walk_min", "ride_min", "need_by", "towards"},
     "countdown": {"date", "label"},
     "egg": {"chance"},
+    "todo.list": {"items"},
 }
 
 # A type without an option form still renders its block — it must stay input-free.
@@ -110,7 +111,7 @@ def _option_regions(html: str) -> dict[str, str]:
 def _field_names(region: str) -> set[str]:
     """Visible input/select names — the hidden plumbing (csrf, widget) is skipped."""
     names = set()
-    for tag in re.findall(r"<(?:input|select)\b[^>]*>", region):
+    for tag in re.findall(r"<(?:input|select|textarea)\b[^>]*>", region):
         if 'type="hidden"' in tag:
             continue
         match = re.search(r'name="([^"]+)"', tag)

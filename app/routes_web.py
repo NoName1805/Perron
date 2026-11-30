@@ -226,6 +226,25 @@ def _check_csrf(request: Request, form: Any) -> None:
     raise HTTPException(status_code=403, detail="Ungültige Anfrage — Seite neu laden.")
 
 
+def _form_int(form: Any, key: str, default: int, *, lo: int | None = None,
+              hi: int | None = None) -> int:
+    """A form value as an int, clamped — a typed `rows=abc` must not 500.
+
+    Every widget option that is a number goes through this: the browser sends
+    strings, a hand-edited or replayed form can send anything, and FastAPI's
+    path validation does not apply to form bodies.
+    """
+    try:
+        value = int(str(form.get(key, default)).strip() or default)
+    except (TypeError, ValueError):
+        value = default
+    if lo is not None:
+        value = max(lo, value)
+    if hi is not None:
+        value = min(hi, value)
+    return value
+
+
 def _owned_device(db: OrmSession, user: User, device_id: str) -> Device:
     try:
         did = uuid.UUID(device_id)
@@ -1109,6 +1128,47 @@ async def widget_activity(
         options["offset"] = 0
     _save(db, device, config)
     return _go(f"/devices/{device_id}?page={page_id}", msg="Aktivitäts-Widget gespeichert.")
+
+
+@router.post("/devices/{device_id}/page/{page_id}/todo")
+async def widget_todo(
+    request: Request,
+    device_id: str,
+    page_id: str,
+    user: Annotated[User, Depends(require_web_user)],
+    db: Annotated[OrmSession, Depends(get_db)],
+):
+    """Save the owner's own list for a `todo.list` widget.
+
+    One task per line; a leading `x ` or `[x] ` marks it done. Blank lines are
+    dropped, the list is capped at eight entries of eighty characters — enough
+    for the biggest cell and short enough to stay readable on 1-bit.
+    """
+    form = await request.form()
+    _check_csrf(request, form)
+    device = _owned_device(db, user, device_id)
+    config = _config(device)
+    page = _find_page(config, page_id)
+    if page is None:
+        raise HTTPException(404, "Seite nicht gefunden")
+    index = _form_int(form, "widget", 0)
+    widgets = page.get("widgets", [])
+    if not (0 <= index < len(widgets)):
+        return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
+    widget = widgets[index]
+    if widget.get("type") != "todo.list":
+        return _go(f"/devices/{device_id}?page={page_id}",
+                   err="Dieses Widget nimmt keine Aufgaben.")
+    items: list[str] = []
+    for line in str(form.get("items", "")).splitlines():
+        text = " ".join(line.split())
+        if text and text not in {"x", "[x]", "X", "[X]"}:
+            items.append(text[:80])
+    widget.setdefault("options", {})["items"] = items[:8]
+    _save(db, device, config)
+    count = len(widget["options"]["items"])
+    note = "1 Aufgabe" if count == 1 else f"{count} Aufgaben"
+    return _go(f"/devices/{device_id}?page={page_id}", msg=f"Liste gespeichert — {note}.")
 
 
 @router.post("/devices/{device_id}/page/{page_id}/countdown")

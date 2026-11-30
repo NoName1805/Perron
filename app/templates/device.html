@@ -518,6 +518,26 @@
               </p>
             </form>
 
+          {% elif w.type == 'todo.list' %}
+            {% set todos = w.options.get('items') or [] %}
+            <form method="post" class="stack" style="margin-top:10px" {{ live_save('todo') }}>
+              <input type="hidden" name="csrf_token" value="{{ csrf }}">
+              <input type="hidden" name="widget" value="{{ wi }}">
+              <label class="small muted">Aufgaben — eine pro Zeile</label>
+              <textarea name="items" rows="4" placeholder="Müll rausbringen&#10;Pflanzen gießen&#10;x Rechnung bezahlen">{{ todos|join('\n') }}</textarea>
+              {{ hint('todo.list', 'items') }}
+              <div class="row" style="margin-top:6px">
+                <button class="small primary">Speichern</button>
+                {% set open = namespace(n=0) %}
+                {% for item in todos %}
+                  {% if not (item|lower).startswith('x ') and not (item|lower).startswith('[x] ') %}
+                    {% set open.n = open.n + 1 %}
+                  {% endif %}
+                {% endfor %}
+                <span class="small muted">{{ open.n }} offen</span>
+              </div>
+            </form>
+
           {% elif w.type == 'countdown' %}
             <form method="post" class="row" style="margin-top:10px" {{ live_save('countdown') }}>
               <input type="hidden" name="csrf_token" value="{{ csrf }}">

@@ -48,6 +48,8 @@ def _data(kind: str) -> dict:
                                         "detail": "Eintritt frei, Tropenhäuser und Freiland — "
                                                   "ein langer Rundgang für die ganze Gruppe.",
                                         "area": "1030, Rennweg"}},
+        "todo.list": {"items": ["Müll rausbringen", "x Rechnung bezahlen",
+                                "Pflanzen gießen"]},
         "text.static": {"text": "Perron"},
         "banner": {"text": "Hinweis", "right": "jetzt"},
     }.get(kind, {"system": {"battery_mv": 3980, "rssi": -71}})

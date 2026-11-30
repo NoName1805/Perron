@@ -600,6 +600,44 @@ def activity_today(ctx: Ctx) -> None:
                         ctx.canvas.fit(area, area_size, ctx.rect.w - 20), area_size, anchor="ls")
 
 
+def todo_list(ctx: Ctx) -> None:
+    """The owner's own list for today. Options: `items` (one per line).
+
+    An item that starts with "x " or "[x] " counts as done and gets a filled
+    box; everything else gets an empty box. The list is read-only on the board —
+    ticking happens in the page builder, where typing is possible.
+    """
+    items = [str(item) for item in (ctx.options.get("items") or []) if str(item).strip()]
+    ctx.canvas.text((ctx.rect.x + 10, ctx.rect.y + 6), ctx.t("todo"), F_SMALL, anchor="la")
+    if not items:
+        ctx.canvas.text_center(ctx.rect.cx, ctx.rect.cy + 6, ctx.t("no_todos"), 22)
+        return
+
+    line_h = 34 if ctx.rect.h >= 170 else 30
+    top = ctx.rect.y + 28
+    room = int(max(1, (ctx.rect.bottom - 6 - top) // line_h))
+    shown = items[: min(room, 8)]
+    size = 26 if ctx.rect.w >= 380 else 22
+    box = 14
+    text_w = ctx.rect.w - 10 - box - 10 - 10
+    for index, raw in enumerate(shown):
+        y = top + index * line_h
+        done, text = False, raw.strip()
+        for prefix in ("[x] ", "x ", "[X] ", "X "):
+            if text.startswith(prefix):
+                done, text = True, text[len(prefix):]
+                break
+        box_y = y + (line_h - box) // 2 - 1
+        ctx.canvas.rect(Rect(ctx.rect.x + 10, box_y, box, box),
+                        fill=0 if done else None, outline=0)
+        ctx.canvas.text((ctx.rect.x + 10 + box + 10, y),
+                        ctx.canvas.fit(text, size, text_w), size, anchor="la")
+
+    hidden = len(items) - len(shown)
+    if hidden > 0:
+        ctx.canvas.text_right(ctx.rect.right - 10, ctx.rect.y + 12, f"+{hidden}", F_SMALL)
+
+
 def countdown(ctx: Ctx) -> None:
     """Days until a date. Options: `date` (YYYY-MM-DD), `label`."""
     try:
@@ -728,6 +766,7 @@ MIN_SIZE: dict[str, tuple[int, int]] = {
     "countdown": (150, 64),
     "battery.big": (150, 64),
     "activity.today": (200, 64),
+    "todo.list": (220, 84),
     "egg": (120, 40),
 }
 
@@ -763,6 +802,8 @@ WIDGET_DESCRIPTIONS: dict[str, str] = {
     "activity.today": "Eine kostenlose Gruppen-Idee für heute in Wien: Parks, freie "
                       "Museen, Wanderungen, Märkte. Aus einer gepflegten Liste, nach "
                       "Wochentag und Jahreszeit gefiltert — keine Live-Events.",
+    "todo.list": "Deine eigene Liste für heute: offene Punkte mit leerem Kästchen, "
+                 "erledigte mit gefülltem. Braucht nur die Einträge aus dem Editor.",
 }
 
 
@@ -819,6 +860,10 @@ WIDGET_OPTION_HINTS: dict[str, dict[str, str]] = {
         "chance": "Wie oft die Überraschung gewinnt, in Prozent, z. B. 15 — sonst "
                   "zeichnet das Board die U-Bahn.",
     },
+    "todo.list": {
+        "items": "Eine Aufgabe pro Zeile, z. B. Müll rausbringen — ein „x “ "
+                 "davor heißt: erledigt.",
+    },
 }
 
 
@@ -838,6 +883,7 @@ REGISTRY: dict[str, Callable[[Ctx], None]] = {
     "plan.leave": plan_catch,  # same card, data computed by app/fetch.py
     "countdown": countdown,
     "activity.today": activity_today,
+    "todo.list": todo_list,
     "battery.big": battery_big,
     "egg": egg,
 }
