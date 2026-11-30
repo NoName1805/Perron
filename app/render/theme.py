@@ -30,9 +30,11 @@ OPTIONS: dict[str, dict[str, str]] = {
               "square": "Eckig"},
     "guides": {"line": "Linie", "thick": "Dick", "dotted": "Gepunktet", "none": "Keine"},
     "texture": {"none": "Keine", "dots": "Punkte", "hatch": "Schraffur",
-                "grid": "Raster", "checker": "Schachbrett"},
+                "grid": "Raster", "checker": "Schachbrett", "brick": "Ziegel",
+                "scanline": "Zeilen", "halftone": "Halbton"},
     "texture_area": {"footer": "Fußzeile", "page": "Ganze Seite"},
-    "frame": {"none": "Kein Rahmen", "square": "Eckig", "rounded": "Abgerundet"},
+    "frame": {"none": "Kein Rahmen", "square": "Eckig", "rounded": "Abgerundet",
+              "pixel": "Pixel"},
 }
 
 LABELS: dict[str, str] = {
@@ -96,6 +98,38 @@ PRESETS: dict[str, tuple[str, str, BoardTheme]] = {
         "Nachtbus: schmale Schrift, Leuchtröhren-Umrisse, Sternenhimmel im Hintergrund.",
         BoardTheme(mode="dark", font="condensed", badge="outline", guides="thick",
                    texture="dots", texture_area="page", frame="none"),
+    ),
+    # The theme pack of 2026-11-30: five looks people recognise from a screen or
+    # a poster, all of them built from the same knobs (no new fonts, no colours).
+    "arcade": (
+        "Arcade",
+        "8-Bit wie ein Level: Ziegelwand im Hintergrund, eckige Badges, Pixel-Rahmen.",
+        BoardTheme(mode="light", font="condensed", badge="square", guides="thick",
+                   texture="brick", texture_area="page", frame="pixel"),
+    ),
+    "gameboy": (
+        "Game Boy",
+        "Handheld: Schachbrett-LCD, runde Ecken, Monospace wie auf dem kleinen Display.",
+        BoardTheme(mode="light", font="mono", badge="outline", guides="dotted",
+                   texture="checker", texture_area="footer", frame="rounded"),
+    ),
+    "terminal": (
+        "Terminal",
+        "Konsole: Monospace, dicke Trennlinien, technisches Raster in der Fußzeile.",
+        BoardTheme(mode="dark", font="mono", badge="square", guides="thick",
+                   texture="grid", texture_area="footer", frame="square"),
+    ),
+    "plakat": (
+        "Plakat",
+        "Bauhaus: schmale fette Schrift, klare Linien, viel Weißraum.",
+        BoardTheme(mode="light", font="condensed", badge="filled", guides="thick",
+                   texture="none", texture_area="footer", frame="none"),
+    ),
+    "comic": (
+        "Comic",
+        "Pop-Art: Halbton-Punkte im Hintergrund, runde Pillen, kräftiger Rahmen.",
+        BoardTheme(mode="light", font="sans", badge="pill", guides="thick",
+                   texture="halftone", texture_area="page", frame="square"),
     ),
 }
 

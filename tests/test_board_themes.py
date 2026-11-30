@@ -83,10 +83,37 @@ def test_every_preset_renders_a_full_frame(preset: str, layout: str):
         assert frame.data != _render(None, layout).data
 
 
-def test_five_presets_including_catppuccin():
-    assert list(bt.PRESETS) == ["klassisch", "catppuccin", "anzeigetafel", "melange",
-                                "nachtlinie"]
+def test_all_presets_including_the_theme_pack():
+    assert list(bt.PRESETS) == [
+        "klassisch", "catppuccin", "anzeigetafel", "melange", "nachtlinie",
+        "arcade", "gameboy", "terminal", "plakat", "comic",
+    ]
     assert bt.PRESETS["klassisch"][2] == bt.CLASSIC
+
+
+def test_the_five_new_looks_are_actually_different():
+    """A preset that renders like another one is a wasted card in the gallery."""
+    frames = {name: _render(bt.PRESETS[name][2]).data
+              for name in ("arcade", "gameboy", "terminal", "plakat", "comic")}
+    assert len(set(frames.values())) == 5
+
+
+@pytest.mark.parametrize("preset", ["arcade", "gameboy", "terminal", "plakat", "comic"])
+def test_a_preset_round_trips_through_the_config(preset: str):
+    theme = bt.PRESETS[preset][2]
+    stored = bt.to_config(theme)
+    assert stored["preset"] == preset
+    assert bt.from_dict(stored) == theme
+
+
+def test_pixel_frame_draws_corner_blocks():
+    pixel = _render(bt.BoardTheme(frame="pixel"))
+    plain = _render(bt.CLASSIC)
+    assert pixel.image.getpixel((0, 0)) == 0        # block in the corner
+    assert pixel.image.getpixel((6, 6)) == 0        # inside the 12 px block
+    assert pixel.data != plain.data
+    square = _render(bt.BoardTheme(frame="square"))
+    assert square.image.getpixel((6, 6)) != 0       # a plain ring, no block
 
 
 def test_dark_is_the_exact_inverse_of_light():
@@ -96,7 +123,7 @@ def test_dark_is_the_exact_inverse_of_light():
         assert dark == bytes(b ^ 0xFF for b in light)
 
 
-@pytest.mark.parametrize("texture", ["dots", "hatch", "grid", "checker"])
+@pytest.mark.parametrize("texture", [t for t in bt.OPTIONS["texture"] if t != "none"])
 def test_texture_keeps_its_distance_from_ink(texture: str):
     plain = _render(bt.CLASSIC).image.convert("L")
     textured = _render(bt.BoardTheme(texture=texture, texture_area="page")).image.convert("L")

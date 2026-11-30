@@ -338,6 +338,14 @@ def _pattern(name: str) -> Image.Image:
             return x % 10 == 0 or y % 10 == 0
         if name == "checker":
             return (x + y) % 2 == 0
+        if name == "brick":
+            # 12 px courses with the joints offset every other row: an 8-bit wall
+            row = y // 12
+            return y % 12 == 0 or (x + (12 if row % 2 else 0)) % 24 == 0
+        if name == "scanline":
+            return y % 4 == 0
+        if name == "halftone":
+            return x % 4 == 0 and y % 4 == 0
         return False
 
     image = Image.new("L", (WIDTH, HEIGHT), 255)
@@ -366,6 +374,13 @@ def _apply_frame(canvas: Canvas, style: str) -> None:
     box = [0, 0, WIDTH - 1, HEIGHT - 1]
     if style == "square":
         canvas.draw.rectangle(box, outline=0, width=3)
+    elif style == "pixel":
+        # 3 px ring plus 12 px corner blocks: the frame of an 8-bit panel
+        canvas.draw.rectangle(box, outline=0, width=3)
+        block = 12
+        for x in (0, WIDTH - block):
+            for y in (0, HEIGHT - block):
+                canvas.draw.rectangle([x, y, x + block - 1, y + block - 1], fill=0)
     elif style == "rounded":
         radius = 16
         # clear the four corners outside the curve, then draw the ring
