@@ -533,7 +533,7 @@
 
           {% elif w.type == 'todo.list' %}
             {% set todos = w.options.get('items') or [] %}
-            <form method="post" class="stack" style="margin-top:10px" {{ live_save('todo') }}>
+            <form method="post" class="stack" style="margin-top:10px">
               <input type="hidden" name="csrf_token" value="{{ csrf }}">
               <input type="hidden" name="widget" value="{{ wi }}">
               <label class="small muted">Aufgaben — eine pro Zeile</label>
