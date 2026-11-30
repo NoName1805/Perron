@@ -8,6 +8,7 @@
 <div class="card">
   <h2>Einladung erstellen</h2>
   <form method="post" action="/invites" class="row">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <input type="email" name="email" placeholder="freund@example.com (optional)" style="flex:1">
     <select name="role">
       <option value="user">Benutzer</option>
@@ -33,6 +34,7 @@
         <td class="small">{{ i.expires_at|dt }}</td>
         <td style="text-align:right">
           <form method="post" action="/invites/{{ i.id }}/delete" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
             <button class="small danger">Löschen</button>
           </form>
         </td>

@@ -40,6 +40,7 @@
   <span class="spacer"></span>
   <a class="who small muted" href="/account">{{ user.display_name or user.email }}</a>
   <form method="post" action="/logout" class="inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <button class="small">Abmelden</button>
   </form>
   {% endif %}

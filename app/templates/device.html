@@ -27,14 +27,17 @@
     <a class="btn small" href="/">← Boards</a>
     <form method="post" action="/devices/{{ device.id }}/rotate" class="inline"
           onsubmit="return confirm('Board neu koppeln? Der alte Token wird sofort ungültig. Das Board muss neu gestartet und mit dem neuen Code gekoppelt werden.')">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
       <button class="small">Neu koppeln</button>
     </form>
     <form method="post" action="/devices/{{ device.id }}/revoke" class="inline"
           onsubmit="return confirm('Dieses Board sperren? Es bekommt dann keine Bilder mehr.')">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
       <button class="small danger">Sperren</button>
     </form>
     <form method="post" action="/devices/{{ device.id }}/remove" class="inline"
           onsubmit="return confirm('Board aus dem Konto entfernen? Die Konfiguration bleibt erhalten, aber das Board gehört niemandem mehr. Es kann von jedem (auch dir) neu gekoppelt werden.')">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
       <button class="small danger">Entfernen</button>
     </form>
   </div>
@@ -45,10 +48,12 @@
     <div class="card">
       <h2>Board</h2>
       <form method="post" action="/devices/{{ device.id }}/label" class="row">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
         <input type="text" name="label" value="{{ device.label }}" placeholder="Küche" style="flex:1">
         <button class="small">Namen speichern</button>
       </form>
       <form method="post" action="/devices/{{ device.id }}/locale" class="row" style="margin-top:10px">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
         <label class="small muted">Sprache</label>
         <select name="locale">
           <option value="de" {{ 'selected' if config.locale == 'de' }}>Deutsch</option>
@@ -57,6 +62,7 @@
         <button class="small">Speichern</button>
       </form>
       <form method="post" action="/devices/{{ device.id }}/schedule" class="row" style="margin-top:10px">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
         <label class="small muted">Versorgung</label>
         <select name="power">
           <option value="usb" {{ 'selected' if config.schedule.power == 'usb' }}>USB (immer an)</option>
@@ -136,6 +142,7 @@
         {% endfor %}
       </div>
       <form method="post" action="/devices/{{ device.id }}/page/new" class="row" id="add-page">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
         <input type="text" name="name" placeholder="Neue Seite, z. B. Küche" style="flex:1">
         <select name="layout">
           {% for name in layouts %}<option value="{{ name }}">{{ layout_label(name) }}</option>{% endfor %}
@@ -163,11 +170,13 @@
           </form>
           <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/delete"
                 class="inline" onsubmit="return confirm('Diese Seite löschen?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
             <button class="small danger">Seite löschen</button>
           </form>
         </div>
       </div>
       <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/rename" class="row">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
         <input type="text" name="name" value="{{ page.name }}" style="flex:1">
         <select name="layout">
           {% for name in layouts %}
@@ -234,6 +243,7 @@
               <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/widget/{{ wi }}/delete"
                     class="inline"
                     onsubmit="return confirm('Dieses Widget entfernen?')">
+                <input type="hidden" name="csrf_token" value="{{ csrf }}">
                 <button class="small danger">Entfernen</button>
               </form>
             </span>
@@ -293,12 +303,14 @@
                       <form method="post"
                             action="/devices/{{ device.id }}/page/{{ page.id }}/station/{{ loop.index0 }}/relearn"
                             class="inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf }}">
                         <input type="hidden" name="widget" value="{{ wi }}">
                         <button class="small" title="Beim Anbieter neu abfragen, welche Linien hier halten">Linien neu laden</button>
                       </form>
                       <form method="post"
                             action="/devices/{{ device.id }}/page/{{ page.id }}/station/{{ loop.index0 }}/delete"
                             class="inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf }}">
                         <input type="hidden" name="widget" value="{{ wi }}">
                         <button class="small danger">Entfernen</button>
                       </form>
@@ -306,6 +318,7 @@
                   </div>
                   <form method="post" class="stack" style="margin-top:8px"
                         {{ live_save('station/' ~ loop.index0 ~ '/lines') }}>
+                    <input type="hidden" name="csrf_token" value="{{ csrf }}">
                     <input type="hidden" name="widget" value="{{ wi }}">
                     <div>
                       {% if watch.known_lines %}
@@ -569,6 +582,7 @@
       {% endfor %}
 
       <form method="post" action="/devices/{{ device.id }}/page/{{ page.id }}/widget/add" class="row" style="margin-top:12px" id="add-widget">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
         <select name="type" id="widget-type">
           {% for t in widget_types %}<option value="{{ t }}" title="{{ widget_descriptions.get(t, '') }}">{{ t }}</option>{% endfor %}
         </select>

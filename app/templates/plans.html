@@ -8,6 +8,7 @@
 <div class="card">
   <h2>Neuer Plan</h2>
   <form method="post" action="/plans" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <div class="row">
       <div style="flex:2">
         <label class="small muted">Titel</label><br>
@@ -91,14 +92,17 @@
         <td style="text-align:right">
           {% if p.is_active and not p.completed_at %}
           <form method="post" action="/plans/{{ p.id }}/done" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
             <button class="small">Erledigt</button>
           </form>
           {% endif %}
           <form method="post" action="/plans/{{ p.id }}/toggle" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
             <button class="small">{{ 'Pausieren' if p.is_active else 'Fortsetzen' }}</button>
           </form>
           <form method="post" action="/plans/{{ p.id }}/delete" class="inline"
                 onsubmit="return confirm('Diesen Plan löschen?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
             <button class="small danger">Löschen</button>
           </form>
         </td>

@@ -7,6 +7,7 @@
 
 <div class="card" style="max-width:520px">
   <form method="post" action="/enroll" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <div>
       <label for="code">Kopplungscode</label><br>
       <input type="text" id="code" name="code" required maxlength="12"

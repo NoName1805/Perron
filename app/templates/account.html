@@ -33,6 +33,7 @@
         </div>
         <form method="post" action="/account/passkey/{{ pk.id }}/delete" class="inline"
               onsubmit="return confirm('Diesen Passkey entfernen?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf }}">
           <button class="small danger">Entfernen</button>
         </form>
       </div>

@@ -6,6 +6,7 @@
 
 <div class="card" style="max-width:460px">
   <form method="post" action="/signup" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <div>
       <label class="small muted">Einladungscode</label><br>
       <input name="code" value="{{ code }}" required class="mono"

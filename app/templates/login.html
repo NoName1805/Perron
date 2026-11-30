@@ -19,6 +19,7 @@
 
 <div class="card" style="max-width:420px">
   <form method="post" action="/login" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <input type="hidden" name="next" value="{{ next|default('/') }}">
     <div>
       <label for="email">E-Mail</label><br>

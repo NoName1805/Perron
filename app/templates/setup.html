@@ -7,6 +7,7 @@ erscheint nur dieses eine Mal.</p>
 
 <div class="card" style="max-width:520px">
   <form method="post" action="/setup" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <div>
       <label for="email">E-Mail</label><br>
       <input type="email" id="email" name="email" required autocomplete="username" style="width:100%">
