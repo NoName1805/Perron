@@ -13,14 +13,29 @@
   var meta = document.querySelector('meta[name="csrf-token"]');
   var csrf = meta ? meta.content : "";
 
-  document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("form").forEach(function (form) {
+  // A hidden token in every form that does not carry one. Server-rendered forms
+  // get it at load; HTMX swaps (station search results, geo results) arrive
+  // later, which is why the same job runs after every swap as well.
+  function stampForms(root) {
+    (root || document).querySelectorAll("form").forEach(function (form) {
       if (form.querySelector('input[name="csrf_token"]')) return;
       var input = document.createElement("input");
       input.type = "hidden";
       input.name = "csrf_token";
       input.value = csrf;
       form.appendChild(input);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    stampForms(document);
+  });
+
+  // htmx:afterSettle fires once the swapped nodes are in the document; afterSwap
+  // would be enough today but a nested swap can replace the node again.
+  ["htmx:afterSwap", "htmx:afterSettle"].forEach(function (name) {
+    document.body.addEventListener(name, function (evt) {
+      stampForms(evt.detail && evt.detail.elt ? evt.detail.elt : document);
     });
   });
 

@@ -831,6 +831,7 @@ def device_page(
         widget_types=sorted(REGISTRY),
         widget_descriptions=WIDGET_DESCRIPTIONS,
         option_hints=WIDGET_OPTION_HINTS,
+        sources=runtime.sources_configured,
         preview=_preview_stamp(device),
         fragment=_wants_fragment(request),
         board_theme=_theme_view(config),
@@ -1572,7 +1573,15 @@ async def station_add(
     stop_id = str(form.get("stop_id", "")).strip()
     label = str(form.get("label", "")).strip()
     station_group = str(form.get("station_group", "")).strip() or None
-    source_id = str(form.get("source", "wl"))
+    source_id = str(form.get("source", "")).strip() or default_source_id()
+    if stop_id and source_id not in runtime.adapters:
+        # a watch pointing at a network that does not exist would render an
+        # empty card forever; say so now instead of storing a dead entry
+        known_ids = ", ".join(sorted(runtime.adapters)) or "keine"
+        return _go(f"/devices/{device_id}?page={page_id}",
+                   err=f"Quelle „{source_id}“ ist nicht eingerichtet ({known_ids}).")
+    if not stop_id:
+        return _go(f"/devices/{device_id}?page={page_id}", err="Keine Haltestelle gewählt.")
     known = _known_lines_for(source_id, stop_id, station_group)
     watch = widget.setdefault("options", {}).setdefault("watch", [])
     watch.append(
@@ -1808,6 +1817,17 @@ async def widget_symbols(
 
 
 # -------------------------------------------------------------------- search
+def default_source_id() -> str:
+    """The network a search should use when the picker did not name one.
+
+    "wl" first because that is the default deployment; else whatever the first
+    configured source is. Empty string only when nothing is configured at all.
+    """
+    if "wl" in runtime.adapters:
+        return "wl"
+    return next(iter(runtime.adapters), "")
+
+
 @router.get("/search")
 def search(
     request: Request,
@@ -1816,52 +1836,31 @@ def search(
     device_id: str = "",
     page_id: str = "",
     widget: int = 0,
+    source: str = "",
 ):
+    # An unknown or empty picker value falls back to the default network instead
+    # of searching with an adapter that does not exist. The resolved id is what
+    # the fragment posts back, so the watch entry and the search always agree.
+    source_id = source if source in runtime.adapters else default_source_id()
+    ctx = {
+        "user": user,
+        "results": [],
+        "device_id": device_id,
+        "page_id": page_id,
+        "widget": widget,
+        "source": source_id,
+    }
     if len(q.strip()) < 2:
-        return _render(
-            request,
-            "_search.html",
-            user=user,
-            results=[],
-            device_id=device_id,
-            page_id=page_id,
-            widget=widget,
-        )
-    adapter = runtime.adapters.get("wl")
+        return _render(request, "_search.html", **ctx)
+    adapter = runtime.adapters.get(source_id)
     if adapter is None:
-        return _render(
-            request,
-            "_search.html",
-            user=user,
-            error="Keine Quelle eingerichtet.",
-            results=[],
-            device_id=device_id,
-            page_id=page_id,
-            widget=widget,
-        )
+        return _render(request, "_search.html", error="Keine Quelle eingerichtet.", **ctx)
     try:
-        results = adapter.search_stops(q, limit=8)
+        ctx["results"] = adapter.search_stops(q, limit=8)
     except Exception as exc:
         log.warning("station search failed: %s", exc)
-        return _render(
-            request,
-            "_search.html",
-            user=user,
-            error="Die Suche ist fehlgeschlagen.",
-            results=[],
-            device_id=device_id,
-            page_id=page_id,
-            widget=widget,
-        )
-    return _render(
-        request,
-        "_search.html",
-        user=user,
-        results=results,
-        device_id=device_id,
-        page_id=page_id,
-        widget=widget,
-    )
+        return _render(request, "_search.html", error="Die Suche ist fehlgeschlagen.", **ctx)
+    return _render(request, "_search.html", **ctx)
 
 
 # ------------------------------------------------------------------- preview

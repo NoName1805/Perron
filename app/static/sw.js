@@ -10,7 +10,7 @@
  * the same phone.
  */
 
-const VERSION = 'perron-v4';
+const VERSION = 'perron-v5';  // v5: app.js stamps forms after HTMX swaps
 const SHELL = [
   '/static/style.css',
   '/static/app.js',

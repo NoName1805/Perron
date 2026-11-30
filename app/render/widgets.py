@@ -775,6 +775,8 @@ _PLACE_HINT = "Ort suchen und den Treffer anklicken — z. B. St. Pölten."
 
 WIDGET_OPTION_HINTS: dict[str, dict[str, str]] = {
     "transit.monitor": {
+        "source": "Welches Netz durchsucht wird, z. B. Wiener Linien — bei "
+                  "Haltestellen außerhalb Wiens das passende Netz wählen.",
         "lines": "Nur die angehakten Linien anzeigen, z. B. nur U2 — Haken weg "
                  "heißt: die Linie verschwindet vom Board.",
         "lines_text": "Weitere Linien mit Komma ergänzen, z. B. 4, 7 — für Linien, "

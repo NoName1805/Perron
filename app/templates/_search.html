@@ -12,7 +12,11 @@
       </td>
       <td style="text-align:right">
         <form method="post" action="/devices/{{ device_id }}/page/{{ page_id }}/station/add" class="inline">
+          {# HTMX swaps this fragment in after DOMContentLoaded, so app.js never
+             stamps it: the token has to be here or the POST is a 403. #}
+          <input type="hidden" name="csrf_token" value="{{ csrf }}">
           <input type="hidden" name="widget" value="{{ widget }}">
+          <input type="hidden" name="source" value="{{ source }}">
           <input type="hidden" name="stop_id" value="{{ r.stop_id }}">
           <input type="hidden" name="label" value="{{ r.name }}">
           <input type="hidden" name="station_group" value="{{ r.station_group or '' }}">

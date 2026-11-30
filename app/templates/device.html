@@ -347,11 +347,14 @@
             <div style="margin-top:12px">
               <label class="small muted">Haltestelle hinzufügen</label>
               <div class="row" style="margin-bottom:6px">
-                {% if sources|length > 1 %}
+                {% if sources %}
                 <select id="src-{{ page.id }}-{{ loop.index0 }}" name="source" style="max-width:200px">
                   {% for s in sources %}<option value="{{ s.id }}">{{ s.label }}</option>{% endfor %}
                 </select>
+                {% else %}
+                <span class="badge warn">keine Quelle eingerichtet</span>
                 {% endif %}
+                {{ hint('transit.monitor', 'source') }}
                 <input type="search" name="q" placeholder="Haltestelle suchen…" autocomplete="off"
                        hx-get="/search" hx-trigger="input changed delay:350ms, search"
                        hx-target="#search-{{ page.id }}-{{ loop.index0 }}"

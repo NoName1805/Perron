@@ -22,7 +22,7 @@ ORIGIN = {"origin": "http://testserver"}
 # Every widget type with an option form, and the fields that form renders.
 # Set equality is asserted, so a new option input cannot ship without a hint.
 EXPECTED_FIELDS: dict[str, set[str]] = {
-    "transit.monitor": {"lines", "lines_text", "rows", "direction", "q"},
+    "transit.monitor": {"source", "lines", "lines_text", "rows", "direction", "q"},
     "weather.now": {"q"},
     "weather.days": {"q", "days"},
     "weather.air": {"q"},
