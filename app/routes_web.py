@@ -10,6 +10,8 @@ from __future__ import annotations
 import copy
 import logging
 import uuid
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FuturesTimeout
 from datetime import UTC, date, datetime, time, timedelta
 from io import BytesIO
 from pathlib import Path
@@ -1597,6 +1599,14 @@ async def widget_duplicate(
 
 
 # ------------------------------------------------------------------ stations
+# A station add must not wait on a slow upstream: the station itself is what the
+# user asked for, the line checkboxes are a convenience. Five seconds is enough
+# for a healthy adapter; after that the watch is stored without lines and the
+# "Linien neu laden" button fills them in later.
+LINE_DISCOVERY_TIMEOUT_S = 5.0
+_line_pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="lines")
+
+
 def _known_lines_for(source_id: str, stop_id: str, station_group: str | None) -> list[str]:
     """Ask the adapter which lines serve this stop, for the checkbox list."""
     adapter = runtime.adapters.get(source_id)
@@ -1605,13 +1615,12 @@ def _known_lines_for(source_id: str, stop_id: str, station_group: str | None) ->
     from app.sources.base import StopRef
 
     try:
-        # six hours and a wide row budget: the point is breadth, not a board.
-        # A line that only runs at night is invisible at 10:00 unless we ask for
-        # the whole service window.
+        # three hours and a modest row budget: enough to see night and day
+        # services, few enough that the upstream answer stays small.
         result = adapter.departures(
             [StopRef(stop_id=stop_id, name="", source_id=source_id, station_group=station_group)],
-            horizon_min=360,
-            max_rows=80,
+            horizon_min=180,
+            max_rows=60,
         )
         lines: list[str] = []
         for dep in result.departures:
@@ -1621,6 +1630,18 @@ def _known_lines_for(source_id: str, stop_id: str, station_group: str | None) ->
     except Exception:
         log.warning("could not resolve lines for %s/%s", source_id, stop_id, exc_info=True)
         return []
+
+
+def _known_lines_bounded(source_id: str, stop_id: str,
+                         station_group: str | None) -> tuple[list[str], bool]:
+    """`_known_lines_for` with a deadline; returns (lines, timed_out)."""
+    future = _line_pool.submit(_known_lines_for, source_id, stop_id, station_group)
+    try:
+        return future.result(timeout=LINE_DISCOVERY_TIMEOUT_S), False
+    except FuturesTimeout:
+        log.info("line discovery for %s/%s exceeded %ss", source_id, stop_id,
+                 LINE_DISCOVERY_TIMEOUT_S)
+        return [], True
 
 
 @router.post("/devices/{device_id}/page/{page_id}/station/add")
@@ -1660,8 +1681,13 @@ async def station_add(
                    err=f"Quelle „{source_id}“ ist nicht eingerichtet ({known_ids}).")
     if not stop_id:
         return _go(f"/devices/{device_id}?page={page_id}", err="Keine Haltestelle gewählt.")
-    known = _known_lines_for(source_id, stop_id, station_group)
+    known, slow = _known_lines_bounded(source_id, stop_id, station_group)
     watch = widget.setdefault("options", {}).setdefault("watch", [])
+    for existing in watch:
+        if (str(existing.get("source")), str(existing.get("stop_id")),
+                existing.get("station_group") or None) == (source_id, stop_id, station_group):
+            return _go(f"/devices/{device_id}?page={page_id}",
+                       err=f"{label or stop_id} steht schon auf der Liste.")
     watch.append(
         {
             "source": source_id,
@@ -1674,7 +1700,11 @@ async def station_add(
         }
     )
     _save(db, device, config)
-    return _go(f"/devices/{device_id}?page={page_id}", msg=f"{label or stop_id} hinzugefügt.")
+    message = f"{label or stop_id} hinzugefügt."
+    if slow:
+        message += (" Die Linien haben zu lange gebraucht — später „Linien neu laden“ drücken, "
+                    "dann stehen sie in der Auswahl.")
+    return _go(f"/devices/{device_id}?page={page_id}", msg=message)
 
 
 @router.post("/devices/{device_id}/page/{page_id}/station/{index}/lines")

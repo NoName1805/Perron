@@ -141,3 +141,68 @@ def test_station_add_uses_the_chosen_source(device_with_two_widgets, monkeypatch
     assert added["source"] == "svv"
     assert added["stop_id"] == "455080501"
     assert added["known_lines"] == ["4"]
+
+
+def test_adding_the_same_station_twice_is_refused(device_with_two_widgets, monkeypatch):
+    import app.routes_web as routes
+
+    c, dev = device_with_two_widgets["client"], device_with_two_widgets["device_id"]
+    monkeypatch.setattr(routes, "_known_lines_for", lambda *a, **k: ["4"])
+
+    data = {"widget": "1", "source": "svv", "stop_id": "60200916",
+            "label": "Volkstheater", "station_group": ""}
+    c.post(f"/devices/{dev}/page/home/station/add", data=data, headers=ORIGIN,
+           follow_redirects=False)
+    response = c.post(f"/devices/{dev}/page/home/station/add", data=data, headers=ORIGIN,
+                      follow_redirects=False)
+
+    assert "err=" in response.headers["location"]
+    watch = _config(dev)["pages"][0]["widgets"][1]["options"]["watch"]
+    assert [w["stop_id"] for w in watch].count("60200916") == 1
+
+
+def test_a_slow_line_lookup_does_not_hold_the_request(device_with_two_widgets, monkeypatch):
+    """The station is stored even when the adapter needs longer than the budget."""
+    import time
+
+    import app.routes_web as routes
+
+    c, dev = device_with_two_widgets["client"], device_with_two_widgets["device_id"]
+
+    def slow(*_a, **_k):
+        time.sleep(0.5)
+        return ["4"]
+
+    monkeypatch.setattr(routes, "_known_lines_for", slow)
+    monkeypatch.setattr(routes, "LINE_DISCOVERY_TIMEOUT_S", 0.05)
+
+    started = time.monotonic()
+    response = c.post(f"/devices/{dev}/page/home/station/add",
+                      data={"widget": "1", "source": "svv", "stop_id": "60201430",
+                            "label": "Parlament", "station_group": ""},
+                      headers=ORIGIN, follow_redirects=False)
+    elapsed = time.monotonic() - started
+
+    assert response.status_code == 303
+    assert elapsed < 0.4  # the request did not wait for the sleep
+    watch = _config(dev)["pages"][0]["widgets"][1]["options"]["watch"]
+    assert watch[-1]["stop_id"] == "60201430"
+    assert watch[-1]["lines"] == []
+    assert "Linien" in response.headers["location"]
+
+
+def test_line_discovery_asks_for_a_bounded_window(monkeypatch):
+    import app.routes_web as routes
+    from app.runtime import runtime
+    from app.sources.base import Result
+
+    calls: list[tuple[int, int]] = []
+
+    class Adapter:
+        def departures(self, stops, *, horizon_min=60, max_rows=20, now=None):
+            calls.append((horizon_min, max_rows))
+            return Result(departures=[])
+
+    monkeypatch.setitem(runtime.adapters, "wl", Adapter())
+    assert routes._known_lines_for("wl", "60200916", None) == []
+    assert calls == [(180, 60)]
