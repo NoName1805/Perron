@@ -109,8 +109,9 @@ def _enrolled_device(client) -> str:
             "locale": "de",
             "schedule": {"power": "battery", "refresh_s": 300},
             "rotation": {"enabled": False, "dwell_s": 60},
-            "pages": [{"id": "home", "name": "Küche", "layout": "board", "widgets": [
-                {"slot": "main", "type": "clock.time", "options": {}},
+            "pages": [{"id": "home", "name": "Küche", "layout": "tiles", "widgets": [
+                {"slot": "tile1", "type": "clock.time", "options": {}},
+                {"slot": "tile2", "type": "countdown", "options": {"date": "2026-12-24"}},
             ]}],
         }
         device.config_version += 1

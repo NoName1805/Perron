@@ -1,0 +1,128 @@
+"""Free cells grow into the widgets that are there, and the two-cell layouts.
+
+The owner's case: a board with departures and the idea of the day, and no
+layout that filled the panel with just those two. Three things are pinned here:
+
+* `duo` and `stack` are two-cell layouts that use every pixel (no footer strip
+  that only eats height);
+* a page never leaves a free cell as a hole — an occupied cell grows into its
+  free neighbours, repeatedly, without ever overlapping another widget;
+* the guides are drawn along the cells that are actually drawn, so no hairline
+  runs through a widget that grew.
+"""
+
+from __future__ import annotations
+
+from itertools import combinations
+
+import pytest
+
+from app.render.canvas import HEIGHT, WIDTH, Canvas
+from app.render.page import (
+    LAYOUT_LABELS,
+    LAYOUTS,
+    _draw_slot_guides,
+    expand_slots,
+    render_page,
+)
+
+
+def _overlaps(a, b) -> bool:
+    return a.x < b.right and b.x < a.right and a.y < b.bottom and b.y < a.bottom
+
+
+@pytest.mark.parametrize("layout", ["duo", "stack"])
+def test_the_two_cell_layouts_cover_the_panel(layout: str) -> None:
+    slots = list(LAYOUTS[layout].values())
+    assert len(slots) == 2
+    # duo keeps the same 6 px gutter as split; stack touches
+    assert sum(r.w * r.h for r in slots) + 6 * HEIGHT * (layout == "duo") == WIDTH * HEIGHT
+    assert slots[0].x == 0 and slots[0].y == 0
+    assert max(r.bottom for r in slots) == HEIGHT
+    assert max(r.right for r in slots) == WIDTH
+
+
+def test_every_layout_has_a_german_label() -> None:
+    assert set(LAYOUT_LABELS) == set(LAYOUTS)
+    assert all(len(text) > 10 for text in LAYOUT_LABELS.values())
+
+
+@pytest.mark.parametrize("layout", sorted(LAYOUTS))
+def test_expanded_cells_never_overlap(layout: str) -> None:
+    """Any subset of cells may be taken; the result must stay a clean tiling."""
+    names = list(LAYOUTS[layout])
+    for count in range(1, len(names) + 1):
+        for taken in combinations(names, count):
+            widgets = [{"slot": name, "type": "clock.time"} for name in taken]
+            cells = expand_slots(LAYOUTS[layout], widgets)
+            # no widget lost its cell, and nothing is drawn twice
+            assert set(taken) <= set(cells), (layout, taken, cells)
+            rects = list(cells.values())
+            for i, a in enumerate(rects):
+                for b in rects[i + 1:]:
+                    assert not _overlaps(a, b), (layout, taken, a, b)
+            for name, rect in cells.items():
+                assert rect.w > 0 and rect.h > 0, (layout, name, rect)
+
+
+def test_a_lone_widget_fills_the_board() -> None:
+    cells = expand_slots(LAYOUTS["board"], [{"slot": "main"}])
+    assert list(cells) == ["main"]
+    assert cells["main"].w == WIDTH and cells["main"].h == HEIGHT
+
+
+def test_two_tiles_become_two_columns() -> None:
+    cells = expand_slots(LAYOUTS["tiles"],
+                         [{"slot": "tile1"}, {"slot": "tile2"}])
+    assert cells["tile1"].h == HEIGHT and cells["tile2"].h == HEIGHT
+    assert cells["tile1"].w == WIDTH // 2 and cells["tile2"].w == WIDTH // 2
+
+
+def test_the_split_asides_grow_into_one_column() -> None:
+    cells = expand_slots(LAYOUTS["split"], [{"slot": "main"}, {"slot": "aside1"}])
+    assert cells["main"].h == HEIGHT and cells["aside1"].h == HEIGHT
+    assert cells["main"].w + cells["aside1"].w == WIDTH  # the gutter is absorbed
+
+
+def test_the_footer_never_grows_into_the_panel() -> None:
+    """A battery/RSSI line stretched over 272 px reads as a broken page."""
+    cells = expand_slots(LAYOUTS["board"], [{"slot": "footer"}])
+    assert cells["footer"] == LAYOUTS["board"]["footer"]
+    assert "main" in cells  # the big cell stays free, it cannot be filled
+
+
+def test_an_empty_page_keeps_its_grid() -> None:
+    assert expand_slots(LAYOUTS["tiles"], []) == LAYOUTS["tiles"]
+
+
+def test_the_editor_shows_the_cells_the_renderer_draws() -> None:
+    from app.routes_web import _slot_map
+
+    page = {"layout": "tiles", "widgets": [{"slot": "tile1", "type": "clock.time"},
+                                           {"slot": "tile2", "type": "clock.time"}]}
+    cells = {c["name"]: c for c in _slot_map(page)}
+
+    assert set(cells) == {"tile1", "tile2"}
+    assert cells["tile1"]["h_px"] == HEIGHT
+    assert cells["tile1"]["index"] == 0 and cells["tile2"]["index"] == 1
+
+
+def test_a_filled_page_renders_the_same_frame_bytes() -> None:
+    page = {"id": "t", "layout": "duo", "widgets": [
+        {"slot": "main", "type": "clock.time", "options": {}},
+        {"slot": "aside", "type": "clock.time", "options": {}},
+    ]}
+    frame = render_page(page, fetch=lambda *_a: {}, locale="de")
+    assert len(frame.data) == WIDTH * HEIGHT // 8
+
+
+def test_no_guide_runs_through_a_grown_widget() -> None:
+    cells = expand_slots(LAYOUTS["tiles"],
+                         [{"slot": "tile1"}, {"slot": "tile2"}])
+    canvas = Canvas()
+    _draw_slot_guides(canvas, "tiles", cells)
+    mono = canvas.to_mono()
+
+    assert mono.getpixel((WIDTH // 2, 50)) == 0        # the column boundary
+    assert mono.getpixel((200, 117)) == 255            # no line at the old row edge
+    assert mono.getpixel((200, 235)) == 255            # no footer line either

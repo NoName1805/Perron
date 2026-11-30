@@ -55,7 +55,31 @@ LAYOUTS: dict[str, dict[str, Rect]] = {
         "tile4": Rect(396, 118, 396, 118),
         "footer": Rect(0, 236, WIDTH, 36),
     },
+    # Two cells with nothing else: the layouts to pick when a board carries a
+    # board and one more widget (departures + the idea of the day, say). They
+    # use the full 272 px height on purpose — a footer would only be a strip of
+    # used space the widget could have.
+    "duo": {                                     # two columns, full height
+        "main": Rect(0, 0, 516, HEIGHT),
+        "aside": Rect(522, 0, 270, HEIGHT),
+    },
+    "stack": {                                   # two rows, full width
+        "top": Rect(0, 0, WIDTH, 136),
+        "bottom": Rect(0, 136, WIDTH, 136),
+    },
     "fullscreen": {"main": Rect(0, 0, WIDTH, HEIGHT)},
+}
+
+# One German line per layout for the page pickers. The names are code (they end
+# up in the config), the labels are what a reader chooses from.
+LAYOUT_LABELS: dict[str, str] = {
+    "board": "Standard — große Fläche, Fußzeile unten",
+    "focus": "Plan-Balken oben, Rest darunter",
+    "split": "breite Fläche links, drei kleine rechts",
+    "tiles": "vier gleich große Kacheln (2 × 2)",
+    "duo": "zwei Spalten über die volle Höhe (z. B. Abfahrten + Idee)",
+    "stack": "zwei Reihen über die volle Breite",
+    "fullscreen": "eine Kachel über das ganze Display",
 }
 
 Fetch = Callable[[dict[str, Any], dict[str, Any]], dict[str, Any]]
@@ -99,6 +123,144 @@ def _draw_failed(canvas: Canvas, rect: Rect) -> None:
     canvas.text((rect.x + 10, rect.cy), "—", 20, anchor="lm")
 
 
+# ------------------------------------------------------------------ fill space
+# Two cells count as neighbours when their facing edges are at most this far
+# apart. The split layout keeps a 6 px gutter between the columns and the tiles
+# touch exactly; both are one visual boundary, not empty space.
+NEIGHBOUR_GAP = 8
+
+# The footer is a strip by definition: it may be absorbed by the cell above it,
+# but it never grows into the panel — a battery line stretched over 272 px would
+# read as a broken page, not as a footer.
+NO_GROW = {"footer"}
+
+
+def _overlaps(a: Rect, b: Rect) -> bool:
+    return a.x < b.right and b.x < a.right and a.y < b.bottom and b.y < a.bottom
+
+
+def _contains(outer: Rect, inner: Rect) -> bool:
+    return (outer.x <= inner.x and outer.y <= inner.y
+            and inner.right <= outer.right and inner.bottom <= outer.bottom)
+
+
+def _bbox(a: Rect, b: Rect) -> Rect:
+    x0, y0 = min(a.x, b.x), min(a.y, b.y)
+    x1, y1 = max(a.right, b.right), max(a.bottom, b.bottom)
+    return Rect(x0, y0, x1 - x0, y1 - y0)
+
+
+def _touching_slice(free: Rect, ocupado: Rect, gap: int = NEIGHBOUR_GAP) -> Rect | None:
+    """The part of `free` that shares an edge with `ocupado`, or None.
+
+    Side-by-side cells share a vertical edge, stacked cells a horizontal one.
+    When a cell is wider than its neighbour (a 792 px footer above a 396 px
+    tile) only the overlapping slice can be taken; the rest has to stay free
+    for the next cell.
+    """
+    x0, x1 = max(free.x, ocupado.x), min(free.right, ocupado.right)
+    y0, y1 = max(free.y, ocupado.y), min(free.bottom, ocupado.bottom)
+    side_by_side = min(abs(free.right - ocupado.x), abs(ocupado.right - free.x)) <= gap
+    stacked = min(abs(free.bottom - ocupado.y), abs(ocupado.bottom - free.y)) <= gap
+    side_by_side = side_by_side and y0 < y1
+    stacked = stacked and x0 < x1
+    if not side_by_side and not stacked:
+        return None
+    if side_by_side and (not stacked or abs(free.right - ocupado.x)
+                         <= abs(free.bottom - ocupado.y)):
+        return Rect(free.x, y0, free.w, y1 - y0)
+    return Rect(x0, free.y, x1 - x0, free.h)
+
+
+def _one_remainder(free: Rect, part: Rect) -> Rect | bool | None:
+    """What is left of `free` after `part` was taken; False when it is two strips.
+
+    Taking a slice out of the middle would leave a cell on either side, and a
+    free cell has one name in the editor. Splitting it in two would invent a
+    slot the drop endpoint cannot handle, so such a merge is refused instead.
+    """
+    if part == free:
+        return None
+    if part.y > free.y and part.bottom < free.bottom:
+        return False
+    if part.x > free.x and part.right < free.right:
+        return False
+    if part.y > free.y:
+        return Rect(free.x, free.y, free.w, part.y - free.y)
+    if part.bottom < free.bottom:
+        return Rect(free.x, part.bottom, free.w, free.bottom - part.bottom)
+    if part.x > free.x:
+        return Rect(free.x, free.y, part.x - free.x, free.h)
+    if part.right < free.right:
+        return Rect(part.right, free.y, free.right - part.right, free.h)
+    return None
+
+
+def expand_slots(slots: dict[str, Rect], widgets: list[dict[str, Any]] | None) -> dict[str, Rect]:
+    """Give every occupied cell the free space next to it.
+
+    A page rarely uses all cells of its layout: two widgets in "tiles" would sit
+    in the top row and leave the bottom half blank. The renderer therefore grows
+    an occupied cell into a free neighbour before drawing, repeatedly, until no
+    cell can grow any more — the freed area is never left as a hole. Cells are
+    only merged when the result stays rectangular, never overlaps an occupied
+    cell, and leaves at most one free remainder (which the editor can still show
+    as one droppable cell).
+
+    The widget names keep their meaning: a widget with `slot: main` simply gets a
+    bigger rect, so no config migration and no new slot names.
+    """
+    taken = {str(w.get("slot")) for w in widgets or [] if str(w.get("slot")) in slots}
+    merged = dict(slots)
+    if not taken:
+        return merged
+    changed = True
+    while changed:
+        changed = False
+        for free_name in [n for n in merged if n not in taken]:
+            for ocupado in [n for n in merged if n in taken and n not in NO_GROW]:
+                part = _touching_slice(merged[free_name], merged[ocupado])
+                if part is None:
+                    continue
+                grown = _bbox(merged[ocupado], part)
+                # a covered free cell is fine (it vanishes); a covered *widget*
+                # is not — that would paint two widgets into each other
+                covered: list[str] = []
+                blocked = False
+                for name, rect in merged.items():
+                    if name in (free_name, ocupado) or not _overlaps(grown, rect):
+                        continue
+                    if name in taken or not _contains(grown, rect):
+                        blocked = True
+                        break
+                    covered.append(name)
+                remainder = None if blocked else _one_remainder(merged[free_name], part)
+                if blocked or remainder is False:
+                    continue
+                merged[ocupado] = grown
+                for name in covered:
+                    merged.pop(name, None)
+                if remainder is None:
+                    merged.pop(free_name, None)
+                else:
+                    merged[free_name] = remainder
+                changed = True
+                break
+            if changed:
+                break
+    return merged
+
+
+def _merge_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    out: list[tuple[int, int]] = []
+    for start, end in sorted(spans):
+        if out and start <= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], end))
+        else:
+            out.append((start, end))
+    return out
+
+
 # --------------------------------------------------------------------- render
 def _guide_h(canvas: Canvas, x0: int, x1: int, y: int, style: str) -> None:
     if style == "none":
@@ -127,22 +289,40 @@ def _guide_v(canvas: Canvas, x: int, y0: int, y1: int, style: str) -> None:
 
 def _draw_slot_guides(canvas: Canvas, layout_name: str, slots: dict[str, Rect],
                       style: str = "line") -> None:
-    """Hairlines between slots, drawn *under* the widgets.
+    """Hairlines between cells, drawn *under* the widgets.
 
     Four tiles of text with nothing between them read as one jumble on a 1-bit
     panel (seen on the real board). Drawing the guides first means a widget that
     fills its slot (the plan band) simply covers them, while text-only slots get a
     visible frame for free. The board theme picks line, thick, dotted or none.
+
+    The lines follow the cells that are actually drawn — a cell that grew into
+    free space has no line running through it — instead of a per-layout list.
+    Collinear segments are merged, so the tiles cross stays one clean line.
     """
     if len(slots) < 2:
         return
-    footer = slots.get("footer")
-    bottom = footer.y - 1 if footer is not None else HEIGHT
-    if footer is not None:
-        _guide_h(canvas, 0, WIDTH, bottom, style)
-    if layout_name == "tiles":
-        _guide_v(canvas, WIDTH // 2, 0, bottom, style)
-        _guide_h(canvas, 0, WIDTH, 118, style)
+    rects = list(slots.values())
+    vertical: dict[int, list[tuple[int, int]]] = {}
+    horizontal: dict[int, list[tuple[int, int]]] = {}
+    for i, a in enumerate(rects):
+        for b in rects[i + 1:]:
+            if a.right == b.x or b.right == a.x:
+                x = a.right if a.right == b.x else b.x
+                y0, y1 = max(a.y, b.y), min(a.bottom, b.bottom)
+                if y0 < y1:
+                    vertical.setdefault(x, []).append((y0, y1))
+            if a.bottom == b.y or b.bottom == a.y:
+                y = a.bottom if a.bottom == b.y else b.y
+                x0, x1 = max(a.x, b.x), min(a.right, b.right)
+                if x0 < x1:
+                    horizontal.setdefault(y, []).append((x0, x1))
+    for y, spans in sorted(horizontal.items()):
+        for x0, x1 in _merge_spans(spans):
+            _guide_h(canvas, x0, x1, max(0, y - 1), style)
+    for x, spans in sorted(vertical.items()):
+        for y0, y1 in _merge_spans(spans):
+            _guide_v(canvas, x, y0, max(y0 + 1, y1 - 1), style)
 
 
 # --------------------------------------------------------------------- theme
@@ -247,6 +427,7 @@ def render_page(
     if slots is None:
         raise ValueError(f"unknown layout {layout_name!r}; known: {sorted(LAYOUTS)}")
     slots = _framed_slots(slots, theme)
+    slots = expand_slots(slots, page.get("widgets"))
 
     canvas = Canvas(family=theme.font)
     _draw_slot_guides(canvas, layout_name, slots, theme.guides)

@@ -138,10 +138,16 @@
       <form method="post" action="/devices/{{ device.id }}/page/new" class="row" id="add-page">
         <input type="text" name="name" placeholder="Neue Seite, z. B. Küche" style="flex:1">
         <select name="layout">
-          {% for name in layouts %}<option value="{{ name }}">{{ name }}</option>{% endfor %}
+          {% for name in layouts %}<option value="{{ name }}">{{ layout_label(name) }}</option>{% endfor %}
         </select>
         <button class="small">Seite hinzufügen</button>
       </form>
+      <p class="help" style="margin-top:6px">
+        Die Aufteilung bestimmt, wie viele Widgets nebeneinander passen. Für nur zwei
+        Widgets (z. B. Abfahrten und Tagesidee) füllt <span class="mono">duo</span> zwei
+        Spalten über die volle Höhe, <span class="mono">stack</span> zwei Reihen. Bleibt
+        ein Platz frei, wächst das Nachbar-Widget automatisch hinein.
+      </p>
     </div>
 
     {% if page %}
@@ -165,7 +171,7 @@
         <input type="text" name="name" value="{{ page.name }}" style="flex:1">
         <select name="layout">
           {% for name in layouts %}
-            <option value="{{ name }}" {{ 'selected' if page.layout == name }}>{{ name }}</option>
+            <option value="{{ name }}" {{ 'selected' if page.layout == name }}>{{ layout_label(name) }}</option>
           {% endfor %}
         </select>
         <button class="small">Speichern</button>

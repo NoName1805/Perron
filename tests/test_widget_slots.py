@@ -16,7 +16,7 @@ import pytest
 
 from app.db import session_scope
 from app.models import Device
-from app.render.page import LAYOUTS
+from app.render.page import LAYOUTS, expand_slots
 
 ORIGIN = {"origin": "http://testserver"}
 STATIC = Path(__file__).resolve().parent.parent / "app" / "static"
@@ -78,14 +78,17 @@ def test_device_page_draws_the_layout_map(admin, device_id):
     assert response.status_code == 200
 
     assert 'class="slot-map"' in response.text
-    # every slot of the layout is a cell, at the position LAYOUTS gives it
-    for name in LAYOUTS[LAYOUT]:
+    # every cell the renderer draws is a cell of the map: the freed bottom row
+    # has grown into the two taken tiles, so there is no free cell left
+    drawn = expand_slots(LAYOUTS[LAYOUT], WIDGETS)
+    for name in drawn:
         assert f'data-slot="{name}"' in response.text
+    assert 'data-slot="footer"' not in response.text
     # the two widgets are the draggable ones, and they point at their index
     assert 'data-widget="0"' in response.text
     assert 'data-widget="1"' in response.text
     assert response.text.count('draggable="true"') == len(WIDGETS)
-    assert response.text.count(">frei<") == len(LAYOUTS[LAYOUT]) - len(WIDGETS)
+    assert response.text.count(">frei<") == len(drawn) - len(WIDGETS)
 
 
 def test_the_stylesheet_and_script_carry_the_map(client):

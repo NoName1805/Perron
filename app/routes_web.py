@@ -49,7 +49,7 @@ from app.providers import weather
 from app.ratelimit import SlidingWindow
 from app.render import theme as board_theme
 from app.render.canvas import HEIGHT, WIDTH
-from app.render.page import LAYOUTS, validate_page
+from app.render.page import LAYOUT_LABELS, LAYOUTS, expand_slots, validate_page
 from app.render.widgets import REGISTRY, WIDGET_DESCRIPTIONS, WIDGET_OPTION_HINTS
 from app.runtime import runtime
 from app.security import (
@@ -139,6 +139,7 @@ def _role_label(value: Any) -> str:
 
 templates.env.globals["state_label"] = _state_label
 templates.env.globals["role_label"] = _role_label
+templates.env.globals["layout_label"] = lambda name: LAYOUT_LABELS.get(str(name), str(name))
 
 
 # ------------------------------------------------------------------- helpers
@@ -750,8 +751,11 @@ def _slot_map(page: dict[str, Any] | None) -> list[dict[str, Any]]:
     # a slot holds at most one widget, so the last writer wins if a hand-edited
     # config has two on the same cell
     by_slot = {str(w.get("slot")): i for i, w in enumerate(widgets)}
+    # the map shows the cells the renderer actually draws: a cell that grew into
+    # free space covers the free cells it took, so they are not drawn twice
+    slots = expand_slots(LAYOUTS.get(str(page.get("layout", "board")), {}), widgets)
     cells: list[dict[str, Any]] = []
-    for name, rect in LAYOUTS.get(str(page.get("layout", "board")), {}).items():
+    for name, rect in slots.items():
         index = by_slot.get(name)
         widget = widgets[index] if index is not None else None
         cells.append(
@@ -782,7 +786,7 @@ def _resize_info(page: dict[str, Any] | None) -> dict[str, Any]:
     if page is None:
         return {"has_free": False, "hint": None}
     layout = str(page.get("layout", "board"))
-    slots = LAYOUTS.get(layout, {})
+    slots = expand_slots(LAYOUTS.get(layout, {}), page.get("widgets"))
     taken = {str(w.get("slot")) for w in page.get("widgets") or []}
     if any(name not in taken for name in slots):
         return {"has_free": True, "hint": None}
@@ -1552,7 +1556,10 @@ async def station_add(
     page = _find_page(config, page_id)
     if page is None:
         raise HTTPException(404, "Seite nicht gefunden")
-    widget_index = int(form.get("widget", 0))
+    try:
+        widget_index = int(form.get("widget", 0))
+    except (TypeError, ValueError):
+        return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")
     widgets = page.get("widgets", [])
     if not (0 <= widget_index < len(widgets)):
         return _go(f"/devices/{device_id}?page={page_id}", err="Widget nicht gefunden.")

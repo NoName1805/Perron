@@ -21,7 +21,7 @@ import pytest
 from app.db import session_scope
 from app.models import Device
 from app.render.canvas import Rect
-from app.render.page import LAYOUTS
+from app.render.page import LAYOUTS, expand_slots
 
 ORIGIN = {"origin": "http://testserver"}
 
@@ -74,28 +74,32 @@ def test_the_control_lists_every_slot_with_its_pixel_size(admin, device_id):
     html = admin.get(f"/devices/{device_id}").text
 
     block = _size_blocks(html)[0]
-    # the control is labelled in German and lists one option per slot
+    # the control is labelled in German and lists the cells the renderer draws:
+    # the two free cells of the bottom row grow into the taken ones above them
     assert "Größe" in block
-    for name, rect in LAYOUTS[LAYOUT].items():
+    drawn = expand_slots(LAYOUTS[LAYOUT], WIDGETS)
+    assert len(drawn) == 2
+    for name, rect in drawn.items():
         # the label is the slot plus the size the renderer will give that cell
         assert f"{name} — {rect.w} × {rect.h} px" in block, name
-    # 396 × 118 px is the tiles example from the backlog, verbatim
-    assert "tile1 — 396 × 118 px (aktuell)" in block
+    # 396 × 272 px is the grown tiles cell: half the panel, full height
+    assert "tile1 — 396 × 272 px (aktuell)" in block
     # a taken cell says so, a free one says it is free
-    assert "tile2 — 396 × 118 px (belegt — wird getauscht)" in block
-    assert "tile3 — 396 × 118 px (frei)" in block
+    assert "tile2 — 396 × 272 px (belegt — wird getauscht)" in block
     # and the widget's own size is spelled out next to the dropdown
-    assert re.search(r"396 × 118 px</span>\s*\(tile1\)", block)
+    assert re.search(r"396 × 272 px</span>\s*\(tile1\)", block)
 
 
 def test_the_pixel_sizes_are_read_from_layouts(admin, device_id, monkeypatch):
     """A patched LAYOUTS entry must show up — proof the numbers are not typed in."""
-    monkeypatch.setitem(LAYOUTS["tiles"], "tile3", Rect(0, 0, 321, 47))
+    # leave a gap between the rows so the footer stays a free cell of its own
+    monkeypatch.setitem(LAYOUTS["board"], "main", Rect(0, 0, 700, 200))
+    _put_config(device_id, "board", [{"slot": "main", "type": "clock.time", "options": {}}])
 
     block = _size_blocks(admin.get(f"/devices/{device_id}").text)[0]
 
-    assert "tile3 — 321 × 47 px (frei)" in block
-    assert "tile3 — 396 × 118 px" not in block  # the old number is gone
+    assert "main — 700 × 200 px (aktuell)" in block
+    assert "footer — 792 × 36 px (frei)" in block
 
 
 def test_every_widget_gets_its_own_control(admin, device_id):
