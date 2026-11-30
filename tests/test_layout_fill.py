@@ -191,3 +191,21 @@ def test_a_layout_with_too_few_cells_is_refused(board_device):
     page = _page_config(device_id)
     assert page["layout"] == "board"
     assert [w["slot"] for w in page["widgets"]] == ["main", "footer"]  # untouched
+
+
+def test_the_trio_layout_is_a_full_row_over_two_cells() -> None:
+    slots = LAYOUTS["trio"]
+    assert list(slots) == ["top", "bottom1", "bottom2"]
+    top, left, right = slots["top"], slots["bottom1"], slots["bottom2"]
+    assert top.x == 0 and top.w == WIDTH and top.h == 136
+    assert left.y == 136 and right.y == 136
+    assert left.x == 0 and right.x == 396
+    assert left.w == right.w == 396
+    assert sum(r.w * r.h for r in slots.values()) == WIDTH * HEIGHT
+
+
+def test_trio_with_two_widgets_keeps_a_full_bottom_row() -> None:
+    cells = expand_slots(LAYOUTS["trio"], [{"slot": "top"}, {"slot": "bottom1"}])
+    assert set(cells) == {"top", "bottom1"}
+    assert cells["top"].w == WIDTH and cells["top"].h == 136
+    assert cells["bottom1"].w == WIDTH and cells["bottom1"].h == 136

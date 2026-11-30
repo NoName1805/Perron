@@ -67,6 +67,11 @@ LAYOUTS: dict[str, dict[str, Rect]] = {
         "top": Rect(0, 0, WIDTH, 136),
         "bottom": Rect(0, 136, WIDTH, 136),
     },
+    "trio": {                                    # full-width row on top, two below
+        "top": Rect(0, 0, WIDTH, 136),
+        "bottom1": Rect(0, 136, 396, 136),
+        "bottom2": Rect(396, 136, 396, 136),
+    },
     "fullscreen": {"main": Rect(0, 0, WIDTH, HEIGHT)},
 }
 
@@ -79,6 +84,7 @@ LAYOUT_LABELS: dict[str, str] = {
     "tiles": "vier gleich große Kacheln (2 × 2)",
     "duo": "zwei Spalten über die volle Höhe (z. B. Abfahrten + Idee)",
     "stack": "zwei Reihen über die volle Breite",
+    "trio": "breite Reihe oben, zwei Kacheln unten",
     "fullscreen": "eine Kachel über das ganze Display",
 }
 
