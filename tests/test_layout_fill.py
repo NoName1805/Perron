@@ -13,10 +13,13 @@ layout that filled the panel with just those two. Three things are pinned here:
 
 from __future__ import annotations
 
+import uuid
 from itertools import combinations
 
 import pytest
 
+from app.db import session_scope
+from app.models import Device
 from app.render.canvas import HEIGHT, WIDTH, Canvas
 from app.render.page import (
     LAYOUT_LABELS,
@@ -126,3 +129,65 @@ def test_no_guide_runs_through_a_grown_widget() -> None:
     assert mono.getpixel((WIDTH // 2, 50)) == 0        # the column boundary
     assert mono.getpixel((200, 117)) == 255            # no line at the old row edge
     assert mono.getpixel((200, 235)) == 255            # no footer line either
+
+# ------------------------------------------------------------ layout switch
+@pytest.fixture()
+def board_device(client, admin):
+    """A claimed board with `main` + `footer`, the classic two-cell page."""
+    started = client.post("/api/v1/device/enroll",
+                          json={"hardware_id": "LAYOUT-BOARD-0001"}).json()
+    response = client.post("/enroll", data={"code": started["code"]},
+                           headers={"origin": "http://testserver"},
+                           follow_redirects=False)
+    device_id = response.headers["location"].split("?")[0].rsplit("/", 1)[1]
+    config = {"schema": 3, "locale": "de", "pages": [{
+        "id": "home", "name": "Home", "layout": "board",
+        "widgets": [{"slot": "main", "type": "clock.time", "options": {}},
+                    {"slot": "footer", "type": "system.status", "options": {}}],
+    }]}
+    with session_scope() as db:
+        device = db.get(Device, uuid.UUID(device_id))
+        device.config = config
+        device.config_version += 1
+        db.commit()
+    return client, device_id
+
+
+def _page_config(device_id: str) -> dict:
+    with session_scope() as db:
+        return db.get(Device, uuid.UUID(device_id)).config["pages"][0]
+
+
+def test_switching_layout_moves_widgets_off_missing_slots(board_device):
+    client, device_id = board_device
+
+    response = client.post(
+        f"/devices/{device_id}/page/home/rename",
+        data={"name": "Home", "layout": "duo"},
+        headers={"origin": "http://testserver"},
+        follow_redirects=False,
+    )
+
+    assert response.status_code == 303
+    assert "err=" not in response.headers["location"]
+    page = _page_config(device_id)
+    assert page["layout"] == "duo"
+    assert [w["slot"] for w in page["widgets"]] == ["main", "aside"]
+    # and the page still renders: the old footer slot would have raised
+    assert client.get(f"/devices/{device_id}/preview.png?page=home").status_code == 200
+
+
+def test_a_layout_with_too_few_cells_is_refused(board_device):
+    client, device_id = board_device
+
+    response = client.post(
+        f"/devices/{device_id}/page/home/rename",
+        data={"name": "Home", "layout": "fullscreen"},
+        headers={"origin": "http://testserver"},
+        follow_redirects=False,
+    )
+
+    assert "err=" in response.headers["location"]
+    page = _page_config(device_id)
+    assert page["layout"] == "board"
+    assert [w["slot"] for w in page["widgets"]] == ["main", "footer"]  # untouched

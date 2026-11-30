@@ -1291,9 +1291,29 @@ async def page_rename(
         raise HTTPException(404, "Seite nicht gefunden")
     page["name"] = str(form.get("name", "")).strip() or page.get("name", "Seite")
     layout = str(form.get("layout", page.get("layout", "board")))
-    page["layout"] = layout if layout in LAYOUTS else "board"
+    layout = layout if layout in LAYOUTS else "board"
+    # A new layout may not have the slots the widgets sit on (footer is missing
+    # in duo/stack, "main" in tiles). Move those widgets to free cells of the
+    # new layout instead of leaving the page unrenderable; if there are not
+    # enough cells, say so and change nothing.
+    slots = list(LAYOUTS[layout])
+    used = {str(w.get("slot")) for w in page.get("widgets") or [] if w.get("slot") in slots}
+    moved = 0
+    for widget in page.get("widgets") or []:
+        if str(widget.get("slot")) in slots:
+            continue
+        free = next((name for name in slots if name not in used), None)
+        if free is None:
+            return _go(f"/devices/{device_id}?page={page_id}",
+                       err="Diese Aufteilung hat zu wenige Plätze für die Widgets — "
+                           "erst Widgets entfernen, dann umstellen.")
+        widget["slot"] = free
+        used.add(free)
+        moved += 1
+    page["layout"] = layout
     _save(db, device, config)
-    return _go(f"/devices/{device_id}?page={page_id}", msg="Seite gespeichert.")
+    note = f" — {moved} Widget(s) auf freie Plätze verteilt." if moved else ""
+    return _go(f"/devices/{device_id}?page={page_id}", msg=f"Seite gespeichert{note}")
 
 
 @router.post("/devices/{device_id}/page/{page_id}/delete")
