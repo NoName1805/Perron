@@ -55,9 +55,12 @@ Two independent factors: a **bearer token** and an **HMAC signature**.
   600 s, bounded per-device cache). The signature covers the body, so tampering
   or replay fails. `PERRON_DEVICE_SIGNING=required` in production; `optional` is
   a migration aid, `off` never checks.
-* `rotate` mints a new token immediately, `revoke` clears it and flips the
-  device to `revoked`; both are audited. Re-enrolling a claimed device is
-  refused.
+* `rotate` (now "re-pair") resets the device to `pending`, clears the token,
+  and preserves ownership and config; `revoke` clears the token and flips the
+  device to `revoked`; `remove` detaches the device from the account
+  (`user_id=NULL`, state `pending`) while keeping config; all are audited.
+  Re-enrolling a claimed device is refused — but after rotate or remove the
+  device is no longer `claimed`, so re-enrollment works.
 * Device endpoints are rate limited: 60/min per token, 10/min per IP for enroll.
 * **Frames are default-deny.** `PERRON_ALLOW_ANON_FRAMES=1` exists only for the
   file-page dev preview.

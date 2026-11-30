@@ -285,22 +285,32 @@ def default_device_config(label: str = "Perron") -> dict:
     }
 
 
-def rotate_device_token(db: OrmSession, device: Device, *, user: User | None = None) -> str:
-    """Mint a new token for a device. The old one dies immediately."""
-    raw = new_token(24, prefix=TOKEN_PREFIX)
-    device.token_hash = sha256(raw)
-    device.token_prefix = raw[:8]
-    device.state = "claimed"
+def rotate_device_token(db: OrmSession, device: Device, *, user: User | None = None) -> None:
+    """Reset a device for re-pairing.
+
+    The old token is revoked immediately. The device is set to "pending" so
+    start_enrollment() can issue a fresh pairing code. The board must be
+    restarted and the new code entered in the web UI — there is no way to push
+    a token to a device that does not already hold a valid one.
+
+    Ownership (user_id), config, and the audit trail are preserved.
+    """
+    # Revoke the old credential — the board can never receive a new one
+    # without going through the enrollment flow again.
+    device.token_hash = None
+    device.token_prefix = None
+    device.state = "pending"
+    # user_id, config, config_version, claimed_at, paired_by all stay intact
+
     db.add(
         AuditLog(
             actor_type="user" if user else "system",
             actor_id=str(user.id) if user else None,
-            action="device.token.rotate",
+            action="device.repair",
             target=str(device.id),
         )
     )
     db.commit()
-    return raw
 
 
 def revoke_device(db: OrmSession, device: Device, *, user: User | None = None) -> None:
