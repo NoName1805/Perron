@@ -23,6 +23,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import db as database
 from app import middleware
@@ -31,7 +32,7 @@ from app.render.canvas import BYTES_PER_ROW, HEIGHT
 from app.render.page import LAYOUTS
 from app.render.widgets import REGISTRY
 from app.routes_device import router as device_router
-from app.routes_web import LoginRequired
+from app.routes_web import LoginRequired, templates
 from app.routes_web import router as web_router
 from app.runtime import runtime
 from app.scheduler import PlanSweeper, RetentionJob
@@ -123,12 +124,64 @@ def _login_required(_request: Request, exc: LoginRequired):
 
 
 @app.exception_handler(HTTPException)
-async def _http_error(request: Request, exc: HTTPException):
+async def _http_error(request: Request, exc: StarletteHTTPException):
     if request.url.path.startswith("/api/"):
         return JSONResponse({"error": exc.detail}, status_code=exc.status_code)
-    if exc.status_code in (404, 409):
+    if exc.status_code in (404, 409) and str(exc.detail) != "Not Found":
         return RedirectResponse("/?err=" + str(exc.detail).replace(" ", "+"), status_code=303)
-    return PlainTextResponse(str(exc.detail), status_code=exc.status_code)
+    return _error_page(request, exc.status_code, str(exc.detail or ""))
+
+
+# A request to a path that does not exist is not an HTTPException our routes
+# raise, so Starlette's own 404 never reaches the handler above.
+@app.exception_handler(StarletteHTTPException)
+async def _http_error_starlette(request: Request, exc: StarletteHTTPException):
+    return await _http_error(request, exc)
+
+
+# What the error page says. The technical detail stays below in small type; the
+# sentence above it is what a person needs (the bare-text 403 was a complaint).
+_ERROR_TEXT: dict[int, tuple[str, str, str]] = {
+    400: ("Ungültige Anfrage",
+          "Die Anfrage war unvollständig oder falsch aufgebaut.",
+          "Meist war ein Formular noch nicht fertig geladen. Lade die Seite neu "
+          "und versuche es noch einmal."),
+    401: ("Anmeldung nötig", "Für diese Seite musst du angemeldet sein.",
+          "Melde dich an und öffne die Seite noch einmal."),
+    403: ("Nicht erlaubt",
+          "Diese Aktion durfte nicht ausgeführt werden.",
+          "Das passiert, wenn eine Seite zu lange offen war oder ein Formular "
+          "nicht vollständig geladen wurde. Lade die Seite neu und versuche es "
+          "erneut; wenn es bleibt, melde dich neu an."),
+    404: ("Seite nicht gefunden",
+          "Diese Seite gibt es nicht (mehr).",
+          "Vielleicht ist der Link veraltet oder die Seite wurde umbenannt."),
+    405: ("Nicht unterstützt", "Diese Adresse nimmt diese Art von Anfrage nicht an.", ""),
+}
+
+
+def _error_page(request: Request, status: int, detail: str, *,
+                title: str | None = None, message: str | None = None,
+                hint: str | None = None):
+    default_title, default_message, default_hint = _ERROR_TEXT.get(
+        status, ("Fehler", "Da ist etwas schiefgelaufen.", ""))
+    return templates.TemplateResponse(
+        request,
+        "error.html",
+        {
+            "user": None,
+            "csrf": "",
+            "msg": None,
+            "err": None,
+            "locale": "de",
+            "status": status,
+            "title": title or default_title,
+            "message": message or default_message,
+            "hint": hint if hint is not None else default_hint,
+            "detail": detail,
+        },
+        status_code=status,
+    )
 
 
 # --------------------------------------------------------------------- meta
@@ -299,6 +352,13 @@ def preview(request: Request, page: str | None = None, locale: str | None = None
 
 
 @app.exception_handler(Exception)
-async def _unhandled(_request: Request, exc: Exception):
+async def _unhandled(request: Request, exc: Exception):
     log.exception("unhandled error: %s", exc)
-    return JSONResponse({"error": type(exc).__name__}, status_code=500)
+    if request.url.path.startswith("/api/"):
+        return JSONResponse({"error": type(exc).__name__}, status_code=500)
+    return _error_page(
+        request, 500, type(exc).__name__,
+        message="Da ist etwas schiefgelaufen.",
+        hint="Der Fehler steht im Server-Log. Lade die Seite neu; bleibt es, "
+             "hilft ein Blick hinein.",
+    )

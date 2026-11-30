@@ -10,7 +10,7 @@
  * the same phone.
  */
 
-const VERSION = 'perron-v5';  // v5: app.js stamps forms after HTMX swaps
+const VERSION = 'perron-v6';  // v6: error page back-link, form tokens
 const SHELL = [
   '/static/style.css',
   '/static/app.js',

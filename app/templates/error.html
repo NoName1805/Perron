@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Perron{% endblock %}
+{% block body %}
+<div class="card" style="max-width:560px;margin:40px auto">
+  <p class="mono small muted">{{ status }}</p>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ message }}</p>
+  {% if hint %}
+  <p class="help">{{ hint }}</p>
+  {% endif %}
+  {% if detail %}
+  <p class="help mono small">{{ detail }}</p>
+  {% endif %}
+  <div class="row" style="margin-top:14px">
+    <a class="btn primary" href="/">Zur Startseite</a>
+    <a class="btn" href="/" data-back>Zurück</a>
+  </div>
+</div>
+{% endblock %}

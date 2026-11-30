@@ -43,6 +43,16 @@
     if (csrf) evt.detail.headers["X-CSRF-Token"] = csrf;
   });
 
+  // The error page's "Zurück" link: CSP forbids javascript: URLs, so the actual
+  // history.back() lives here and the link degrades to "/" without the script.
+  document.addEventListener("click", function (evt) {
+    var link = evt.target.closest ? evt.target.closest("[data-back]") : null;
+    if (link && window.history.length > 1) {
+      evt.preventDefault();
+      window.history.back();
+    }
+  });
+
   // ------------------------------------------------------------------ service worker
   if ("serviceWorker" in navigator && window.isSecureContext) {
     window.addEventListener("load", function () {
