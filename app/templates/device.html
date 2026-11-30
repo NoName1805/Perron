@@ -610,6 +610,74 @@
       </div>
       <p class="help" style="margin-top:8px">Genau der 792 × 272 px große Rahmen, den das Board zeichnet.</p>
     </div>
+
+    {# Board-Theme: how the frame on the wall looks. The panel is 1-bit, so a
+       theme is a set of monochrome choices (app/render/theme.py). Each preset
+       card shows *this* board's current page in that theme. #}
+    {% set bt = board_theme %}
+    <div class="card board-theme" id="board-theme" data-board-theme>
+      <div class="row between">
+        <h2>Board-Theme</h2>
+        <span class="badge">{% for p in bt.presets if p.id == bt.preset %}{{ p.name }}{% else %}Eigenes Theme{% endfor %}</span>
+      </div>
+      <p class="help" style="margin-top:0">
+        Wie das Bild an der Wand aussieht. Das Display kennt nur Schwarz und Weiß —
+        ein Theme ändert Schrift, Badges, Linien, Texturen und Hell/Dunkel.
+      </p>
+
+      <form method="post" action="/devices/{{ device.id }}/theme" class="bt-gallery">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        {% for p in bt.presets %}
+        <button type="submit" name="preset" value="{{ p.id }}"
+                class="bt-card{{ ' on' if p.id == bt.preset }}"
+                aria-pressed="{{ 'true' if p.id == bt.preset else 'false' }}">
+          {% if page %}
+          <img src="/devices/{{ device.id }}/preview.png?page={{ page.id }}&preset={{ p.id }}&v={{ preview.version }}"
+               alt="" loading="lazy" width="792" height="272">
+          {% endif %}
+          <span class="bt-name">{{ p.name }}</span>
+          <span class="bt-note">{{ p.note }}</span>
+        </button>
+        {% endfor %}
+      </form>
+
+      <details class="bt-editor"{{ ' open' if bt.preset == 'eigen' }}>
+        <summary>Eigenes Theme bauen</summary>
+        <p class="help">Jede Änderung zeigt sofort eine Vorschau. Gespeichert wird erst mit dem Knopf.</p>
+        <form method="post" action="/devices/{{ device.id }}/theme" data-bt-form>
+          <input type="hidden" name="csrf_token" value="{{ csrf }}">
+          <div class="bt-fields">
+            {% for field, choices in bt.options.items() %}
+            <label class="bt-field">
+              <span class="small muted">{{ bt.labels[field] }}</span>
+              <select name="{{ field }}" data-bt-field>
+                {% for value, label in choices.items() %}
+                <option value="{{ value }}" {{ 'selected' if bt.current[field] == value }}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            {% endfor %}
+          </div>
+          {% if page %}
+          <div class="preview bt-live">
+            <img data-bt-preview
+                 data-base="/devices/{{ device.id }}/preview.png?page={{ page.id }}"
+                 src="/devices/{{ device.id }}/preview.png?page={{ page.id }}&v={{ preview.version }}&t={{ preview.token }}"
+                 alt="Vorschau des eigenen Themes">
+          </div>
+          {% endif %}
+          <div class="row" style="margin-top:10px">
+            <span class="small muted">Ausgehend von</span>
+            {% for p in bt.presets %}
+            <button type="button" class="small" data-bt-seed='{{ p["values"]|tojson }}'>{{ p.name }}</button>
+            {% endfor %}
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="primary">Eigenes Theme speichern</button>
+          </div>
+        </form>
+      </details>
+    </div>
   </div>
   {% endif %}
 </div>

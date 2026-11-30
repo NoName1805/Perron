@@ -14,11 +14,13 @@ import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
+from functools import lru_cache
 from typing import Any
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-from app.render.canvas import HEIGHT, WIDTH, Canvas, Rect
+from app.render.canvas import HEIGHT, THRESHOLD, WIDTH, Canvas, Rect
+from app.render.theme import CLASSIC, BoardTheme
 from app.render.widgets import MIN_SIZE, REGISTRY, Ctx
 from app.sources.base import Departure
 
@@ -98,23 +100,132 @@ def _draw_failed(canvas: Canvas, rect: Rect) -> None:
 
 
 # --------------------------------------------------------------------- render
-def _draw_slot_guides(canvas: Canvas, layout_name: str, slots: dict[str, Rect]) -> None:
+def _guide_h(canvas: Canvas, x0: int, x1: int, y: int, style: str) -> None:
+    if style == "none":
+        return
+    if style == "thick":
+        canvas.draw.rectangle([x0, y - 1, x1 - 1, y + 1], fill=0)
+    elif style == "dotted":
+        # 2x2 dots: a 1 px dotted hairline vanishes at the panel threshold
+        for x in range(x0 + 2, x1 - 1, 6):
+            canvas.draw.rectangle([x, y - 1, x + 1, y], fill=0)
+    else:
+        canvas.hline(x0, x1, y, width=1)
+
+
+def _guide_v(canvas: Canvas, x: int, y0: int, y1: int, style: str) -> None:
+    if style == "none":
+        return
+    if style == "thick":
+        canvas.draw.rectangle([x - 1, y0, x + 1, y1 - 1], fill=0)
+    elif style == "dotted":
+        for y in range(y0 + 2, y1 - 1, 6):
+            canvas.draw.rectangle([x - 1, y, x, y + 1], fill=0)
+    else:
+        canvas.vline(x, y0, y1, width=1)
+
+
+def _draw_slot_guides(canvas: Canvas, layout_name: str, slots: dict[str, Rect],
+                      style: str = "line") -> None:
     """Hairlines between slots, drawn *under* the widgets.
 
     Four tiles of text with nothing between them read as one jumble on a 1-bit
     panel (seen on the real board). Drawing the guides first means a widget that
     fills its slot (the plan band) simply covers them, while text-only slots get a
-    visible frame for free.
+    visible frame for free. The board theme picks line, thick, dotted or none.
     """
     if len(slots) < 2:
         return
     footer = slots.get("footer")
     bottom = footer.y - 1 if footer is not None else HEIGHT
     if footer is not None:
-        canvas.hline(0, WIDTH, bottom, width=1)
+        _guide_h(canvas, 0, WIDTH, bottom, style)
     if layout_name == "tiles":
-        canvas.vline(WIDTH // 2, 0, bottom, width=1)
-        canvas.hline(0, WIDTH, 118, width=1)
+        _guide_v(canvas, WIDTH // 2, 0, bottom, style)
+        _guide_h(canvas, 0, WIDTH, 118, style)
+
+
+# --------------------------------------------------------------------- theme
+@lru_cache(maxsize=8)
+def _pattern(name: str) -> Image.Image:
+    """Full-frame ordered pattern: 0 where a texture pixel goes, 255 elsewhere."""
+    def ink(x: int, y: int) -> bool:
+        if name == "dots":
+            return x % 6 == 0 and y % 6 == 0
+        if name == "hatch":
+            return (x + y) % 6 == 0
+        if name == "grid":
+            return x % 10 == 0 or y % 10 == 0
+        if name == "checker":
+            return (x + y) % 2 == 0
+        return False
+
+    image = Image.new("L", (WIDTH, HEIGHT), 255)
+    image.putdata([0 if ink(x, y) else 255 for y in range(HEIGHT) for x in range(WIDTH)])
+    return image
+
+
+def _apply_texture(canvas: Canvas, area: Rect, name: str) -> None:
+    """Dither the empty background of `area`, keeping a 3 px halo around ink.
+
+    The halo is what keeps a texture legible on a 1-bit panel: a dot pattern
+    that touches a glyph merges with it at the threshold and the letter grows
+    fuzz. Dilating the ink mask first means the pattern stops short of every
+    stroke, badge and line.
+    """
+    box = (area.x, area.y, area.right, area.bottom)
+    region = canvas.image.crop(box)
+    clear = region.point(lambda p: 255 if p > THRESHOLD else 0).filter(ImageFilter.MinFilter(7))
+    # 255 exactly where the background is clear *and* the pattern wants a pixel
+    mask = ImageChops.subtract(clear, _pattern(name).crop(box))
+    region.paste(0, mask=mask)
+    canvas.image.paste(region, box[:2])
+
+
+def _apply_frame(canvas: Canvas, style: str) -> None:
+    box = [0, 0, WIDTH - 1, HEIGHT - 1]
+    if style == "square":
+        canvas.draw.rectangle(box, outline=0, width=3)
+    elif style == "rounded":
+        radius = 16
+        # clear the four corners outside the curve, then draw the ring
+        outside = Image.new("L", (WIDTH, HEIGHT), 255)
+        ImageDraw.Draw(outside).rounded_rectangle(box, radius=radius, fill=0)
+        canvas.image.paste(255, mask=outside)
+        canvas.draw.rounded_rectangle(box, radius=radius, outline=0, width=3)
+
+
+FRAME_INSET = 5  # 3 px ring + 2 px air, so edge text never touches the frame
+
+
+def _framed_slots(slots: dict[str, Rect], theme: BoardTheme) -> dict[str, Rect]:
+    """With a frame, slots on the panel edge give up FRAME_INSET px on that side.
+
+    Widgets place text 6 px from their rect; a 3 px ring would leave 3 px, and
+    the rounded frame's corners would cut through the footer's battery reading.
+    The top edge keeps its height: rows are vertically centred, and 5 px less
+    would drop a 3-row board below the 78 px a row needs for its platform line.
+    """
+    if theme.frame == "none":
+        return slots
+    out: dict[str, Rect] = {}
+    for name, r in slots.items():
+        left = FRAME_INSET if r.x == 0 else 0
+        right = FRAME_INSET if r.right == WIDTH else 0
+        bottom = FRAME_INSET if r.bottom == HEIGHT else 0
+        out[name] = Rect(r.x + left, r.y, r.w - left - right, r.h - bottom)
+    return out
+
+
+def _apply_theme(canvas: Canvas, slots: dict[str, Rect], theme: BoardTheme) -> None:
+    """Texture, frame and inversion: everything a theme does after the widgets."""
+    if theme.texture != "none":
+        page = Rect(0, 0, WIDTH, HEIGHT)
+        area = page if theme.texture_area == "page" else slots.get("footer")
+        if area is not None:
+            _apply_texture(canvas, area, theme.texture)
+    _apply_frame(canvas, theme.frame)
+    canvas.inverted = theme.dark
 
 
 def render_page(
@@ -126,16 +237,19 @@ def render_page(
     locale: str = "en",
     full_refresh: bool = False,
     band: dict[str, Any] | None = None,
+    theme: BoardTheme | None = None,
 ) -> Frame:
     fetch = fetch or _default_fetch
+    theme = theme or CLASSIC
     now = now or datetime.now().astimezone()
     layout_name = str(page.get("layout", "board"))
     slots = LAYOUTS.get(layout_name)
     if slots is None:
         raise ValueError(f"unknown layout {layout_name!r}; known: {sorted(LAYOUTS)}")
+    slots = _framed_slots(slots, theme)
 
-    canvas = Canvas()
-    _draw_slot_guides(canvas, layout_name, slots)
+    canvas = Canvas(family=theme.font)
+    _draw_slot_guides(canvas, layout_name, slots, theme.guides)
     used: list[str] = []
     slot_names = list(slots)
     page_label = ""
@@ -162,12 +276,13 @@ def render_page(
                 data.setdefault("system", system)
             handler(Ctx(canvas=canvas, rect=slots[slot],
                         options=dict(widget.get("options") or {}),
-                        locale=locale, now=now, data=data))
+                        locale=locale, now=now, data=data, theme=theme))
         except Exception as exc:  # one widget must never blank the board
             log.warning("widget %s failed on page %s: %s", wtype, page.get("id"), exc)
             _draw_failed(canvas, slots[slot])
         used.append(wtype)
 
+    _apply_theme(canvas, slots, theme)
     payload = canvas.to_device_bytes()
     return Frame(
         data=payload,

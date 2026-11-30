@@ -34,6 +34,7 @@ from app.enrollment import (
 from app.models import AuditLog, Device, device_page
 from app.plans_service import band_for_device, next_wake_for_band
 from app.ratelimit import anon_limiter, device_limiter, enroll_limiter
+from app.render import theme as board_theme
 from app.render.canvas import BYTES_PER_ROW, HEIGHT, WIDTH
 from app.runtime import runtime
 
@@ -278,6 +279,7 @@ def _device_frame(db: OrmSession, device: Device, page_key: str | None, locale: 
     )
     frame = runtime.render(
         page,
+        theme=board_theme.from_dict(config.get("theme")),
         locale=locale or config.get("locale"),
         system={
             "battery_mv": device.last_battery_mv,

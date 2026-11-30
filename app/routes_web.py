@@ -47,6 +47,7 @@ from app.plans_service import band_for_device, complete_plan
 from app.providers import geocode as places_provider
 from app.providers import weather
 from app.ratelimit import SlidingWindow
+from app.render import theme as board_theme
 from app.render.canvas import HEIGHT, WIDTH
 from app.render.page import LAYOUTS, validate_page
 from app.render.widgets import REGISTRY, WIDGET_DESCRIPTIONS, WIDGET_OPTION_HINTS
@@ -828,7 +829,47 @@ def device_page(
         option_hints=WIDGET_OPTION_HINTS,
         preview=_preview_stamp(device),
         fragment=_wants_fragment(request),
+        board_theme=_theme_view(config),
     )
+
+
+def _theme_view(config: dict[str, Any]) -> dict[str, Any]:
+    """What the "Board-Theme" card needs: the current theme and the choices."""
+    current = board_theme.from_dict(config.get("theme"))
+    return {
+        "current": current.as_dict(),
+        "preset": board_theme.preset_id(current),
+        "presets": [
+            {"id": key, "name": name, "note": note, "values": preset.as_dict()}
+            for key, (name, note, preset) in board_theme.PRESETS.items()
+        ],
+        "options": board_theme.OPTIONS,
+        "labels": board_theme.LABELS,
+    }
+
+
+@router.post("/devices/{device_id}/theme")
+async def device_theme(
+    request: Request,
+    device_id: str,
+    user: Annotated[User, Depends(require_web_user)],
+    db: Annotated[OrmSession, Depends(get_db)],
+):
+    """Save the board theme. A preset button posts `preset`; the custom form posts
+    every field. Unknown values are dropped by `from_dict`, never stored."""
+    form = await request.form()
+    _check_csrf(request, form)
+    device = _owned_device(db, user, device_id)
+    config = _config(device)
+    if form.get("preset") in board_theme.PRESETS:
+        chosen = board_theme.from_dict({"preset": form.get("preset")})
+    else:
+        chosen = board_theme.from_dict({k: form.get(k) for k in board_theme.OPTIONS})
+    config["theme"] = board_theme.to_config(chosen)
+    _save(db, device, config)
+    preset = board_theme.preset_id(chosen)
+    name = board_theme.PRESETS[preset][0] if preset in board_theme.PRESETS else "Eigenes Theme"
+    return _go(f"/devices/{device_id}#board-theme", msg=f"Board-Theme „{name}“ gespeichert.")
 
 
 @router.post("/devices/{device_id}/label")
@@ -1783,6 +1824,7 @@ def search(
 # ------------------------------------------------------------------- preview
 @router.get("/devices/{device_id}/preview.png")
 def device_preview(
+    request: Request,
     device_id: str,
     user: Annotated[User, Depends(require_web_user)],
     db: Annotated[OrmSession, Depends(get_db)],
@@ -1790,13 +1832,22 @@ def device_preview(
 ):
     device = _owned_device(db, user, device_id)
     config = _config(device)
+    # the saved theme, unless the theme editor asks for an unsaved one: query
+    # fields (preset / mode / font / ...) override it for this one image only
+    theme_raw: dict[str, Any] = dict(config.get("theme") or {})
+    overrides = {k: v for k, v in request.query_params.items()
+                 if k == "preset" or k in board_theme.OPTIONS}
+    if "preset" in overrides:
+        theme_raw = {}
+    theme_raw.update(overrides)
+    theme = board_theme.from_dict(theme_raw)
     page_def = _find_page(config, page)
     if page_def is None:
         raise HTTPException(404, "Seite nicht gefunden")
     band, _evaluation, _plan = band_for_device(
         db, device.id, now=runtime.now(), locale=config.get("locale") or "de"
     )
-    frame = runtime.render(page_def, locale=config.get("locale", "de"), band=band)
+    frame = runtime.render(page_def, locale=config.get("locale", "de"), band=band, theme=theme)
     buf = BytesIO()
     frame.image.save(buf, format="PNG")
     return Response(

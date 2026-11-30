@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 from app.render.fonts import font
 
@@ -49,14 +49,23 @@ class Rect:
 
 
 class Canvas:
-    def __init__(self, width: int = WIDTH, height: int = HEIGHT) -> None:
+    def __init__(self, width: int = WIDTH, height: int = HEIGHT, *,
+                 family: str = "sans") -> None:
         self.image = Image.new("L", (width, height), 255)
         self.draw = ImageDraw.Draw(self.image)
+        # the board theme's typeface; every text call below goes through it
+        self.family = family
+        # dark board themes: invert *after* thresholding, so a glyph in dark mode
+        # has exactly the pixels it has in light mode, just the other way round
+        self.inverted = False
+
+    def font(self, size: int):
+        return font(size, family=self.family)
 
     # ---------------------------------------------------------------- primitives
     def text(self, xy: tuple[int, int], text: str, size: int, *, fill: int = 0,
              anchor: str = "la", bold_size: bool = False) -> None:
-        self.draw.text(xy, text, font=font(size), fill=fill, anchor=anchor)
+        self.draw.text(xy, text, font=self.font(size), fill=fill, anchor=anchor)
 
     def text_right(self, x_right: int, cy: int, text: str, size: int, *,
                    fill: int = 0) -> None:
@@ -84,7 +93,7 @@ class Canvas:
 
     # ---------------------------------------------------------------- measuring
     def measure(self, text: str, size: int) -> int:
-        box = self.draw.textbbox((0, 0), text, font=font(size))
+        box = self.draw.textbbox((0, 0), text, font=self.font(size))
         return box[2] - box[0]
 
     def fit(self, text: str, size: int, max_w: int) -> str:
@@ -106,6 +115,8 @@ class Canvas:
         """Threshold to 1-bit; 1 = black in the wire format, so invert PIL's '1'."""
         mono = self.image.point(lambda p: 255 if p > THRESHOLD else 0).convert("1",
                                                                               dither=Image.NONE)
+        if self.inverted:
+            mono = ImageChops.invert(mono)
         return mono
 
     def to_device_bytes(self) -> bytes:

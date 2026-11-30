@@ -79,6 +79,7 @@ class Runtime:
         locale: str | None = None,
         system: dict | None = None,
         band: dict | None = None,
+        theme=None,
     ):
         return render_page(
             page,
@@ -87,6 +88,7 @@ class Runtime:
             now=self.now(),
             locale=locale or page.get("locale") or settings().default_locale,
             band=band,
+            theme=theme,
         )
 
 

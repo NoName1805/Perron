@@ -15,8 +15,8 @@ from typing import Any
 from babel.dates import format_date
 
 from app.i18n import t
-from app.render import fonts
 from app.render.canvas import Canvas, Rect
+from app.render.theme import CLASSIC, BoardTheme
 from app.sources.base import Departure
 
 # --------------------------------------------------------------------- style
@@ -39,6 +39,7 @@ class Ctx:
     locale: str = "en"
     now: datetime | None = None
     data: dict[str, Any] = field(default_factory=dict)
+    theme: BoardTheme = CLASSIC
 
     def t(self, key: str, **params: object) -> str:
         return t(key, self.locale, **params)
@@ -50,20 +51,30 @@ def _countdown_text(ctx: Ctx, minutes: int, style: str) -> str:
 
 
 def _badge(ctx: Ctx, r: Rect, label: str, *, max_w: int = BADGE_MAX_W) -> Rect:
-    """Filled black pill with white text; returns the rect it occupied.
+    """The line number as a badge; returns the rect it occupied.
 
     Line names are not all "U1": a train board says "REX21", "ICE 1214" or
     "WB 963". The type shrinks until the label fits the pill instead of
-    overflowing it.
+    overflowing it. The board theme picks the shape: filled (classic), pill,
+    outline or square.
     """
     size = F_LINE
     text_w = ctx.canvas.measure(label, size)
-    while text_w + 22 > max_w and size > 18:
+    style = ctx.theme.badge
+    pad = 30 if style == "pill" else 22  # the round ends eat into the label
+    while text_w + pad > max_w and size > 18:
         size -= 4
         text_w = ctx.canvas.measure(label, size)
-    width = max(BADGE_MIN_W, min(max_w, text_w + 22))
+    width = max(BADGE_MIN_W, min(max_w, text_w + pad))
     pill = Rect(r.x, r.y + (r.h - min(46, r.h)) // 2, width, min(46, r.h))
-    ctx.canvas.rounded(pill, RADIUS, fill=0)
+    box = [pill.x, pill.y, pill.right - 1, pill.bottom - 1]
+    if style == "outline":
+        # 3 px: a 1-2 px ring breaks up at the panel's threshold
+        ctx.canvas.draw.rounded_rectangle(box, radius=RADIUS + 3, outline=0, width=3)
+        ctx.canvas.text_center(pill.cx, pill.cy, label, size, fill=0)
+        return pill
+    radius = {"pill": pill.h // 2, "square": 0}.get(style, RADIUS)
+    ctx.canvas.rounded(pill, radius, fill=0)
     ctx.canvas.text_center(pill.cx, pill.cy, label, size, fill=255)
     return pill
 
@@ -118,7 +129,7 @@ def transit_monitor(ctx: Ctx) -> None:
                 # bar under the soonest departure: "this is the one". Positioned
                 # from the real glyph box — PIL's anchor is metric-based, not visual.
                 bb = ctx.canvas.draw.textbbox((cell_right, row.cy), text,
-                                              font=fonts.font(f_count), anchor="rm")
+                                              font=ctx.canvas.font(f_count), anchor="rm")
                 y = min(bb[3] + 6, top + row_h - 5)
                 ctx.canvas.hline(cell_left + 6, cell_right, y, width=3)
 

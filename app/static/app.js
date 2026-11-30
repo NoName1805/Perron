@@ -1,4 +1,4 @@
-// Perron client glue. Four small jobs, kept in a file (not inline) so the
+// Perron client glue. Five small jobs, kept in a file (not inline) so the
 // Content-Security-Policy can stay `script-src 'self'` without 'unsafe-inline':
 //
 //   1. CSRF — every form carries the session token; HTMX sends it as a header.
@@ -6,6 +6,7 @@
 //   3. Passkeys — WebAuthn needs base64url<->ArrayBuffer work that the browser
 //      will not do for us, and secrets that must never touch the page.
 //   4. Slot map — drag a widget from one cell of the layout map to another.
+//   5. Board theme — live preview of an unsaved theme while the selects change.
 (function () {
   "use strict";
 
@@ -254,5 +255,42 @@
         addPasskey(evt.currentTarget);
       });
     }
+  });
+  // -------------------------------------------------------------- board theme
+  // The preview endpoint takes the theme fields as query parameters and renders
+  // that one image with them, so the editor can show an unsaved combination.
+  // Requests are debounced: every frame is a real render on the server.
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.querySelector("[data-bt-form]");
+    if (!form) return;
+    var img = form.querySelector("[data-bt-preview]");
+    var fields = form.querySelectorAll("[data-bt-field]");
+    var timer = null;
+
+    function refresh() {
+      if (!img) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var params = [];
+        fields.forEach(function (field) {
+          params.push(encodeURIComponent(field.name) + "=" + encodeURIComponent(field.value));
+        });
+        params.push("t=" + Date.now());
+        img.src = img.getAttribute("data-base") + "&" + params.join("&");
+      }, 250);
+    }
+
+    fields.forEach(function (field) { field.addEventListener("change", refresh); });
+
+    form.querySelectorAll("[data-bt-seed]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var values;
+        try { values = JSON.parse(button.getAttribute("data-bt-seed")); } catch (e) { return; }
+        fields.forEach(function (field) {
+          if (Object.prototype.hasOwnProperty.call(values, field.name)) field.value = values[field.name];
+        });
+        refresh();
+      });
+    });
   });
 })();
