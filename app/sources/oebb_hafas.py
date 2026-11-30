@@ -82,6 +82,12 @@ class OebbHafas:
         self._cache: TTLCache[list[Departure]] = TTLCache(
             self.ttl_s, min_interval_s=self._min_interval, max_stale_s=900
         )
+        # LocMatch is typed one keystroke at a time (350 ms debounce), so the
+        # same prefix is asked again and again; a ten-minute cache keeps the
+        # gate out of the loop without hiding a genuinely new search.
+        self._loc_cache: TTLCache[list[StopRef]] = TTLCache(
+            600, min_interval_s=5, max_stale_s=1800
+        )
         self._last_error: str | None = None
         self._last_ok: datetime | None = None
 
@@ -242,23 +248,29 @@ class OebbHafas:
         text = (query or "").strip()
         if len(text) < 2:
             return []
-        try:
+        key = f"{text.casefold()}|{limit}"
+
+        def fetch() -> list[StopRef]:
             results = self._call([{
                 "id": "1|1|",
                 "meth": "LocMatch",
                 "req": {"input": {"field": "S", "loc": {"name": text, "type": "S"},
                                   "maxLoc": max(1, min(20, limit))}},
             }])
-        except SourceError:
+            refs: list[StopRef] = []
+            for loc in ((results[0].get("res") or {}).get("match") or {}).get("locL") or []:
+                ext_id = str(loc.get("extId") or "").strip()
+                if not ext_id:
+                    continue
+                refs.append(StopRef(source_id=self.source.id, stop_id=ext_id,
+                                    name=str(loc.get("name") or "").strip()))
+            return refs
+
+        cached = self._loc_cache.get_or_fetch(key, fetch)
+        if cached.value is None:
+            log.warning("OEBB stop search failed: %s", cached.error)
             return []
-        refs: list[StopRef] = []
-        for loc in ((results[0].get("res") or {}).get("match") or {}).get("locL") or []:
-            ext_id = str(loc.get("extId") or "").strip()
-            if not ext_id:
-                continue
-            refs.append(StopRef(source_id=self.source.id, stop_id=ext_id,
-                                name=str(loc.get("name") or "").strip()))
-        return refs
+        return list(cached.value)[:limit]
 
     def health(self) -> dict[str, Any]:
         return {

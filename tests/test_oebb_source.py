@@ -119,3 +119,43 @@ def test_public_stops_endpoint_is_wired(client, monkeypatch):
     response = client.get("/api/stops", params={"q": "Tes", "source": "wl"})
     assert response.status_code == 200
     assert response.json()["stops"][0]["name"] == "Testplatz"
+
+
+def test_stop_search_is_cached_per_query(monkeypatch):
+    """Typing hits LocMatch, so the same prefix must not reach the gate twice."""
+    from app.sources.base import Source
+    from app.sources.oebb_hafas import OebbHafas
+
+    adapter = OebbHafas(Source(id="oebb", kind="oebb_hafas", label="ÖBB", options={}))
+    calls: list[list[dict]] = []
+
+    def fake_call(services):
+        calls.append(services)
+        return [{"res": {"match": {"locL": [
+            {"name": "Wien Hbf", "extId": "1290401"},
+            {"name": "Wien Mitte", "extId": "1290402"},
+        ]}}}]
+
+    monkeypatch.setattr(adapter, "_call", fake_call)
+
+    first = adapter.search_stops("wien")
+    second = adapter.search_stops("WIEN")  # casefold: the same key
+    assert [s.name for s in first] == ["Wien Hbf", "Wien Mitte"]
+    assert second == first
+    assert len(calls) == 1
+
+    adapter.search_stops("linz")
+    assert len(calls) == 2
+
+
+def test_stop_search_failure_is_empty_not_an_exception(monkeypatch):
+    from app.sources.base import Source, SourceError
+    from app.sources.oebb_hafas import OebbHafas
+
+    adapter = OebbHafas(Source(id="oebb", kind="oebb_hafas", label="ÖBB", options={}))
+
+    def boom(_services):
+        raise SourceError("oebb", "gate down")
+
+    monkeypatch.setattr(adapter, "_call", boom)
+    assert adapter.search_stops("wien") == []
