@@ -35,14 +35,17 @@ def _overlaps(a, b) -> bool:
 
 
 @pytest.mark.parametrize("layout", ["duo", "stack"])
-def test_the_two_cell_layouts_cover_the_panel(layout: str) -> None:
-    slots = list(LAYOUTS[layout].values())
-    assert len(slots) == 2
-    # duo keeps the same 6 px gutter as split; stack touches
-    assert sum(r.w * r.h for r in slots) + 6 * HEIGHT * (layout == "duo") == WIDTH * HEIGHT
-    assert slots[0].x == 0 and slots[0].y == 0
-    assert max(r.bottom for r in slots) == HEIGHT
-    assert max(r.right for r in slots) == WIDTH
+def test_the_two_widget_layouts_keep_a_status_footer(layout: str) -> None:
+    """Two widgets and still a strip for the clock/status line."""
+    slots = LAYOUTS[layout]
+    assert "footer" in slots
+    assert slots["footer"].h >= 30
+    content = [r for name, r in slots.items() if name != "footer"]
+    area = sum(r.w * r.h for r in content)
+    gutter = WIDTH * 236 - area
+    assert gutter == (6 * 236 if layout == "duo" else 0)
+    assert max(r.bottom for r in content) == 236
+    assert max(r.right for r in content) == WIDTH
 
 
 def test_every_layout_has_a_german_label() -> None:
@@ -163,7 +166,7 @@ def test_switching_layout_moves_widgets_off_missing_slots(board_device):
 
     response = client.post(
         f"/devices/{device_id}/page/home/rename",
-        data={"name": "Home", "layout": "duo"},
+        data={"name": "Home", "layout": "tiles"},
         headers={"origin": "http://testserver"},
         follow_redirects=False,
     )
@@ -171,8 +174,9 @@ def test_switching_layout_moves_widgets_off_missing_slots(board_device):
     assert response.status_code == 303
     assert "err=" not in response.headers["location"]
     page = _page_config(device_id)
-    assert page["layout"] == "duo"
-    assert [w["slot"] for w in page["widgets"]] == ["main", "aside"]
+    assert page["layout"] == "tiles"
+    # tiles has no "main": the transit widget moves, the footer cell survives
+    assert [w["slot"] for w in page["widgets"]] == ["tile1", "footer"]
     # and the page still renders: the old footer slot would have raised
     assert client.get(f"/devices/{device_id}/preview.png?page=home").status_code == 200
 
@@ -195,17 +199,33 @@ def test_a_layout_with_too_few_cells_is_refused(board_device):
 
 def test_the_trio_layout_is_a_full_row_over_two_cells() -> None:
     slots = LAYOUTS["trio"]
-    assert list(slots) == ["top", "bottom1", "bottom2"]
+    assert list(slots) == ["top", "bottom1", "bottom2", "footer"]
     top, left, right = slots["top"], slots["bottom1"], slots["bottom2"]
-    assert top.x == 0 and top.w == WIDTH and top.h == 136
-    assert left.y == 136 and right.y == 136
+    assert top.x == 0 and top.w == WIDTH and top.h == 118
+    assert left.y == 118 and right.y == 118
     assert left.x == 0 and right.x == 396
     assert left.w == right.w == 396
+    assert slots["footer"].y == 236 and slots["footer"].w == WIDTH
     assert sum(r.w * r.h for r in slots.values()) == WIDTH * HEIGHT
 
 
 def test_trio_with_two_widgets_keeps_a_full_bottom_row() -> None:
     cells = expand_slots(LAYOUTS["trio"], [{"slot": "top"}, {"slot": "bottom1"}])
     assert set(cells) == {"top", "bottom1"}
-    assert cells["top"].w == WIDTH and cells["top"].h == 136
-    assert cells["bottom1"].w == WIDTH and cells["bottom1"].h == 136
+    assert cells["top"].w == WIDTH and cells["top"].h == 118
+    # the free bottom2 and the footer grow into the remaining row
+    assert cells["bottom1"].w == WIDTH and cells["bottom1"].h == 154
+
+
+def test_every_layout_offers_a_cell_for_the_status_line():
+    """A board nobody can date reads as broken even when the frame is fine."""
+    from app.render.widgets import MIN_SIZE
+
+    for name, slots in LAYOUTS.items():
+        status_w, status_h = MIN_SIZE["system.status"]
+        clock_w, clock_h = MIN_SIZE["clock.time"]
+        assert any(r.w >= status_w and r.h >= status_h for r in slots.values()), name
+        assert any(r.w >= clock_w and r.h >= clock_h for r in slots.values()), name
+        if name != "fullscreen":
+            # fullscreen is the deliberate one-card layout; it can hold the clock itself
+            assert "footer" in slots, name

@@ -55,22 +55,24 @@ LAYOUTS: dict[str, dict[str, Rect]] = {
         "tile4": Rect(396, 118, 396, 118),
         "footer": Rect(0, 236, WIDTH, 36),
     },
-    # Two cells with nothing else: the layouts to pick when a board carries a
-    # board and one more widget (departures + the idea of the day, say). They
-    # use the full 272 px height on purpose — a footer would only be a strip of
-    # used space the widget could have.
-    "duo": {                                     # two columns, full height
-        "main": Rect(0, 0, 516, HEIGHT),
-        "aside": Rect(522, 0, 270, HEIGHT),
+    # The two- and three-widget layouts keep a footer on purpose: without one
+    # there is no cell left for the clock/status line once the cells are taken,
+    # and a board nobody can date reads as broken even when it is fine.
+    "duo": {                                     # two columns + footer
+        "main": Rect(0, 0, 516, 236),
+        "aside": Rect(522, 0, 270, 236),
+        "footer": Rect(0, 236, WIDTH, 36),
     },
-    "stack": {                                   # two rows, full width
-        "top": Rect(0, 0, WIDTH, 136),
-        "bottom": Rect(0, 136, WIDTH, 136),
+    "stack": {                                   # two rows + footer
+        "top": Rect(0, 0, WIDTH, 118),
+        "bottom": Rect(0, 118, WIDTH, 118),
+        "footer": Rect(0, 236, WIDTH, 36),
     },
-    "trio": {                                    # full-width row on top, two below
-        "top": Rect(0, 0, WIDTH, 136),
-        "bottom1": Rect(0, 136, 396, 136),
-        "bottom2": Rect(396, 136, 396, 136),
+    "trio": {                                    # full-width row over two + footer
+        "top": Rect(0, 0, WIDTH, 118),
+        "bottom1": Rect(0, 118, 396, 118),
+        "bottom2": Rect(396, 118, 396, 118),
+        "footer": Rect(0, 236, WIDTH, 36),
     },
     "fullscreen": {"main": Rect(0, 0, WIDTH, HEIGHT)},
 }
@@ -82,9 +84,9 @@ LAYOUT_LABELS: dict[str, str] = {
     "focus": "Plan-Balken oben, Rest darunter",
     "split": "breite Fläche links, drei kleine rechts",
     "tiles": "vier gleich große Kacheln (2 × 2)",
-    "duo": "zwei Spalten über die volle Höhe (z. B. Abfahrten + Idee)",
-    "stack": "zwei Reihen über die volle Breite",
-    "trio": "breite Reihe oben, zwei Kacheln unten",
+    "duo": "zwei Spalten (z. B. Abfahrten + Idee) mit Statuszeile",
+    "stack": "zwei Reihen über die volle Breite, mit Statuszeile",
+    "trio": "breite Reihe oben, zwei Kacheln unten, mit Statuszeile",
     "fullscreen": "eine Kachel über das ganze Display",
 }
 
