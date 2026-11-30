@@ -17,6 +17,13 @@ below is a concrete, small enough change; nothing here needs a new dependency.
 * PWA shell cache bumped (`perron-v4` → `perron-v5`), so an installed shortcut
   picks up the new `app.js`.
 
+* **Second pass, same day:** to-do widget (`todo.list`), CSRF tokens rendered
+  into every form, a real error page for 4xx/5xx, ÖBB stop-search cache, bounded
+  station line discovery (5 s) plus a duplicate guard, one clamped `_form_int`
+  for all form numbers, passkey and geocode error coverage, A-14 marked fixed.
+  Still open below: the coverage tail beyond passkeys/geocode, the English web
+  UI, design lint for type size, off-host backups.
+
 ## Next, ordered by value / effort
 
 | # | item | why it matters here | where | effort |

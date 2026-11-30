@@ -41,7 +41,7 @@ That single decision buys:
 
 | | |
 | --- | --- |
-| **Board UI** | 8 layouts (`duo`, `stack`, `trio` included; free cells grow into their neighbours), 17 widgets (departures, clock, weather now + multi-day + air quality, stocks, status, banners, sun times, countdown, activity of the day, plan band), English + German, exactly 26 928-byte frames |
+| **Board UI** | 8 layouts (`duo`, `stack`, `trio` included; free cells grow into their neighbours), 18 widgets (departures, clock, weather now + multi-day + air quality, stocks, status, banners, sun times, countdown, activity of the day, to-do list, plan band), English + German, exactly 26 928-byte frames |
 | **Web app** | login (**password or passkey**), invite-only accounts, dashboard, **page builder** (stations, lines, directions, places, layouts, live preview), plans, pairing — installable as a phone app (PWA, bottom tab bar, home-screen shortcut) |
 | **Pairing** | board shows an 8-character code on the panel → you type it into the web UI → the board gets its own token, exactly once |
 | **Catch engine** | plans with phases `approach → action → now → missed`, realtime-corrected "go in N min", phase history in `plan_events` |
