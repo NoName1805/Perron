@@ -25,7 +25,7 @@ risk**. Nothing is "probably fine".
 | A-11 | Low | health | `/health` exposed source status and DB driver publicly | gated by `PERRON_HEALTH_DETAIL` |
 | A-12 | Info | ops | in-process sessions/limiter/sweeper require `--workers 1` | documented in `DEPLOY.md` |
 | A-13 | Info | backups | dumps are unencrypted and on the same host | documented, off-site deferred |
-| A-14 | Info | audit | `audit_log` has no retention job | open |
+| A-14 | Info | audit | `audit_log` has no retention job | fixed — `RetentionJob` (90 d, sweeper) + `tests/test_m2b_features.py::test_retention_removes_old_rows` |
 | A-15 | Info | web | `/api/pages` + `/preview.png` expose the *file* pages (dev fixture, no device data) | accepted |
 | A-16 | Info | auth | no 2FA, no self-service password reset | accepted for v1 |
 | A-17 | Info | cookie | not `__Host-` prefixed (incompatible with plain-HTTP dev) | accepted |
