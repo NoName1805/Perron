@@ -44,7 +44,7 @@ That single decision buys:
 | **Board UI** | 8 layouts (`duo`, `stack`, `trio` included; free cells grow into their neighbours), 18 widgets (departures, clock, weather now + multi-day + air quality, stocks, status, banners, sun times, countdown, activity of the day, to-do list, plan band), English + German, exactly 26 928-byte frames |
 | **Web app** | login (**password or passkey**), invite-only accounts, dashboard, **page builder** (stations, lines, directions, places, layouts, live preview), plans, pairing — installable as a phone app (PWA, bottom tab bar, home-screen shortcut) |
 | **Pairing** | board shows an 8-character code on the panel → you type it into the web UI → the board gets its own token, exactly once |
-| **Catch engine** | plans with phases `approach → action → now → missed`, realtime-corrected "go in N min", phase history in `plan_events` |
+| **Catch engine** | route plans (start → destination, arrival time, estimated ride, "leave at 18:20" band) and single-train plans, phases `approach → action → now → missed`, phase history in `plan_events` |
 | **Security** | Argon2id, opaque sessions, CSRF, per-device HMAC-signed requests, throttles, CSP — see `docs/SECURITY.md` and the 18 findings in `docs/AUDIT.md` |
 | **Deployment** | one container + Postgres (`compose.yaml`), or Podman quadlets + nightly `pg_dump` for a homelab |
 
@@ -77,7 +77,7 @@ Then:
 3. power on a board → it shows a code → `/enroll` → the board is yours
 4. `/devices/<id>` — add pages, pick layouts, search stations, tick lines, watch the
    live preview
-5. `/plans` — "Zahnarzt, U1 at 18:40, I need 9 minutes" → the board starts warning
+5. `/plans` — "Nestroyplatz → Volkstheater, there at 18:40" → the board says "leave at 18:20"
    an hour before, then counts down to *go*
 
 `PERRON_DATABASE_URL` switches to Postgres; `PERRON_AUTO_CREATE_SCHEMA=0` makes

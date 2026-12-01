@@ -150,7 +150,7 @@ def test_a_junk_plan_lead_time_does_not_500(board):
 
     response = client.post("/plans", data={
         "device_id": device_id, "title": "Zahnarzt", "target_time": "18:40",
-        "lead_minutes": "viel", "warns_before": "auch viel",
+        "stop_id": "60200916", "lead_minutes": "viel", "warns_before": "auch viel",
     }, headers=ORIGIN, follow_redirects=False)
 
     assert response.status_code == 303

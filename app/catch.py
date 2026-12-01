@@ -52,6 +52,11 @@ class PlanSpec:
     line: str
     direction: str | None
     target_time: time
+    # route plans: where the trip ends and how long it takes (0 = not a route)
+    stop_name: str = ""
+    dest_name: str = ""
+    ride_min: int = 0
+    walk_min: int = 0
     target_date: date | None = None
     weekdays: tuple[int, ...] | None = None  # 0 = Monday … 6 = Sunday
     lead_minutes: int = 10
@@ -197,6 +202,12 @@ def band_from(spec: PlanSpec, evaluation: Evaluation, *, locale: str = "de") -> 
             "go_minutes": evaluation.go_minutes,
             "scheduled": evaluation.scheduled,
             "lead_minutes": spec.lead_minutes,
+            "origin": spec.stop_name,
+            "dest": spec.dest_name,
+            "leave_at": (evaluation.target_at
+                         - timedelta(minutes=spec.lead_minutes)).strftime("%H:%M"),
+            "ride_min": spec.ride_min,
+            "walk_min": spec.walk_min,
         },
         "phase": evaluation.phase,
         "locale": locale,

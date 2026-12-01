@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv
 import logging
 import math
+import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -156,6 +157,62 @@ def _stops() -> tuple[tuple[str, str, float, float], ...]:
             seen.add(rbl)
             rows.append((rbl, (row.get("StopText") or "").strip(), lat, lon))
     return tuple(rows)
+
+
+def _fold(text: str) -> str:
+    """Lowercase, strip accents and punctuation — "Schönbrunn" == "schoenbrunn"."""
+    folded = unicodedata.normalize("NFKD", str(text).casefold())
+    plain = "".join(ch for ch in folded if not unicodedata.combining(ch))
+    return " ".join("".join(ch if ch.isalnum() else " " for ch in plain).split())
+
+
+def stops() -> tuple[tuple[str, str, float, float], ...]:
+    """The stop list the other lookups use (RBL, name, lat, lon)."""
+    return _stops()
+
+
+def stop_by_id(stop_id: str) -> dict[str, Any] | None:
+    """A platform by its RBL/DIVA id, or None."""
+    wanted = str(stop_id or "").strip()
+    if not wanted:
+        return None
+    for rbl, name, lat, lon in _stops():
+        if rbl == wanted:
+            return {"stop_id": rbl, "name": name, "lat": lat, "lon": lon}
+    return None
+
+
+def suggest_stops(text: str, *, limit: int = 3) -> list[dict[str, Any]]:
+    """Close matches for an error message ("meintest du …?")."""
+    needle = _fold(text)
+    if not needle:
+        return []
+    hits = [(rbl, name, lat, lon) for rbl, name, lat, lon in _stops()
+            if needle in _fold(name)]
+    hits.sort(key=lambda row: (not _fold(row[1]).startswith(needle), len(row[1])))
+    return [{"stop_id": rbl, "name": name, "lat": lat, "lon": lon}
+            for rbl, name, lat, lon in hits[:limit]]
+
+
+def find_stop(text: str) -> dict[str, Any] | None:
+    """A stop by name, if the name is unambiguous.
+
+    Exact folded name wins; a single substring match is accepted; two or more
+    candidates return None so the caller can ask instead of guessing.
+    """
+    needle = _fold(text)
+    if not needle:
+        return None
+    rows = _stops()
+    for rbl, name, lat, lon in rows:
+        if _fold(name) == needle:
+            return {"stop_id": rbl, "name": name, "lat": lat, "lon": lon}
+    hits = [(rbl, name, lat, lon) for rbl, name, lat, lon in rows
+            if needle in _fold(name)]
+    if len(hits) == 1:
+        rbl, name, lat, lon = hits[0]
+        return {"stop_id": rbl, "name": name, "lat": lat, "lon": lon}
+    return None
 
 
 def nearest_stops(lat: float, lon: float, *, limit: int = 3) -> list[dict[str, Any]]:

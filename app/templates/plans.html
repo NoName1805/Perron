@@ -7,12 +7,17 @@
 
 <div class="card">
   <h2>Neuer Plan</h2>
+  <p class="help" style="margin-top:0">
+    Start und Ziel eintragen, dazu die Uhrzeit, zu der du dort sein musst. Das Board
+    rechnet zurück und zeigt „los um …“. Die Fahrtzeit schätzt es aus der Entfernung,
+    wenn du das Feld leer lässt — ein echter Routenplaner ist das nicht.
+  </p>
   <form method="post" action="/plans" class="stack">
     <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <div class="row">
       <div style="flex:2">
         <label class="small muted">Titel</label><br>
-        <input type="text" name="title" required placeholder="Zahnarzt" style="width:100%">
+        <input type="text" name="title" placeholder="Zahnarzt" style="width:100%">
       </div>
       <div style="flex:2">
         <label class="small muted">Board</label><br>
@@ -22,37 +27,54 @@
       </div>
     </div>
     <div class="row">
-      <div style="flex:2">
-        <label class="small muted">Haltestelle</label><br>
-        <input type="text" name="stop_name" required placeholder="Nestroyplatz" style="width:100%">
+      <div style="flex:1">
+        <label class="small muted">Start</label><br>
+        <input type="text" name="origin" required placeholder="Nestroyplatz" style="width:100%">
       </div>
       <div style="flex:1">
-        <label class="small muted">Linie</label><br>
-        <input type="text" name="line" required placeholder="U1" style="width:100%">
-      </div>
-      <div style="flex:1">
-        <label class="small muted">Richtung</label><br>
-        <input type="text" name="direction" placeholder="Oberlaa" style="width:100%">
+        <label class="small muted">Ziel</label><br>
+        <input type="text" name="destination" required placeholder="Volkstheater" style="width:100%">
       </div>
     </div>
     <div class="row">
+      <div>
+        <label class="small muted">Ankunft</label><br>
+        <input type="time" name="arrive_by" required>
+      </div>
       <div>
         <label class="small muted">Datum</label><br>
         <input type="date" name="target_date">
       </div>
       <div>
-        <label class="small muted">Uhrzeit</label><br>
-        <input type="time" name="target_time" required>
+        <label class="small muted">Gehen (Min.)</label><br>
+        <input type="number" name="walk_min" value="10" min="0" max="60" style="width:90px">
       </div>
       <div>
-        <label class="small muted">Vorlauf (Minuten bis zum Bahnsteig)</label><br>
-        <input type="number" name="lead_minutes" value="8" min="1" max="60" style="width:110px">
+        <label class="small muted">Fahrt (Min., leer = schätzen)</label><br>
+        <input type="number" name="ride_min" min="0" max="180" placeholder="auto" style="width:110px">
       </div>
       <div>
         <label class="small muted">So lange vorher warnen</label><br>
         <input type="number" name="warns_before" value="60" min="5" max="240" style="width:110px">
       </div>
     </div>
+    <details>
+      <summary class="small muted">Bestimmten Zug erwischen (optional)</summary>
+      <div class="row" style="margin-top:8px">
+        <div style="flex:1">
+          <label class="small muted">Linie</label><br>
+          <input type="text" name="line" placeholder="U1" style="width:100%">
+        </div>
+        <div style="flex:2">
+          <label class="small muted">Richtung</label><br>
+          <input type="text" name="direction" placeholder="Oberlaa" style="width:100%">
+        </div>
+      </div>
+      <p class="help" style="margin:0">
+        Mit einer Linie zeigt das Board zusätzlich die konkrete Abfahrt; ohne sie
+        nur die Uhrzeit zum Losgehen.
+      </p>
+    </details>
     <div class="row">
       <label class="small muted">Wiederholung</label>
       {% for code, name in [('1','Mo'),('2','Di'),('3','Mi'),('4','Do'),('5','Fr'),('6','Sa'),('7','So')] %}
@@ -74,13 +96,16 @@
       {% for p in plans %}
       <tr>
         <td><strong>{{ p.title }}</strong><br>
-          <span class="muted small">{{ p.line }}{% if p.direction %} → {{ p.direction }}{% endif %} · {{ p.stop_name }}</span></td>
+          <span class="muted small">{{ p.stop_name }}{% if p.dest_name %} → {{ p.dest_name }}{% endif %}
+            {%- if p.line %} · {{ p.line }}{% if p.direction %} → {{ p.direction }}{% endif %}{% endif %}</span></td>
         <td class="small">
           {# the weekday names come from here, not from strftime('%a'): the server
              runs in the C locale and would print "Mon" on a German page #}
           {% set weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] %}
           {% if p.target_date %}{{ weekdays[p.target_date.weekday()] }} {{ p.target_date.strftime('%d.%m.') }}{% else %}täglich{% endif %}
-          {{ p.target_time.strftime('%H:%M') }}<br>
+          {{ p.target_time.strftime('%H:%M') }} an<br>
+          <span class="muted">ab {{ p.leave_at.strftime('%H:%M') }}
+            {%- if p.ride_min %} · {{ p.walk_min }} Gehen + {{ p.ride_min }} Fahrt{% endif %}</span><br>
           <span class="muted">
             {%- if p.weekdays %}{{ p.weekdays|join(', ') }}
             {%- elif p.target_date %}einmalig

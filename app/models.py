@@ -15,7 +15,7 @@ Design notes that matter:
 from __future__ import annotations
 
 import uuid
-from datetime import UTC, date, datetime, time
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
 
 from sqlalchemy import (
@@ -175,6 +175,12 @@ class Plan(Base):
     source_id: Mapped[str] = mapped_column(String(32), default="wl")
     stop_id: Mapped[str] = mapped_column(String(64))
     stop_name: Mapped[str] = mapped_column(String(120), default="")
+    # A route plan: where you are going and how long the ride takes. Empty on a
+    # "catch this train" plan, which only knows the origin and the line.
+    dest_stop_id: Mapped[str] = mapped_column(String(64), default="")
+    dest_name: Mapped[str] = mapped_column(String(120), default="")
+    ride_min: Mapped[int] = mapped_column(Integer, default=0)
+    walk_min: Mapped[int] = mapped_column(Integer, default=0)
     line: Mapped[str] = mapped_column(String(16))
     direction: Mapped[str | None] = mapped_column(String(120), default=None)
     target_time: Mapped[time] = mapped_column(Time)
@@ -192,6 +198,12 @@ class Plan(Base):
     notes: Mapped[str] = mapped_column(Text, default="")
 
     device: Mapped[Device] = relationship()
+
+    @property
+    def leave_at(self) -> time:
+        """Clock time to walk out — arrival minus the walk and the ride."""
+        base = datetime.combine(date.today(), self.target_time)
+        return (base - timedelta(minutes=int(self.lead_minutes or 0))).time()
 
 
 class PlanEvent(Base):

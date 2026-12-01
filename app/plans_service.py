@@ -46,6 +46,10 @@ def spec_from_plan(plan: Plan) -> PlanSpec:
         lead_minutes=plan.lead_minutes,
         warns_before_minutes=plan.warns_before_minutes,
         mode=plan.mode or "catch",
+        stop_name=plan.stop_name or "",
+        dest_name=plan.dest_name or "",
+        ride_min=int(plan.ride_min or 0),
+        walk_min=int(plan.walk_min or 0),
         completed=plan.completed_at is not None,
     )
 

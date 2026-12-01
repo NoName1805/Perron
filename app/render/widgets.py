@@ -408,12 +408,22 @@ def plan_catch(ctx: Ctx) -> None:
     right = ""
     if phase == "action":
         left = f"{ctx.t('go_now')}  {plan.get('go_minutes', '?')}'"
+        if ctx.rect.w < 560:
+            # a tile has no room for a right column; the leave time is the point
+            if plan.get("leave_at"):
+                left = f"{left} · {plan['leave_at']}"
+        else:
+            right = " · ".join(x for x in (plan.get("dest"), plan.get("leave_at")) if x)
     elif phase == "now":
-        left = f"{ctx.t('now')}  {plan.get('line', '')} {plan.get('direction', '')}"
+        detail = " ".join(x for x in (plan.get("line", ""), plan.get("direction", "")) if x)
+        left = f"{ctx.t('now')}  {detail}".rstrip()
+        right = str(plan.get("dest") or "")
     elif phase == "missed":
         left = ctx.t("missed", time=plan.get("target", ""))
+        right = str(plan.get("dest") or "")
     else:
-        right = " · ".join(x for x in (title, target) if x)
+        # a route plan names where you are going; a catch plan the arrival time
+        right = " · ".join(x for x in (title, plan.get("dest") or target) if x)
         # A 396 px tile cannot hold "in 36 Min. losgehen" *and* "5A Griegstraße ·
         # Hbf". Narrow: show the two things you act on — how long you have and
         # the clock time to walk out — and drop the line/target column. Only the

@@ -24,6 +24,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session as OrmSession
 
 from app import passkeys
+from app import route as route_plan
 from app.auth import (
     clear_session_cookie,
     client_ip,
@@ -2034,11 +2035,21 @@ async def plans_create(
     user: Annotated[User, Depends(require_web_user)],
     db: Annotated[OrmSession, Depends(get_db)],
 ):
+    """Create a plan: a route (start → destination by a clock time) or a train.
+
+    The route form posts `origin`, `destination` and `arrive_by`; the ride time
+    is estimated from the stop distance unless `ride_min` says otherwise, and
+    `lead_minutes` becomes walk + ride so the catch engine counts down to the
+    moment you have to leave. The older "catch this train" form still works: it
+    posts `stop_name`/`stop_id`, `line` and `target_time`.
+    """
     form = await request.form()
     _check_csrf(request, form)
     device = _owned_device(db, user, str(form.get("device_id", "")))
+    arrive_raw = (str(form.get("arrive_by", "")).strip()
+                  or str(form.get("target_time", "")).strip())
     try:
-        target = time.fromisoformat(str(form.get("target_time", "")))
+        target = time.fromisoformat(arrive_raw)
     except ValueError:
         return _go("/plans", err="Bitte gib eine gültige Uhrzeit ein.")
     target_date = None
@@ -2049,25 +2060,96 @@ async def plans_create(
         except ValueError:
             return _go("/plans", err="Bitte gib ein gültiges Datum ein.")
     weekdays = [int(x) for x in form.getlist("weekdays") if str(x).isdigit()]
+
+    origin_id = str(form.get("stop_id", "")).strip()
+    origin_text = (str(form.get("origin", "")).strip()
+                   or str(form.get("stop_name", "")).strip())
+    dest_id = str(form.get("dest_stop_id", "")).strip()
+    dest_text = str(form.get("destination", "")).strip()
+
+    origin: dict[str, Any] | None = None
+    if origin_id:
+        # an id from the old form is trusted; the stop list may not be downloaded
+        origin = places_provider.stop_by_id(origin_id) or {
+            "stop_id": origin_id,
+            "name": origin_text or origin_id,
+            "lat": None,
+            "lon": None,
+        }
+    elif origin_text:
+        origin = places_provider.find_stop(origin_text)
+        if origin is None:
+            return _go("/plans", err=_stop_error("Start", origin_text))
+    if origin is None:
+        return _go("/plans", err="Bitte einen Start angeben — Name oder Haltestellen-ID.")
+
+    dest: dict[str, Any] | None = None
+    if dest_id:
+        dest = places_provider.stop_by_id(dest_id) or {
+            "stop_id": dest_id,
+            "name": dest_text or dest_id,
+            "lat": None,
+            "lon": None,
+        }
+    elif dest_text:
+        dest = places_provider.find_stop(dest_text)
+        if dest is None:
+            return _go("/plans", err=_stop_error("Ziel", dest_text))
+
+    line = str(form.get("line", "")).strip()[:16]
+    direction = str(form.get("direction", "")).strip()[:120]
+    walk = _form_int(form, "walk_min", 10, lo=0, hi=60)
+    ride = _form_int(form, "ride_min", 0, lo=0, hi=180)
+
+    if dest is not None:
+        if ride <= 0:
+            estimated = route_plan.ride_minutes(origin, dest)
+            if estimated is None:
+                return _go("/plans", err="Für diese Verbindung kenne ich keine Fahrzeit — "
+                                          "bitte die Minuten im Feld „Fahrt“ angeben.")
+            ride = estimated
+        lead = walk + ride
+        mode = "leave_by"
+    else:
+        # the old shape: a specific train, with a manual buffer to the platform
+        lead = _form_int(form, "lead_minutes", 8, lo=0, hi=240)
+        walk = ride = 0
+        mode = "catch" if line else "leave_by"
+
     plan = Plan(
         device_id=device.id,
         created_by=user.id,
         title=str(form.get("title", "")).strip()[:120] or "Plan",
         source_id="wl",
-        stop_name=str(form.get("stop_name", "")).strip(),
-        stop_id=str(form.get("stop_id", "")).strip() or "60200916",
-        line=str(form.get("line", "")).strip(),
-        direction=str(form.get("direction", "")).strip(),
+        stop_id=origin["stop_id"],
+        stop_name=origin["name"],
+        dest_stop_id=dest["stop_id"] if dest else "",
+        dest_name=dest["name"] if dest else "",
+        line=line,
+        direction=direction,
         target_time=target,
         target_date=target_date,
         weekdays=weekdays or None,
-        lead_minutes=_form_int(form, "lead_minutes", 8, lo=0, hi=240),
+        lead_minutes=lead,
+        ride_min=ride,
+        walk_min=walk,
+        mode=mode,
         warns_before_minutes=_form_int(form, "warns_before", 60, lo=0, hi=1440),
         notes=str(form.get("notes", "")).strip(),
     )
     db.add(plan)
     db.commit()
+    if dest is not None:
+        return _go("/plans", msg=f"Plan angelegt — los um {plan.leave_at:%H:%M}.")
     return _go("/plans", msg="Plan angelegt.")
+
+
+def _stop_error(field: str, text: str) -> str:
+    hits = places_provider.suggest_stops(text)
+    if hits:
+        names = ", ".join(hit["name"] for hit in hits)
+        return f"{field} „{text}“ nicht gefunden — meintest du {names}?"
+    return f"{field} „{text}“ nicht gefunden. Tippe einen Namen wie „Nestroyplatz“."
 
 
 @router.post("/plans/{plan_id}/done")
