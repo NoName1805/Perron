@@ -15,6 +15,10 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
+# Baked into the image so /health can say which commit is running. install.sh
+# passes it; a bare `podman build` leaves it empty and the app falls back to git.
+ARG PERRON_COMMIT=""
+ENV PERRON_COMMIT=${PERRON_COMMIT}
 COPY pyproject.toml README.md ./
 COPY app ./app
 COPY migrations ./migrations

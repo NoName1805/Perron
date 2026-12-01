@@ -28,7 +28,9 @@ fi
 
 if [ "$build" = "1" ]; then
     echo "== building $IMAGE"
-    podman build -t "$IMAGE" -f "$REPO/deploy/Containerfile" "$REPO"
+    commit="$(git -C "$REPO" rev-parse --short HEAD 2>/dev/null || true)"
+    podman build --build-arg "PERRON_COMMIT=$commit" \
+        -t "$IMAGE" -f "$REPO/deploy/Containerfile" "$REPO"
 fi
 
 # The catalog of free activities lives in the data dir (a volume), not in the

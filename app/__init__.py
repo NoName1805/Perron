@@ -6,4 +6,4 @@ Layout:
     app/tools/      CLI helpers (live probe, stop sync)
 """
 
-__version__ = "0.1.0"
+from app.version import VERSION as __version__  # noqa: F401

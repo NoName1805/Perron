@@ -37,6 +37,7 @@ from app.routes_web import router as web_router
 from app.runtime import runtime
 from app.scheduler import PlanSweeper, RetentionJob
 from app.sources.base import StopRef
+from app.version import version_info, version_string
 
 log = logging.getLogger(__name__)
 
@@ -78,7 +79,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="Perron",
-    version="0.10.0",
+    version=version_string(),
     lifespan=lifespan,
     description="E-ink departure board backend — Wien U-Bahn/tram (v1)",
     # A public deployment should not hand out a map of its own API surface.
@@ -188,14 +189,17 @@ def _error_page(request: Request, status: int, detail: str, *,
 @app.get("/health")
 def health() -> dict[str, Any]:
     sources = {sid: adapter.health() for sid, adapter in runtime.adapters.items()}
+    info = version_info()
     if not settings().health_detail:
         return {
             "ok": all(bool(s.get("ok")) for s in sources.values()) if sources else False,
-            "version": app.version,
+            "version": info["version"],
         }
     return {
         "ok": all(bool(s.get("ok")) for s in sources.values()) if sources else False,
-        "version": app.version,
+        "version": info["version"],
+        "version_base": info["base"],
+        "commit": info["commit"],
         "time": datetime.now(tz()).replace(microsecond=0).isoformat(),
         "frame_bytes": BYTES_PER_ROW * HEIGHT,
         "sources": sources,

@@ -8,6 +8,11 @@
 Target: one VM (`perron-host`, Fedora Server, rootless Podman), two containers,
 HAProxy in front via haproxy-manager, DNS `board.example.org` → VIP `<edge-vip>`.
 
+`/health` answers with the release and the commit that is actually running, e.g.
+`0.11.0+3a3fc38`: `deploy/install.sh` passes `PERRON_COMMIT` as a build arg, and
+the app falls back to `git rev-parse` when it runs from a checkout. Set
+`PERRON_VERSION` to override the whole string for a one-off build.
+
 ```
 internet ──▶ HAProxy (edge-01/02, VIP <edge-vip>)
                  │  TLS, Let's Encrypt via haproxy-manager
