@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Superseded by scripts/loop/run.py (worker + independent verifier + worktrees).
+# Kept for reference: this version lets the worker grade its own diff.
+#
 # Overnight improvement loop — one backlog task at a time, verified before commit.
 #
 #   scripts/claude-loop.sh                 # 10 tasks, then stop
