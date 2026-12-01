@@ -14,7 +14,7 @@
 > RES 47 / BUSY 48, panel power is GPIO7, and the 2×10 header silkscreen reads
 > `IO3 IO5 IO7 IO9 IO12 · GND×4` / `IO8 IO4 IO6 IO10 IO20 IO38 · 3V3×4` — which
 > is **not** the pad map in §2 below. Check the pads with a meter before trusting
-> the numbers; the divider circuit itself is unaffected. See `hardware/UNIT-01.md`.
+> the numbers; the divider circuit itself is unaffected.
 
 Goal: let the firmware report the LiPo voltage so the board can show
 `▲ 3.87 V` in the footer and the web UI can warn you before a dead board.

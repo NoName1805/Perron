@@ -1,7 +1,7 @@
 # Perron — Live U-Bahn Board · Master Plan
 
 **Version:** v0.17 — the changelog at the bottom is the authoritative history
-(supersedes `u_bahn_e_ink_display_build_plan.md` v0.1 and this plan's v0.2/v0.3)
+(supersedes the v0.1 build plan and this plan's v0.2/v0.3)
 **Date:** 2026-11-20
 **Owner:** klol  ·  **Fleet:** 2 devices, 2 users
 **Status:** built and running — this document is the design record, not a to-do
@@ -672,7 +672,7 @@ WantedBy=default.target
   podman secret; never in git.
 * **HAProxy**: new backend `perron` → `perron-host:8099`, new frontend/vhost
   `board.example.org` through haproxy-manager (it already handles acme.sh certs;
-  DNS A record → the VIP 10.0.0.253). Optional later: `perron.example.org` as an
+  DNS A record → the VIP <edge-vip>). Optional later: `perron.example.org` as an
   alias so the name can move without touching the device.
   Add to the HAProxy config: `option httplog`, `timeout client 15s`,
   `acl` for `/api/v1/device/` with a stick-table rate limit
@@ -761,7 +761,7 @@ supports anywhere. ≈130 g per unit, ≈5 h for bezel + shell.
 > (T-027/T-028 weather+stocks shipped via Open-Meteo/Yahoo, T-014b `/api/stops`
 > exists) or genuinely deferred (T-014c ÖBB journey planning — `StationBoard` works,
 > `TripSearch`'s schema is unsolved; firmware OTA; a translated UI). Live status:
-> `README.md`, `HANDOFF.md`, and the vault note `Perron.md`.
+> `README.md` and the project notes.
 
 ## 15. Milestones & tasks
 

@@ -28,6 +28,11 @@ data/cache/
 perron.env
 deploy/perron.env
 
+# --- generated ------------------------------------------------------------
+.coverage
+previews/*.epd
+perron-loop-worktrees/
+
 # --- loops / scratch ------------------------------------------------------
 loop-logs/
 

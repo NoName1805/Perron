@@ -6,10 +6,10 @@
 > `compose.yaml` in the repository root instead.
 
 Target: one VM (`perron-host`, Fedora Server, rootless Podman), two containers,
-HAProxy in front via haproxy-manager, DNS `board.example.org` → VIP `10.0.0.253`.
+HAProxy in front via haproxy-manager, DNS `board.example.org` → VIP `<edge-vip>`.
 
 ```
-internet ──▶ HAProxy (edge-01/02, VIP 10.0.0.253)
+internet ──▶ HAProxy (edge-01/02, VIP <edge-vip>)
                  │  TLS, Let's Encrypt via haproxy-manager
                  ▼
           perron-host:8099  ── perron-api (uvicorn, 1 worker)
@@ -81,7 +81,7 @@ In the haproxy-manager UI (`:8080`, HAProxy edge on `edge-01/02`):
 > `ubahn` → 400, `board.example.org` → 200. If the field is empty, HAProxy sends the
 > backend name.
 
-Then DNS: `board.example.org A 10.0.0.253`.
+Then DNS: `board.example.org A <edge-vip>`.
 
 Make sure the API knows it is behind a proxy — the quadlet starts uvicorn with
 `--proxy-headers --forwarded-allow-ips=*` so `X-Forwarded-Proto` yields correct
