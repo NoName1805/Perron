@@ -23,6 +23,9 @@ data/cache/
 *.dump
 .DS_Store
 
+# --- local logs -----------------------------------------------------------
+loop-logs/
+
 # --- secrets --------------------------------------------------------------
 .env
 perron.env
@@ -31,10 +34,6 @@ deploy/perron.env
 # --- generated ------------------------------------------------------------
 .coverage
 previews/*.epd
-perron-loop-worktrees/
-
-# --- loops / scratch ------------------------------------------------------
-loop-logs/
 
 # Work journals and generated audio summaries stay on the machine they were
 # written on; they describe one deployment, not the project.

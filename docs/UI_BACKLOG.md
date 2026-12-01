@@ -1,14 +1,12 @@
-# UI backlog — what the overnight loop works through
+# UI backlog — the next things to build
 
-One task per line, `- [ ]`. The loop takes the first unchecked task, implements
-it, **runs the test suite**, and only commits when it is green *and* a test was
-added for the new behaviour. Anything else is reverted (`git checkout -- .`).
-Done tasks are ticked automatically.
+One task per line, `- [ ]`. Ticked lines shipped. Each task names its acceptance
+criteria, so it can be checked instead of argued about.
 
-Rules the loop must respect:
+Contributor rules:
 
-* only `app/`, `tests/` may change — never `deploy/`, `firmware/`, `migrations/`,
-  `case/`, `.gitignore`;
+* UI work lives in `app/` and `tests/`; `deploy/`, `firmware/`, `migrations/`
+  and `case/` are separate decisions;
 * German UI strings, English code comments;
 * every task ships a test that fails without the change;
 * no new dependencies.
