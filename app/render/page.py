@@ -259,6 +259,33 @@ def expand_slots(slots: dict[str, Rect], widgets: list[dict[str, Any]] | None) -
     return merged
 
 
+def place_widgets(slots: dict[str, Rect], widgets: list[dict[str, Any]] | None
+                  ) -> list[tuple[dict[str, Any], str | None]]:
+    """Give every widget a unique, existing slot — the render-time self-heal.
+
+    A saved config can name a slot the layout does not have (a hand-edited
+    document, or a page whose layout changed before the remap existed). Raising
+    there blanked the whole frame; instead the widget falls back to the first
+    free cell, in widget order. A widget that finds no free cell at all is
+    returned with `None` and skipped by the caller.
+    """
+    names = list(slots)
+    taken: set[str] = set()
+    placed: list[tuple[dict[str, Any], str | None]] = []
+    for index, widget in enumerate(widgets or []):
+        wanted = str(widget.get("slot") or "")
+        if not wanted and index < len(names):
+            wanted = names[index]
+        if wanted in slots and wanted not in taken:
+            slot: str | None = wanted
+        else:
+            slot = next((name for name in names if name not in taken), None)
+        if slot is not None:
+            taken.add(slot)
+        placed.append((widget, slot))
+    return placed
+
+
 def _merge_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
     out: list[tuple[int, int]] = []
     for start, end in sorted(spans):
@@ -446,27 +473,31 @@ def render_page(
     theme = theme or CLASSIC
     now = now or datetime.now().astimezone()
     layout_name = str(page.get("layout", "board"))
-    slots = LAYOUTS.get(layout_name)
-    if slots is None:
-        raise ValueError(f"unknown layout {layout_name!r}; known: {sorted(LAYOUTS)}")
-    slots = _framed_slots(slots, theme)
-    slots = expand_slots(slots, page.get("widgets"))
+    if layout_name not in LAYOUTS:
+        log.warning("page %s: unknown layout %r, drawing it as board",
+                    page.get("id"), layout_name)
+        layout_name = "board"
+    slots = _framed_slots(LAYOUTS[layout_name], theme)
+    placed = place_widgets(slots, page.get("widgets"))
+    slots = expand_slots(slots, [{"slot": slot} for _, slot in placed if slot])
 
     canvas = Canvas(family=theme.font)
     _draw_slot_guides(canvas, layout_name, slots, theme.guides)
     used: list[str] = []
-    slot_names = list(slots)
     page_label = ""
 
-    for index, widget in enumerate(page.get("widgets") or []):
+    for index, (widget, slot) in enumerate(placed):
         wtype = str(widget.get("type", ""))
+        if slot is None:
+            log.warning("page %s: widget #%d (%s) finds no free cell",
+                        page.get("id"), index, wtype)
+            continue
         handler = REGISTRY.get(wtype)
         if handler is None:
-            raise ValueError(f"unknown widget type {wtype!r}; known: {sorted(REGISTRY)}")
-        slot = widget.get("slot") or (slot_names[index] if index < len(slot_names) else None)
-        if slot not in slots:
-            raise ValueError(f"widget wants slot {slot!r}, layout {layout_name!r} has "
-                             f"{slot_names}")
+            log.warning("page %s: widget #%d has unknown type %r",
+                        page.get("id"), index, wtype)
+            _draw_failed(canvas, slots[slot])
+            continue
         try:
             data = fetch(widget, page) or {}
             if band and wtype == "plan.catch":

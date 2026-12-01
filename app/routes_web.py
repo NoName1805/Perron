@@ -51,7 +51,13 @@ from app.providers import weather
 from app.ratelimit import SlidingWindow
 from app.render import theme as board_theme
 from app.render.canvas import HEIGHT, WIDTH
-from app.render.page import LAYOUT_LABELS, LAYOUTS, expand_slots, validate_page
+from app.render.page import (
+    LAYOUT_LABELS,
+    LAYOUTS,
+    expand_slots,
+    place_widgets,
+    validate_page,
+)
 from app.render.widgets import REGISTRY, WIDGET_DESCRIPTIONS, WIDGET_OPTION_HINTS
 from app.runtime import runtime
 from app.security import (
@@ -772,10 +778,13 @@ def _slot_map(page: dict[str, Any] | None) -> list[dict[str, Any]]:
     widgets = page.get("widgets") or []
     # a slot holds at most one widget, so the last writer wins if a hand-edited
     # config has two on the same cell
-    by_slot = {str(w.get("slot")): i for i, w in enumerate(widgets)}
-    # the map shows the cells the renderer actually draws: a cell that grew into
-    # free space covers the free cells it took, so they are not drawn twice
-    slots = expand_slots(LAYOUTS.get(str(page.get("layout", "board")), {}), widgets)
+    base = LAYOUTS.get(str(page.get("layout", "board")), {})
+    # the map shows the cells the renderer actually draws: widgets with a slot
+    # that does not exist are placed in the first free cell, exactly like the
+    # frame; a cell that grew into free space covers the cells it took
+    placed = place_widgets(base, widgets)
+    by_slot = {slot: i for i, (_widget, slot) in enumerate(placed) if slot}
+    slots = expand_slots(base, [{"slot": slot} for _w, slot in placed if slot])
     cells: list[dict[str, Any]] = []
     for name, rect in slots.items():
         index = by_slot.get(name)
@@ -808,8 +817,10 @@ def _resize_info(page: dict[str, Any] | None) -> dict[str, Any]:
     if page is None:
         return {"has_free": False, "hint": None}
     layout = str(page.get("layout", "board"))
-    slots = expand_slots(LAYOUTS.get(layout, {}), page.get("widgets"))
-    taken = {str(w.get("slot")) for w in page.get("widgets") or []}
+    base = LAYOUTS.get(layout, {})
+    placed = place_widgets(base, page.get("widgets"))
+    taken = {slot for _widget, slot in placed if slot}
+    slots = expand_slots(base, [{"slot": slot} for _w, slot in placed if slot])
     if any(name not in taken for name in slots):
         return {"has_free": True, "hint": None}
     here = max((rect.w * rect.h for rect in slots.values()), default=0)
