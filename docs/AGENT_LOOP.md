@@ -65,14 +65,14 @@ The loop creates:
 
 ## Schedule it
 
-A user timer is enough; no daemon, no service:
+A user timer is enough; no daemon, no service (adjust the path to your checkout):
 
 ```ini
 # ~/.config/systemd/user/perron-loop.service
 [Service]
 Type=oneshot
-WorkingDirectory=/home/klol/Documents/AI/Perron
-ExecStart=/home/klol/Documents/AI/Perron/.venv/bin/python scripts/loop/run.py
+WorkingDirectory=%h/Perron
+ExecStart=%h/Perron/.venv/bin/python scripts/loop/run.py
 Environment=MAX_ITER=4 BUDGET_MIN=180
 ```
 

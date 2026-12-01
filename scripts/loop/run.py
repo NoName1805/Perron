@@ -230,7 +230,9 @@ class Loop:
     # --------------------------------------------------------------- phases
     def worker(self, worktree: Path, task: str) -> Result:
         prompt = (PROMPTS / "worker.md").read_text(encoding="utf-8")
-        prompt = prompt.replace("{{TASK}}", task).replace("{{REPO}}", str(worktree))
+        prompt = (prompt.replace("{{TASK}}", task)
+                        .replace("{{REPO}}", str(worktree))
+                        .replace("{{VENV}}", str(REPO / ".venv")))
         cmd = [self.cli, "run", "--agent", "build", "--auto", "--archived"]
         if self.model:
             cmd += ["--model", self.model]

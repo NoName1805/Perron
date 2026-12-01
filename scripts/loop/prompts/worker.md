@@ -19,11 +19,11 @@ Hard rules — a violation makes the whole iteration worthless:
   code, do not reformat files you did not need to touch.
 * Run the suite and make it pass:
 
-      PYTHONPATH=$PWD /home/klol/Documents/AI/Perron/.venv/bin/python -m pytest -q
+      PYTHONPATH=$PWD {{VENV}}/bin/python -m pytest -q
 
   and the linter:
 
-      /home/klol/Documents/AI/Perron/.venv/bin/ruff check app tests
+      {{VENV}}/bin/ruff check app tests
 
 If the task cannot be finished in one focused change, do the most valuable part
 and say so. End with exactly one line:
