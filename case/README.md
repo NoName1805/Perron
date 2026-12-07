@@ -50,7 +50,10 @@ the module centre:
 | back plate | flat acrylic; screws at (±80.2, ±25.5) and (±50.3, +1); GPIO header cut-out x −14…+13, y +17.5…+28.5 |
 
 Print: PETG/ASA, 0.2 mm, 4 perimeters, no supports. Tray on its back, bezel
-**front face down** (`part = "bezel"` already flips it). STLs in `stl_v3/`.
+**front face down** — `part = "bezel"` turns it over with a 180° rotation, never
+a mirror: the outline is asymmetric in Y, so a mirrored lid does not fit.
+(EXPORT fixed 2026-12-07; the earlier STLs were mirrored and would not latch.)
+STLs in `stl_v3/`.
 Interactive check: `render_v3/viewer.html` (serve it over http; toggle parts,
 section cut, explode).
 

@@ -301,12 +301,13 @@ module preview() {
 
 module dryfit() {
     tray();
-    // bezel turned front-face-down, beside the tray
-    translate([0, out_h + 10 - (oy0 + oy1), z_top]) mirror([0, 0, 1]) bezel();
+    // bezel turned over (front face down), beside the tray. A rotate, not a
+    // mirror: the outline is asymmetric in Y, and a mirrored lid would not fit.
+    translate([0, out_h + 10 - (oy0 + oy1), z_top]) rotate([180, 0, 0]) bezel();
 }
 
 if (part == "tray") tray();
-else if (part == "bezel") translate([0, 0, z_top]) mirror([0, 0, 1]) bezel();
+else if (part == "bezel") translate([0, 0, z_top]) rotate([180, 0, 0]) bezel();
 else if (part == "dryfit") dryfit();
 else if (part == "bezel_in_place") bezel();      // for external renderers
 else if (part == "module_mock") module_mock();
